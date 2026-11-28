@@ -18,6 +18,9 @@
 .x-six{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:center}.x-six .claim{padding:16px 18px}.x-six .claim b{font-size:21px;color:var(--acid);margin-bottom:8px}.x-six ul{margin:0;padding-left:18px;color:#e9e1ee;font-size:16px;line-height:1.45}
 .x-get{display:grid;grid-template-columns:1fr .95fr;gap:34px;align-items:center}.x-get .col{display:grid;gap:16px}.x-cmd{font:17px/1.4 ui-monospace,monospace;background:#050508;border:1px solid #ffffff20;border-radius:16px;padding:16px 18px;color:#d8ffd8}.x-get a{color:var(--acid);font-size:20px;text-underline-offset:5px;word-break:break-word}.x-get p{margin:0;color:#e9e1ee;font-size:17px;line-height:1.4}.x-get img{display:block;width:100%;border-radius:14px;border:1px solid #ffffff30}
 @media(max-aspect-ratio:1/1){.x-why,.x-agent,.x-get,.x-ui .row{grid-template-columns:1fr}.x-six{grid-template-columns:1fr 1fr}}
+
+/* A video that is not on this machine: its poster still shows. With no poster, say so and offer to skip. */
+.nomedia video{opacity:0}.missing{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:14px;text-align:center;font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#ffffffb8;pointer-events:none}.missing span{padding:8px 12px;border-radius:999px;background:#050505cc;border:1px solid #ffffff2c}.skipnote{position:absolute;z-index:6;top:22px;right:64px;padding:8px 13px;border-radius:999px;background:var(--acid);color:#09090b;font:800 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -200,6 +203,9 @@ repair_plan.json</div>
 <div class="rail"><div class="criteria"><span class="crit" data-k="reusable">Reusable</span><span class="crit" data-k="adaptable">Adaptable</span><span class="crit" data-k="quality">High quality</span><span class="crit" data-k="diverse">Creatively diverse</span><span class="crit" data-k="reliable">Reliable + flexible</span></div><div class="hint">← → to present</div><div class="progress" id="progress">1 / 13</div></div>
 <script>
 document.querySelectorAll('video[data-start]').forEach(v=>v.addEventListener('loadedmetadata',()=>{if(v.currentTime<1)v.currentTime=Number(v.dataset.start)||0},{once:true}));
+function noMedia(v){if(v.getAttribute('poster'))return;const box=v.parentElement,slide=v.closest('.slide');if(box.classList.contains('nomedia'))return;box.classList.add('nomedia');if(getComputedStyle(box).position==='static')box.style.position='relative';const m=document.createElement('div');m.className='missing';m.innerHTML='<span>Video not on this machine</span>';box.appendChild(m);if(slide&&!slide.querySelector('.skipnote')){const n=document.createElement('div');n.className='skipnote';n.textContent='Video not on this machine · press → to skip';slide.appendChild(n)}}
+document.querySelectorAll('video').forEach(v=>{v.addEventListener('error',()=>noMedia(v));if(v.error||v.networkState===3)noMedia(v)});
+document.querySelectorAll('img.bgmedia,.node img').forEach(im=>im.addEventListener('error',()=>{im.style.visibility='hidden'}));
 const slides=[...document.querySelectorAll('.slide')],crits=[...document.querySelectorAll('.crit')],progress=document.getElementById('progress');let i=0;
 function show(n){i=Math.max(0,Math.min(n,slides.length-1));slides.forEach((s,x)=>{const on=x===i;s.classList.toggle('on',on);s.querySelectorAll('video').forEach(v=>{if(on){v.muted=true;v.play().catch(()=>{})}else{v.pause()}})});const active=(slides[i].dataset.criteria||'').split(/\s+/).filter(Boolean);crits.forEach(c=>c.classList.toggle('on',active.includes(c.dataset.k)));progress.textContent=`${i+1} / ${slides.length}`}
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});addEventListener('click',()=>show(i+1));show(0);
