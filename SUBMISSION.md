@@ -70,7 +70,7 @@ Upload every rendered video into its matching slot on the hackathon portal. **Do
 | Hidden brief | Video | Uploaded on portal? | Trace path in repo |
 |---|---:|---|---|
 | Louis Vuitton | 1 | yes | `outputs/hidden-01-louis-vuitton/traces.json` |
-| Louis Vuitton | 2 | yes | `outputs/hidden-01-louis-vuitton-2/traces.json` |
+| Louis Vuitton | 2 | yes | `outputs/hidden-01-louis-vuitton-trunks-long-journey/traces.json` |
 | Louis Vuitton | 3 | yes | `outputs/hidden-01-louis-vuitton-3/traces.json` |
 | No Slop Allowed | 1 | yes | `outputs/hidden-02-no-slop-allowed/traces.json` |
 | No Slop Allowed | 2 | yes | `outputs/hidden-02-no-slop-allowed-2/traces.json` |
