@@ -1,8 +1,8 @@
 {
-  "brief": "briefs/hidden-01-louis-vuitton.md",
+  "brief": "hidden-briefs/hidden-01-louis-vuitton.md",
   "output_video": "outputs/hidden-01-louis-vuitton/final.mp4",
-  "started_at": "2026-11-28T15:31:26.157Z",
-  "finished_at": "2026-11-28T15:36:20.893Z",
+  "started_at": "2026-11-28T15:33:20.923Z",
+  "finished_at": "2026-11-28T15:44:48.912Z",
   "steps": [
     {
       "id": "step-1",
@@ -17,9 +17,9 @@
       "tool_calls": [],
       "outputs": {
         "brief": {
-          "runId": "20261128-153126-hidden-01-louis-vuitton",
+          "runId": "20261128-153320-hidden-01-louis-vuitton",
           "source": "file",
-          "file": "briefs/hidden-01-louis-vuitton.md",
+          "file": "hidden-briefs/hidden-01-louis-vuitton.md",
           "promote": "Louis Vuitton",
           "objective": "A French fashion house founded in Paris in 1854 as a trunk maker. Its collections include luggage, handbags, clothing, shoes and accessories.",
           "url": "https://www.louisvuitton.com/",
@@ -29,22 +29,22 @@
           "aspectRatio": "9:16",
           "notes": "",
           "raw": "# Louis Vuitton\n\nURL: https://www.louisvuitton.com/\n\nA French fashion house founded in Paris in 1854 as a trunk maker. Its collections include luggage, handbags, clothing, shoes and accessories.",
-          "submittedAt": "2026-11-28T15:31:26.242Z"
+          "submittedAt": "2026-11-28T15:33:20.970Z"
         },
         "config": {
-          "effort": 2,
-          "scenes": 3,
+          "effort": 1,
+          "scenes": 2,
           "clipSeconds": 5,
-          "parallelism": 3,
+          "parallelism": 2,
           "videoModel": "fal-ai/vidu/q3/text-to-video/turbo",
           "imageModel": "fal-ai/flux/schnell",
-          "resolution": "720p",
-          "referencesCount": 3,
-          "goalsCount": 5,
+          "resolution": "480p",
+          "referencesCount": 2,
+          "goalsCount": 3,
           "clipRetries": 1,
           "finalRetries": 0,
-          "passScore": 60,
-          "timeBudgetMinutes": 12,
+          "passScore": 50,
+          "timeBudgetMinutes": 6,
           "scorer": "haiku",
           "compositor": "blender",
           "audio": true,
@@ -52,7 +52,7 @@
         }
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:31:26.300Z"
+      "at": "2026-11-28T15:33:21.008Z"
     },
     {
       "id": "step-2",
@@ -69,7 +69,7 @@
           "result": {
             "ok": true,
             "status": 200,
-            "balance": 132.2227554667,
+            "balance": 132.2047554667,
             "reason": null
           }
         }
@@ -77,57 +77,42 @@
       "outputs": {
         "ok": true,
         "reason": null,
-        "balance": 132.2227554667,
+        "balance": 132.2047554667,
         "floor": 100,
-        "headroom": 32.22
+        "headroom": 32.2
       },
-      "duration_ms": 1244,
-      "at": "2026-11-28T15:31:32.998Z"
+      "duration_ms": 1467,
+      "at": "2026-11-28T15:33:22.900Z"
     },
     {
       "id": "step-3",
-      "name": "search",
-      "stage": "references",
-      "model": "tavily",
+      "name": "preflight",
+      "stage": "brief",
+      "model": null,
       "requestId": null,
-      "inputs": {
-        "query": "Louis Vuitton savoir-faire trunk craftsmanship video",
-        "max": 8,
-        "recency": "year",
-        "days": 540,
-        "domains": [
-          "tiktok.com",
-          "youtube.com",
-          "instagram.com"
-        ]
-      },
+      "inputs": {},
       "prompt": null,
       "tool_calls": [
         {
-          "tool": "tavily",
-          "arguments": {
-            "query": "Louis Vuitton savoir-faire trunk craftsmanship video"
-          },
+          "tool": "fal:billing/user_balance",
+          "arguments": {},
           "result": {
-            "results": 8,
-            "images": 5
+            "ok": true,
+            "status": 200,
+            "balance": 128.0203554667,
+            "reason": null
           }
         }
       ],
       "outputs": {
-        "urls": [
-          "https://www.youtube.com/watch?v=dbSKiQOugFQ",
-          "https://www.instagram.com/reel/DZE-NYGBN_C",
-          "https://www.instagram.com/popular/louis-vuitton-founded-1854-paris-trunk-maker",
-          "https://www.instagram.com/popular/assouline-louis-vuitton-book",
-          "https://www.youtube.com/watch?v=lu2vXMvpEiY",
-          "https://www.instagram.com/popular/louis-vuitton-punching-bag",
-          "https://www.instagram.com/popular/louis-vuitton-monogram-strap",
-          "https://www.instagram.com/popular/louis-vuitton-dog-bed-trunk"
-        ]
+        "ok": true,
+        "reason": null,
+        "balance": 128.0203554667,
+        "floor": 100,
+        "headroom": 28.02
       },
-      "duration_ms": 3855,
-      "at": "2026-11-28T15:31:47.059Z"
+      "duration_ms": 1589,
+      "at": "2026-11-28T15:35:32.987Z"
     },
     {
       "id": "step-4",
@@ -137,7 +122,7 @@
       "requestId": null,
       "inputs": {
         "referenceId": "brand",
-        "url": "https://www.louisvuitton.com/",
+        "url": "https://us.louisvuitton.com/eng-us/products/malle-courrier-110-monogram-canvas-009857/M13210",
         "kind": "brand"
       },
       "prompt": null,
@@ -145,79 +130,71 @@
         {
           "tool": "fetch",
           "arguments": {
-            "url": "https://www.louisvuitton.com/"
+            "url": "https://us.louisvuitton.com/eng-us/products/malle-courrier-110-monogram-canvas-009857/M13210"
           },
-          "result": 200
-        },
-        {
-          "tool": "tavily-extract",
-          "arguments": {
-            "url": "https://www.louisvuitton.com/"
-          },
-          "result": "0 images"
-        },
-        {
-          "tool": "tavily-image-search",
-          "arguments": {
-            "url": "Louis Vuitton Monogram Keepall bag product photo front"
-          },
-          "result": "4 images"
+          "result": 403
         }
       ],
       "outputs": {
-        "ok": true,
+        "ok": false,
         "referenceId": "brand",
-        "mode": "search",
-        "files": [
-          "references/brand/1.webp",
-          "references/brand/2.webp"
-        ],
-        "sources": {
-          "references/brand/1.webp": {
-            "url": "https://us.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-keepall-bandouliere-50--M41416_PM2_Front%20view.jpg",
-            "via": "tavily-image-search",
-            "description": null,
-            "query": "Louis Vuitton Monogram Keepall bag product photo front"
-          },
-          "references/brand/2.webp": {
-            "url": "https://us.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-keepall-bandouliere-50--M3A674_PM2_Front%20view.jpg",
-            "via": "tavily-image-search",
-            "description": null,
-            "query": "Louis Vuitton Monogram Keepall bag product photo front"
+        "reason": "no image found",
+        "recordedIn": "references.json",
+        "tried": [
+          {
+            "url": "https://us.louisvuitton.com/eng-us/products/malle-courrier-110-monogram-canvas-009857/M13210",
+            "status": 403
           }
-        },
-        "recordedIn": "references.json"
+        ]
       },
-      "duration_ms": 4768,
-      "at": "2026-11-28T15:31:47.843Z"
+      "duration_ms": 385,
+      "at": "2026-11-28T15:36:55.170Z"
     },
     {
       "id": "step-5",
-      "name": "references merge (orchestrator)",
+      "name": "fetch-ref",
       "stage": "references",
       "model": null,
       "requestId": null,
       "inputs": {
-        "angles": [
-          "platform"
-        ]
+        "referenceId": "ref-2",
+        "url": "https://www.youtube.com/watch?v=FUJVlOnSgqI",
+        "kind": "reference"
       },
       "prompt": null,
       "tool_calls": [
-        "recliner search",
-        "recliner fetch-ref brand"
+        {
+          "tool": "yt-dlp",
+          "arguments": {
+            "url": "https://www.youtube.com/watch?v=FUJVlOnSgqI"
+          },
+          "result": "ok"
+        },
+        {
+          "tool": "fetch",
+          "arguments": {
+            "url": "https://www.youtube.com/watch?v=FUJVlOnSgqI"
+          },
+          "result": 200
+        }
       ],
       "outputs": {
-        "count": 3
+        "ok": true,
+        "referenceId": "ref-2",
+        "mode": "image",
+        "files": [
+          "references/ref-2/1.jpg"
+        ],
+        "sources": {
+          "references/ref-2/1.jpg": {
+            "url": "https://i.ytimg.com/vi/FUJVlOnSgqI/maxresdefault.jpg",
+            "via": "page"
+          }
+        },
+        "recordedIn": "references.json"
       },
-      "duration_ms": 40000,
-      "at": "2026-11-28T15:32:10.397Z",
-      "decision": "Orchestrator did references itself: 2 brand-native savoir-faire films + brand entry with 1 product image",
-      "rationale": "11-minute hard deadline; degradation step 2 (one angle, 2 references)",
-      "alternatives_rejected": [
-        "two angle sub-agents (startup cost)",
-        "grey Shadow Keepall image (different product)"
-      ]
+      "duration_ms": 7653,
+      "at": "2026-11-28T15:37:02.445Z"
     },
     {
       "id": "step-6",
@@ -227,7 +204,7 @@
       "requestId": null,
       "inputs": {
         "referenceId": "ref-1",
-        "url": "https://www.youtube.com/watch?v=dbSKiQOugFQ",
+        "url": "https://www.tiktok.com/@tanner.leatherstein/video/7133743434057223470?lang=en",
         "kind": "reference"
       },
       "prompt": null,
@@ -235,112 +212,101 @@
         {
           "tool": "yt-dlp",
           "arguments": {
-            "url": "https://www.youtube.com/watch?v=dbSKiQOugFQ"
+            "url": "https://www.tiktok.com/@tanner.leatherstein/video/7133743434057223470?lang=en"
           },
           "result": "ok"
         },
         {
           "tool": "fetch",
           "arguments": {
-            "url": "https://www.youtube.com/watch?v=dbSKiQOugFQ"
+            "url": "https://www.tiktok.com/@tanner.leatherstein/video/7133743434057223470?lang=en"
           },
           "result": 200
         }
       ],
       "outputs": {
-        "ok": true,
+        "ok": false,
         "referenceId": "ref-1",
-        "mode": "image",
-        "files": [
-          "references/ref-1/1.jpg"
-        ],
-        "sources": {
-          "references/ref-1/1.jpg": {
-            "url": "https://i.ytimg.com/vi/dbSKiQOugFQ/maxresdefault.jpg",
-            "via": "page"
+        "reason": "no image found",
+        "recordedIn": "references.json",
+        "tried": [
+          {
+            "tool": "yt-dlp",
+            "url": "https://www.tiktok.com/@tanner.leatherstein/video/7133743434057223470?lang=en",
+            "result": "ok"
+          },
+          {
+            "url": "https://www.tiktok.com/@tanner.leatherstein/video/7133743434057223470?lang=en",
+            "status": 200
           }
-        },
-        "recordedIn": "references.json"
+        ]
       },
-      "duration_ms": 2950,
-      "at": "2026-11-28T15:32:13.543Z"
+      "duration_ms": 9064,
+      "at": "2026-11-28T15:37:03.854Z"
     },
     {
       "id": "step-7",
-      "name": "fetch-ref",
+      "name": "references research compressed for hidden deadline",
       "stage": "references",
       "model": null,
       "requestId": null,
       "inputs": {
-        "referenceId": "ref-2",
-        "url": "https://www.youtube.com/watch?v=lu2vXMvpEiY",
-        "kind": "reference"
+        "brief": "Louis Vuitton",
+        "angle": "luxury product macro / trunk-making heritage",
+        "capSeconds": 90
       },
       "prompt": null,
       "tool_calls": [
-        {
-          "tool": "yt-dlp",
-          "arguments": {
-            "url": "https://www.youtube.com/watch?v=lu2vXMvpEiY"
-          },
-          "result": "ok"
-        }
+        "web_search Louis Vuitton trunk making craftsmanship",
+        "fetch-ref ref-1/ref-2/brand"
       ],
       "outputs": {
-        "ok": true,
-        "referenceId": "ref-2",
-        "mode": "video",
-        "frames": [
-          "references/ref-2/frame-1.jpg",
-          "references/ref-2/frame-2.jpg",
-          "references/ref-2/frame-3.jpg",
-          "references/ref-2/frame-4.jpg",
-          "references/ref-2/frame-5.jpg",
-          "references/ref-2/frame-6.jpg"
-        ],
-        "durationSeconds": 36.8,
-        "cuts": 10,
-        "secondsPerShot": 3.35,
-        "metrics": {
-          "views": 4457,
-          "likes": 276,
-          "comments": 8,
-          "shares": null
-        },
-        "uploader": "Louis Vuitton",
-        "recordedIn": "references.json"
+        "references": 2,
+        "brandProductImages": 1
       },
-      "duration_ms": 3062,
-      "at": "2026-11-28T15:32:13.665Z"
+      "duration_ms": 150000,
+      "at": "2026-11-28T15:39:39.073Z",
+      "decision": "Used one-angle compressed reference set with two disparate references plus official product imagery.",
+      "rationale": "Hidden-brief deadline required fewer references; retained direct-category evidence and native short-form material teardown.",
+      "alternatives_rejected": [
+        "generic fashion-show footage",
+        "fashion-model luxury montage"
+      ]
     },
     {
       "id": "step-8",
-      "name": "goals written by orchestrator",
+      "name": "goals written compressed luxury macro concepts",
       "stage": "goals",
-      "model": null,
+      "model": "orchestrator",
       "requestId": null,
       "inputs": {
-        "modalityHint": "tactile product macro / craft"
+        "goalsCount": 3,
+        "scenes": 2,
+        "clipSeconds": 5,
+        "modalityHint": "luxury product macro / tactile materiality / trunk-making heritage"
       },
       "prompt": null,
-      "tool_calls": [],
+      "tool_calls": [
+        "style-memory --recent 8"
+      ],
       "outputs": {
-        "goals": 5
+        "goals": [
+          "goal-1",
+          "goal-2",
+          "goal-3"
+        ],
+        "selectedCandidate": "goal-1"
       },
-      "duration_ms": 60000,
-      "at": "2026-11-28T15:32:48.188Z",
-      "decision": "goal-1 product-macro + sound-first (avoids last style-memory pair product-macro+physical-action); hero product Monogram Keepall Bandouliere 50",
-      "rationale": "hard deadline; modality hint; only brief facts used (Paris, 1854, trunk maker), no claims or people",
-      "falSkills": [
-        {
-          "name": "fal-script-writer",
-          "source": "condensed"
-        },
-        {
-          "name": "fal-shot-craft",
-          "source": "condensed"
-        }
-      ]
+      "duration_ms": 45000,
+      "at": "2026-11-28T15:41:00.215Z",
+      "decision": "Chose Courrier Lozine 110 as concrete hero product and made goal-1 tactile product macro.",
+      "rationale": "Brief names the house broadly; trunk-making heritage and official product grounding make the hard trunk the clearest non-generic luxury proof.",
+      "alternatives_rejected": [
+        "fashion model montage",
+        "runway recap",
+        "generic lifestyle luxury"
+      ],
+      "style_memory_avoided": "athlete documentary and POV device documentary"
     },
     {
       "id": "step-9",
@@ -353,9 +319,7 @@
         "goals": [
           "goal-1",
           "goal-2",
-          "goal-3",
-          "goal-4",
-          "goal-5"
+          "goal-3"
         ],
         "requestedScorer": "haiku"
       },
@@ -365,224 +329,146 @@
         "scores": [
           {
             "goalId": "goal-1",
-            "confidence": 0.86,
-            "reason": "Directly dramatises the brief's trunk-maker heritage through real product materials and hardware, fully grounded."
+            "confidence": 0.91,
+            "reason": "Most directly matches the modality hint and brief by grounding desire in tactile Monogram canvas, brass, lozine edging and real trunk construction."
           },
           {
             "goalId": "goal-2",
-            "confidence": 0.62,
-            "reason": "Uses brief facts but type carries the idea more than the product."
+            "confidence": 0.84,
+            "reason": "Strongly grounded in Asnieres process facts, though partly assembled components risk less immediate product recognition."
           },
           {
             "goalId": "goal-3",
-            "confidence": 0.55,
-            "reason": "On-brand travel mood but thin product truth."
-          },
-          {
-            "goalId": "goal-5",
-            "confidence": 0.48,
-            "reason": "Generic POV arrival could suit any luggage brand."
-          },
-          {
-            "goalId": "goal-4",
-            "confidence": 0.41,
-            "reason": "Stop-motion packing risks complex physics and off-tone for the house."
+            "confidence": 0.79,
+            "reason": "Elegant and product-specific but more abstract and less tied to hand craft than the leading tactile macro approach."
           }
         ],
         "selectedGoalId": "goal-1",
-        "confidence": 0.86,
-        "creativeThesis": "A Monogram Keepall told in three sounds of the bench: brass clicks, leather settles, the bag stands finished in raking light.",
+        "confidence": 0.91,
+        "creativeThesis": "A macro-material portrait of the Courrier Lozine 110 where canvas tension, brass and lozine edging make trunk-making craft feel physically present.",
         "realWorldGrounding": [
-          "Real LV product photo: Monogram canvas Keepall Bandouliere 50, vachetta trim, brass padlock",
-          "Brand fact from brief: Paris trunk maker since 1854",
-          "Savoir-Faire films (ref-1, ref-2): macro craft beats on a workbench"
+          "Official Courrier Lozine 110 product photo: rectangular Monogram canvas trunk, dark lozine trim, cowhide handles, golden brass hardware",
+          "Louis Vuitton product page: gaboon, poplar and beech wooden structure; linen trays; quilted cotton lining; golden brass locks and finishings",
+          "Asnieres trunk-making documented with woodwork, canvas stretching, lozine edging, metalwork and locksmith craft",
+          "Louis Vuitton founded in Paris in 1854 as a trunk maker"
         ],
         "files": [
           "scores.json",
           "plan.json"
         ]
       },
-      "duration_ms": 96,
-      "at": "2026-11-28T15:32:55.784Z",
+      "duration_ms": 68,
+      "at": "2026-11-28T15:41:00.498Z",
       "decision": "selected goal-1",
-      "rationale": "Directly dramatises the brief's trunk-maker heritage through real product materials and hardware, fully grounded.",
+      "rationale": "Most directly matches the modality hint and brief by grounding desire in tactile Monogram canvas, brass, lozine edging and real trunk construction.",
       "fallback": null
     },
     {
       "id": "step-10",
-      "name": "scoring fallback",
-      "stage": "scoring",
-      "model": null,
-      "requestId": null,
-      "inputs": {},
-      "prompt": null,
-      "tool_calls": [],
-      "outputs": {
-        "selected": "goal-1"
+      "name": "keyframe:goal-1-s2#1",
+      "stage": "clips",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "01a222d1-507e-7083-938d-2bee0876cbe6",
+      "inputs": {
+        "sceneId": "goal-1-s2",
+        "attempt": 1,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": true
       },
-      "duration_ms": 15000,
-      "at": "2026-11-28T15:32:55.981Z",
-      "decision": "Orchestrator wrote scores.json itself (last-resort path)",
-      "rationale": "deadline; skipped Haiku sub-agent startup"
+      "prompt": "Low hero close-up: Louis Vuitton Courrier Lozine 110 hard-sided trunk in brown-and-tan Monogram coated canvas, rectangular flat-top form, dark leather lozine edging and corner reinforcements, natural cowhide side handles, golden brass lock and rivets, full rectangular trunk centred and filling most of the frame, front face and lid edge readable, symmetrical monogram canvas, golden brass lock and rivets, natural cowhide side handles, placed on warm wooden atelier floor, soft amber side light, vertical 9:16 composition. Style: Warm atelier macro realism: brown-and-tan monogram canvas, honey wood, dark leather lozine edging, golden brass, soft directional window light, fine material grain, shallow depth of field, no glossy CGI. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana/edit",
+          "arguments": {
+            "prompt": "Low hero close-up: Louis Vuitton Courrier Lozine 110 hard-sided trunk in brown-and-tan Monogram coated canvas, rectangular flat-top form, dark leather lozine edging and corner reinforcements, natural cowhide side handles, golden brass lock and rivets, full rectangular trunk centred and filling most of the frame, front face and lid edge readable, symmetrical monogram canvas, golden brass lock and rivets, natural cowhide side handles, placed on warm wooden atelier floor, soft amber side light, vertical 9:16 composition. Style: Warm atelier macro realism: brown-and-tan monogram canvas, honey wood, dark leather lozine edging, golden brass, soft directional window light, fine material grain, shallow depth of field, no glossy CGI. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
+            "aspect_ratio": "9:16",
+            "num_images": 1,
+            "output_format": "png",
+            "image_urls": [
+              "references/brand/1.png"
+            ]
+          },
+          "result": {
+            "requestId": "01a222d1-507e-7083-938d-2bee0876cbe6",
+            "status": "ok",
+            "url": "https://v3b.fal.media/files/b/0ab44bcf/w30dxQAoF1-yAsyeKCELA_yOJ7zcyF.png",
+            "cost": null,
+            "metrics": {
+              "inference_time": 9.261000156402588
+            },
+            "error": null,
+            "duration_ms": 15302
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/goal-1-s2/1.keyframe.png",
+        "productImages": [
+          "references/brand/1.png"
+        ],
+        "error": null,
+        "cost": null
+      },
+      "duration_ms": 15302,
+      "at": "2026-11-28T15:41:25.206Z"
     },
     {
       "id": "step-11",
-      "name": "keyframe:s2#1",
+      "name": "keyframe:goal-1-s1#1",
       "stage": "clips",
       "model": "fal-ai/nano-banana/edit",
-      "requestId": "01a222c9-c79a-7d21-8dbe-cd1f0863a4d4",
+      "requestId": "01a222d1-53ee-7f01-ac33-fab03e69a018",
       "inputs": {
-        "sceneId": "s2",
+        "sceneId": "goal-1-s1",
         "attempt": 1,
         "steering": null,
         "aspectRatio": "9:16",
         "seconds": 5,
-        "resolution": "720p",
+        "resolution": "480p",
         "keyframesOnly": true
       },
-      "prompt": "Macro detail shot: A brown Louis Vuitton Monogram canvas Keepall Bandouliere 50 duffle bag with gold LV Monogram flower and LV initial pattern, natural cowhide-leather trim, rolled leather handles, gold brass padlock and buckles, leather name tag, the rolled natural leather handle and yellow-stitched vachetta trim meeting the brown Monogram canvas, centred, oak workbench, warm raking light from the right, dust motes, 100mm macro. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
+      "prompt": "Macro detail: Louis Vuitton Courrier Lozine 110 hard-sided trunk in brown-and-tan Monogram coated canvas, rectangular flat-top form, dark leather lozine edging and corner reinforcements, natural cowhide side handles, golden brass lock and rivets, tightly framed near centre on the front corner edge and golden brass lock, dark leather lozine trim sharply visible, canvas weave and repeated LV monogram texture clear, warm atelier workbench beneath, soft directional window light from left, shallow depth of field, realistic material grain, vertical 9:16 composition. Style: Warm atelier macro realism: brown-and-tan monogram canvas, honey wood, dark leather lozine edging, golden brass, soft directional window light, fine material grain, shallow depth of field, no glossy CGI. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
       "tool_calls": [
         {
           "tool": "fal:fal-ai/nano-banana/edit",
           "arguments": {
-            "prompt": "Macro detail shot: A brown Louis Vuitton Monogram canvas Keepall Bandouliere 50 duffle bag with gold LV Monogram flower and LV initial pattern, natural cowhide-leather trim, rolled leather handles, gold brass padlock and buckles, leather name tag, the rolled natural leather handle and yellow-stitched vachetta trim meeting the brown Monogram canvas, centred, oak workbench, warm raking light from the right, dust motes, 100mm macro. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
+            "prompt": "Macro detail: Louis Vuitton Courrier Lozine 110 hard-sided trunk in brown-and-tan Monogram coated canvas, rectangular flat-top form, dark leather lozine edging and corner reinforcements, natural cowhide side handles, golden brass lock and rivets, tightly framed near centre on the front corner edge and golden brass lock, dark leather lozine trim sharply visible, canvas weave and repeated LV monogram texture clear, warm atelier workbench beneath, soft directional window light from left, shallow depth of field, realistic material grain, vertical 9:16 composition. Style: Warm atelier macro realism: brown-and-tan monogram canvas, honey wood, dark leather lozine edging, golden brass, soft directional window light, fine material grain, shallow depth of field, no glossy CGI. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
             "aspect_ratio": "9:16",
             "num_images": 1,
             "output_format": "png",
             "image_urls": [
-              "references/brand/1.webp"
+              "references/brand/1.png"
             ]
           },
           "result": {
-            "requestId": "01a222c9-c79a-7d21-8dbe-cd1f0863a4d4",
+            "requestId": "01a222d1-53ee-7f01-ac33-fab03e69a018",
             "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44b9d/-_lzAOIMLmj9MQK2uUu66_kd5LH3v5.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bcf/HHG2Gb37cQon4YwBHh2XS_GG1ySBeQ.png",
             "cost": null,
             "metrics": {
-              "inference_time": 10.38700008392334
+              "inference_time": 9.503999948501587
             },
             "error": null,
-            "duration_ms": 12451
+            "duration_ms": 16334
           }
         }
       ],
       "outputs": {
-        "file": "clips/s2/1.keyframe.png",
+        "file": "clips/goal-1-s1/1.keyframe.png",
         "productImages": [
-          "references/brand/1.webp"
+          "references/brand/1.png"
         ],
         "error": null,
         "cost": null
       },
-      "duration_ms": 12451,
-      "at": "2026-11-28T15:33:11.682Z"
+      "duration_ms": 16334,
+      "at": "2026-11-28T15:41:26.509Z"
     },
     {
       "id": "step-12",
-      "name": "keyframe:s1#1",
-      "stage": "clips",
-      "model": "fal-ai/nano-banana/edit",
-      "requestId": "01a222c9-c7b5-73a3-ada8-d5e99c55c7a5",
-      "inputs": {
-        "sceneId": "s1",
-        "attempt": 1,
-        "steering": null,
-        "aspectRatio": "9:16",
-        "seconds": 5,
-        "resolution": "720p",
-        "keyframesOnly": true
-      },
-      "prompt": "Extreme macro close-up: A brown Louis Vuitton Monogram canvas Keepall Bandouliere 50 duffle bag with gold LV Monogram flower and LV initial pattern, natural cowhide-leather trim, rolled leather handles, gold brass padlock and buckles, leather name tag, the gold brass padlock hanging on the zip pulls centred in frame against Monogram canvas, on an oak workbench, warm tungsten raking light from the left, shallow depth of field, fine film grain. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
-      "tool_calls": [
-        {
-          "tool": "fal:fal-ai/nano-banana/edit",
-          "arguments": {
-            "prompt": "Extreme macro close-up: A brown Louis Vuitton Monogram canvas Keepall Bandouliere 50 duffle bag with gold LV Monogram flower and LV initial pattern, natural cowhide-leather trim, rolled leather handles, gold brass padlock and buckles, leather name tag, the gold brass padlock hanging on the zip pulls centred in frame against Monogram canvas, on an oak workbench, warm tungsten raking light from the left, shallow depth of field, fine film grain. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
-            "aspect_ratio": "9:16",
-            "num_images": 1,
-            "output_format": "png",
-            "image_urls": [
-              "references/brand/1.webp"
-            ]
-          },
-          "result": {
-            "requestId": "01a222c9-c7b5-73a3-ada8-d5e99c55c7a5",
-            "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44b9d/nDtFotQBplivJNOENK3yz_oPmEcx3y.png",
-            "cost": null,
-            "metrics": {
-              "inference_time": 10.205000162124634
-            },
-            "error": null,
-            "duration_ms": 12722
-          }
-        }
-      ],
-      "outputs": {
-        "file": "clips/s1/1.keyframe.png",
-        "productImages": [
-          "references/brand/1.webp"
-        ],
-        "error": null,
-        "cost": null
-      },
-      "duration_ms": 12722,
-      "at": "2026-11-28T15:33:11.990Z"
-    },
-    {
-      "id": "step-13",
-      "name": "keyframe:s3#1",
-      "stage": "clips",
-      "model": "fal-ai/nano-banana/edit",
-      "requestId": "01a222c9-c7c6-77d2-83df-46dffec490e2",
-      "inputs": {
-        "sceneId": "s3",
-        "attempt": 1,
-        "steering": null,
-        "aspectRatio": "9:16",
-        "seconds": 5,
-        "resolution": "720p",
-        "keyframesOnly": true
-      },
-      "prompt": "Hero medium shot, eye level: A brown Louis Vuitton Monogram canvas Keepall Bandouliere 50 duffle bag with gold LV Monogram flower and LV initial pattern, natural cowhide-leather trim, rolled leather handles, gold brass padlock and buckles, leather name tag, whole bag front view centred filling the frame, standing on an oak trunk-maker's workbench, warm tungsten key light, soft dark workshop behind. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
-      "tool_calls": [
-        {
-          "tool": "fal:fal-ai/nano-banana/edit",
-          "arguments": {
-            "prompt": "Hero medium shot, eye level: A brown Louis Vuitton Monogram canvas Keepall Bandouliere 50 duffle bag with gold LV Monogram flower and LV initial pattern, natural cowhide-leather trim, rolled leather handles, gold brass padlock and buckles, leather name tag, whole bag front view centred filling the frame, standing on an oak trunk-maker's workbench, warm tungsten key light, soft dark workshop behind. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
-            "aspect_ratio": "9:16",
-            "num_images": 1,
-            "output_format": "png",
-            "image_urls": [
-              "references/brand/1.webp"
-            ]
-          },
-          "result": {
-            "requestId": "01a222c9-c7c6-77d2-83df-46dffec490e2",
-            "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44b9e/Qj85f4xOLt1EMyIsjxGer_ceKmNOJi.png",
-            "cost": null,
-            "metrics": {
-              "inference_time": 11.160000085830688
-            },
-            "error": null,
-            "duration_ms": 14467
-          }
-        }
-      ],
-      "outputs": {
-        "file": "clips/s3/1.keyframe.png",
-        "productImages": [
-          "references/brand/1.webp"
-        ],
-        "error": null,
-        "cost": null
-      },
-      "duration_ms": 14467,
-      "at": "2026-11-28T15:33:14.109Z"
-    },
-    {
-      "id": "step-14",
       "name": "generate-keyframes:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
@@ -590,7 +476,7 @@
       "inputs": {
         "scene": null,
         "steering": null,
-        "parallelism": 3,
+        "parallelism": 2,
         "keyframes": true
       },
       "prompt": null,
@@ -599,51 +485,55 @@
         "model": "fal-ai/vidu/q3/text-to-video/turbo",
         "imageModel": "fal-ai/nano-banana/edit",
         "productImages": [
-          "references/brand/1.webp"
+          "references/brand/1.png"
         ],
         "keyframesOnly": true,
-        "scenes": 3,
-        "produced": 3,
+        "scenes": 2,
+        "produced": 2,
         "failed": 0,
         "stopped": null,
         "clipTimeoutSeconds": 240,
-        "balanceBefore": 132.2227554667,
-        "balanceAfter": 132.2047554667,
+        "balanceBefore": 123.3483554667,
+        "balanceAfter": 122.9733554667,
         "floor": 100,
-        "spent": 0.018,
-        "seconds": 19,
+        "spent": 0.375,
+        "seconds": 21,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account"
       },
-      "duration_ms": 19150,
-      "at": "2026-11-28T15:33:15.371Z"
+      "duration_ms": 20897,
+      "at": "2026-11-28T15:41:27.941Z"
     },
     {
-      "id": "step-15",
-      "name": "keyframe validation (orchestrator)",
+      "id": "step-13",
+      "name": "keyframe validation batch",
       "stage": "clips",
-      "model": "claude-opus-5-5",
+      "model": "orchestrator visual review",
       "requestId": null,
       "inputs": {
         "stills": [
-          "s1/1",
-          "s2/1",
-          "s3/1"
+          "goal-1-s1/1",
+          "goal-1-s2/1"
         ]
       },
-      "prompt": null,
-      "tool_calls": [],
+      "prompt": "validate-keyframe condensed checks: product visible, composition, artefacts, style",
+      "tool_calls": [
+        "read clips/goal-1-s1/1.keyframe.png",
+        "read clips/goal-1-s2/1.keyframe.png"
+      ],
       "outputs": {
-        "s1": 82,
-        "s2": 72,
-        "s3": 86
+        "goal-1-s1": 91,
+        "goal-1-s2": 89
       },
-      "duration_ms": 20000,
-      "at": "2026-11-28T15:33:31.908Z",
-      "decision": "All stills pass; validated inline by orchestrator",
-      "rationale": "deadline; skipped Haiku sub-agent startup"
+      "duration_ms": 25000,
+      "at": "2026-11-28T15:41:43.364Z",
+      "decision": "Accepted both first-pass stills without retry because product visibility and material accuracy were strong and the hidden deadline ruled out retries.",
+      "rationale": "Both stills clearly show monogram canvas, lozine edging and brass hardware; no product-missing catastrophic failure.",
+      "alternatives_rejected": [
+        "regenerate stills for minor perfection"
+      ]
     },
     {
-      "id": "step-16",
+      "id": "step-14",
       "name": "accept-clips",
       "stage": "clip_validation",
       "model": null,
@@ -654,9 +544,9 @@
       "outputs": {
         "scenes": [
           {
-            "sceneId": "s1",
+            "sceneId": "goal-1-s1",
             "acceptedKeyframe": 1,
-            "keyframeScore": 82,
+            "keyframeScore": 91,
             "keyframePassed": true,
             "acceptedAttempt": null,
             "score": null,
@@ -664,19 +554,9 @@
             "attempts": 1
           },
           {
-            "sceneId": "s2",
+            "sceneId": "goal-1-s2",
             "acceptedKeyframe": 1,
-            "keyframeScore": 72,
-            "keyframePassed": true,
-            "acceptedAttempt": null,
-            "score": null,
-            "passed": false,
-            "attempts": 1
-          },
-          {
-            "sceneId": "s3",
-            "acceptedKeyframe": 1,
-            "keyframeScore": 86,
+            "keyframeScore": 89,
             "keyframePassed": true,
             "acceptedAttempt": null,
             "score": null,
@@ -686,209 +566,156 @@
         ]
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:33:32.247Z",
+      "at": "2026-11-28T15:41:43.535Z",
       "decision": "best-scoring attempt per scene"
     },
     {
-      "id": "step-17",
+      "id": "step-15",
       "name": "audio:music",
       "stage": "composition",
       "model": "fal-ai/stable-audio-25/text-to-audio",
       "requestId": null,
       "inputs": {
-        "prompt": "Minimal neo-classical, 70 bpm, solo cello, felt piano, soft brass-click percussion; sparse 0-5s, warm swell 5-10s, full on the hero bag at 10s, fades to silence for the end card; instrumental, no vocals",
-        "seconds_total": 17
+        "prompt": "Sparse modern luxury percussion, 92 bpm, low upright bass, dry wood knocks, brushed snare and soft metallic harmonics; restrained taps 0-5s, deeper pulse 5-10s, ends cleanly for the end card; instrumental, no vocals.",
+        "seconds_total": 12
       },
-      "prompt": "Minimal neo-classical, 70 bpm, solo cello, felt piano, soft brass-click percussion; sparse 0-5s, warm swell 5-10s, full on the hero bag at 10s, fades to silence for the end card; instrumental, no vocals",
+      "prompt": "Sparse modern luxury percussion, 92 bpm, low upright bass, dry wood knocks, brushed snare and soft metallic harmonics; restrained taps 0-5s, deeper pulse 5-10s, ends cleanly for the end card; instrumental, no vocals.",
       "tool_calls": [
         {
           "tool": "fal:fal-ai/stable-audio-25/text-to-audio",
           "arguments": {
-            "prompt": "Minimal neo-classical, 70 bpm, solo cello, felt piano, soft brass-click percussion; sparse 0-5s, warm swell 5-10s, full on the hero bag at 10s, fades to silence for the end card; instrumental, no vocals",
-            "seconds_total": 17
+            "prompt": "Sparse modern luxury percussion, 92 bpm, low upright bass, dry wood knocks, brushed snare and soft metallic harmonics; restrained taps 0-5s, deeper pulse 5-10s, ends cleanly for the end card; instrumental, no vocals.",
+            "seconds_total": 12
           },
           "result": {
-            "requestId": "01a222ca-5278-7c41-9ac5-e1288d511618",
+            "requestId": "01a222d1-d1de-7911-badb-9e0739085891",
             "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44ba1/MfaOgMf4UItDpG5HY9zQV_YIaLyRE9.wav",
+            "url": "https://v3b.fal.media/files/b/0ab44bd2/ufZN1XXtn2NeaCrjZkgcy_33i97Sxn.wav",
             "cost": null,
             "metrics": {
-              "inference_time": 3.6540000438690186
+              "inference_time": 3.5340001583099365
             },
             "error": null,
-            "duration_ms": 5770
+            "duration_ms": 5898
           }
         }
       ],
       "outputs": {
         "status": "ok",
-        "url": "https://v3b.fal.media/files/b/0ab44ba1/MfaOgMf4UItDpG5HY9zQV_YIaLyRE9.wav",
+        "url": "https://v3b.fal.media/files/b/0ab44bd2/ufZN1XXtn2NeaCrjZkgcy_33i97Sxn.wav",
         "error": null
       },
-      "duration_ms": 5770,
-      "at": "2026-11-28T15:33:41.514Z"
+      "duration_ms": 5898,
+      "at": "2026-11-28T15:41:53.249Z"
+    },
+    {
+      "id": "step-16",
+      "name": "generate-clip:goal-1-s2#1",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "01a222d1-d2dc-7672-8738-b42bd26c1d49",
+      "inputs": {
+        "sceneId": "goal-1-s2",
+        "attempt": 1,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "The Louis Vuitton Courrier Lozine 110 hard-sided trunk in brown-and-tan Monogram coated canvas, rectangular flat-top form, dark leather lozine edging and corner reinforcements, natural cowhide side handles, golden brass lock and rivets remains centred while the camera rises and pulls back just enough to reveal the complete flat-top trunk, light moving across monogram canvas and brass hardware, ending on a steady symmetrical hero composition, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "The Louis Vuitton Courrier Lozine 110 hard-sided trunk in brown-and-tan Monogram coated canvas, rectangular flat-top form, dark leather lozine edging and corner reinforcements, natural cowhide side handles, golden brass lock and rivets remains centred while the camera rises and pulls back just enough to reveal the complete flat-top trunk, light moving across monogram canvas and brass hardware, ending on a steady symmetrical hero composition, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "https://v3b.fal.media/files/b/0ab44bcf/w30dxQAoF1-yAsyeKCELA_yOJ7zcyF.png"
+          },
+          "result": {
+            "requestId": "01a222d1-d2dc-7672-8738-b42bd26c1d49",
+            "status": "ok",
+            "url": "https://v3b.fal.media/files/b/0ab44bd6/tn5jQDaZH1uQgDu0kD73N_output.mp4",
+            "cost": null,
+            "metrics": {
+              "inference_time": 36.37899994850159
+            },
+            "error": null,
+            "duration_ms": 38459
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/goal-1-s2/1.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/goal-1-s2/1.keyframe.png",
+        "keyframeReused": true,
+        "error": null,
+        "durationSeconds": 5.04,
+        "cost": null,
+        "notes": []
+      },
+      "duration_ms": 38459,
+      "at": "2026-11-28T15:42:25.862Z"
+    },
+    {
+      "id": "step-17",
+      "name": "generate-clip:goal-1-s1#1",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "01a222d1-d2dc-7263-8a72-d859ee8fcff0",
+      "inputs": {
+        "sceneId": "goal-1-s1",
+        "attempt": 1,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "The Louis Vuitton Courrier Lozine 110 hard-sided trunk in brown-and-tan Monogram coated canvas, rectangular flat-top form, dark leather lozine edging and corner reinforcements, natural cowhide side handles, golden brass lock and rivets sits centred as the brass latch is pressed home with a precise click and the camera glides slowly along the dark lozine edge, revealing hammered rivets and canvas grain, ending locked and perfectly aligned, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "The Louis Vuitton Courrier Lozine 110 hard-sided trunk in brown-and-tan Monogram coated canvas, rectangular flat-top form, dark leather lozine edging and corner reinforcements, natural cowhide side handles, golden brass lock and rivets sits centred as the brass latch is pressed home with a precise click and the camera glides slowly along the dark lozine edge, revealing hammered rivets and canvas grain, ending locked and perfectly aligned, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "https://v3b.fal.media/files/b/0ab44bcf/HHG2Gb37cQon4YwBHh2XS_GG1ySBeQ.png"
+          },
+          "result": {
+            "requestId": "01a222d1-d2dc-7263-8a72-d859ee8fcff0",
+            "status": "ok",
+            "url": "https://v3b.fal.media/files/b/0ab44bd6/lJ7wYCM5CGQXAoZcIwlB1_output.mp4",
+            "cost": null,
+            "metrics": {
+              "inference_time": 38.187999963760376
+            },
+            "error": null,
+            "duration_ms": 40779
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/goal-1-s1/1.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/goal-1-s1/1.keyframe.png",
+        "keyframeReused": true,
+        "error": null,
+        "durationSeconds": 5.04,
+        "cost": null,
+        "notes": []
+      },
+      "duration_ms": 40779,
+      "at": "2026-11-28T15:42:27.441Z"
     },
     {
       "id": "step-18",
-      "name": "generate-clip:s1#1",
-      "stage": "clips",
-      "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "01a222ca-5276-7d92-b092-529884d936ce",
-      "inputs": {
-        "sceneId": "s1",
-        "attempt": 1,
-        "steering": null,
-        "aspectRatio": "9:16",
-        "seconds": 5,
-        "resolution": "720p",
-        "keyframesOnly": false
-      },
-      "prompt": "The gold brass padlock on the Louis Vuitton Monogram Keepall swings and clicks shut against the zip pulls, then settles still, camera slowly pushes in, Monogram canvas stays sharp, a single continuous take, no cuts. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-      "tool_calls": [
-        {
-          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
-          "arguments": {
-            "prompt": "The gold brass padlock on the Louis Vuitton Monogram Keepall swings and clicks shut against the zip pulls, then settles still, camera slowly pushes in, Monogram canvas stays sharp, a single continuous take, no cuts. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-            "duration": 5,
-            "resolution": "720p",
-            "audio": false,
-            "image_url": "https://v3b.fal.media/files/b/0ab44b9d/nDtFotQBplivJNOENK3yz_oPmEcx3y.png"
-          },
-          "result": {
-            "requestId": "01a222ca-5276-7d92-b092-529884d936ce",
-            "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44ba6/hvhVPHyoV0z7bPE5xQV8W_output.mp4",
-            "cost": null,
-            "metrics": {
-              "inference_time": 51.71599984169006
-            },
-            "error": null,
-            "duration_ms": 53875
-          }
-        }
-      ],
-      "outputs": {
-        "file": "clips/s1/1.mp4",
-        "status": "generated",
-        "mode": "image-to-video",
-        "keyframe": "clips/s1/1.keyframe.png",
-        "keyframeReused": true,
-        "error": null,
-        "durationSeconds": 5.04,
-        "cost": null,
-        "notes": []
-      },
-      "duration_ms": 53875,
-      "at": "2026-11-28T15:34:29.640Z"
-    },
-    {
-      "id": "step-19",
-      "name": "generate-clip:s2#1",
-      "stage": "clips",
-      "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "01a222ca-5276-70b2-a828-cdc88241bb63",
-      "inputs": {
-        "sceneId": "s2",
-        "attempt": 1,
-        "steering": null,
-        "aspectRatio": "9:16",
-        "seconds": 5,
-        "resolution": "720p",
-        "keyframesOnly": false
-      },
-      "prompt": "Warm light slides slowly across the stitched leather handle and Monogram canvas of the Louis Vuitton Keepall as the camera tracks along the seam, ending on the brass rivet, a single continuous take, no cuts. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-      "tool_calls": [
-        {
-          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
-          "arguments": {
-            "prompt": "Warm light slides slowly across the stitched leather handle and Monogram canvas of the Louis Vuitton Keepall as the camera tracks along the seam, ending on the brass rivet, a single continuous take, no cuts. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-            "duration": 5,
-            "resolution": "720p",
-            "audio": false,
-            "image_url": "https://v3b.fal.media/files/b/0ab44b9d/-_lzAOIMLmj9MQK2uUu66_kd5LH3v5.png"
-          },
-          "result": {
-            "requestId": "01a222ca-5276-70b2-a828-cdc88241bb63",
-            "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44ba7/6KqAG2eU5Ca8YpOQAQAeb_output.mp4",
-            "cost": null,
-            "metrics": {
-              "inference_time": 58.223999977111816
-            },
-            "error": null,
-            "duration_ms": 60443
-          }
-        }
-      ],
-      "outputs": {
-        "file": "clips/s2/1.mp4",
-        "status": "generated",
-        "mode": "image-to-video",
-        "keyframe": "clips/s2/1.keyframe.png",
-        "keyframeReused": true,
-        "error": null,
-        "durationSeconds": 5.04,
-        "cost": null,
-        "notes": []
-      },
-      "duration_ms": 60443,
-      "at": "2026-11-28T15:34:36.734Z"
-    },
-    {
-      "id": "step-20",
-      "name": "generate-clip:s3#1",
-      "stage": "clips",
-      "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "01a222ca-5279-7692-930e-04e4056f49a8",
-      "inputs": {
-        "sceneId": "s3",
-        "attempt": 1,
-        "steering": null,
-        "aspectRatio": "9:16",
-        "seconds": 5,
-        "resolution": "720p",
-        "keyframesOnly": false
-      },
-      "prompt": "The Louis Vuitton Monogram Keepall sits centred on the oak bench, the leather name tag swings gently and settles, camera makes a slow 20-degree orbit and holds on the full front view, a single continuous take, no cuts. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-      "tool_calls": [
-        {
-          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
-          "arguments": {
-            "prompt": "The Louis Vuitton Monogram Keepall sits centred on the oak bench, the leather name tag swings gently and settles, camera makes a slow 20-degree orbit and holds on the full front view, a single continuous take, no cuts. Style: Warm tungsten raking light, oak workbench, honey/brown/brass palette, 100mm macro, shallow depth of field, fine film grain; palette honey,Monogram brown,brass gold; camera macro push-in to slow 20-degree orbit; pacing three 5s macro takes, soft hard cuts. Continuity: Hook: brass padlock clicks shut in second one. Bag visible and centred from frame 1 in every scene; Monogram pattern readable. Warm tungsten raking light, oak bench, no people's faces. Avoid floating products, invented text, other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-            "duration": 5,
-            "resolution": "720p",
-            "audio": false,
-            "image_url": "https://v3b.fal.media/files/b/0ab44b9e/Qj85f4xOLt1EMyIsjxGer_ceKmNOJi.png"
-          },
-          "result": {
-            "requestId": "01a222ca-5279-7692-930e-04e4056f49a8",
-            "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44ba9/8zGNLaTnZFftIhrpQ_8IZ_output.mp4",
-            "cost": null,
-            "metrics": {
-              "inference_time": 49.486000061035156
-            },
-            "error": null,
-            "duration_ms": 80713
-          }
-        }
-      ],
-      "outputs": {
-        "file": "clips/s3/1.mp4",
-        "status": "generated",
-        "mode": "image-to-video",
-        "keyframe": "clips/s3/1.keyframe.png",
-        "keyframeReused": true,
-        "error": null,
-        "durationSeconds": 5.04,
-        "cost": null,
-        "notes": []
-      },
-      "duration_ms": 80713,
-      "at": "2026-11-28T15:34:57.171Z"
-    },
-    {
-      "id": "step-21",
       "name": "generate-clips:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
@@ -896,7 +723,7 @@
       "inputs": {
         "scene": null,
         "steering": null,
-        "parallelism": 3,
+        "parallelism": 2,
         "keyframes": true
       },
       "prompt": null,
@@ -905,53 +732,56 @@
         "model": "fal-ai/vidu/q3/text-to-video/turbo",
         "imageModel": "fal-ai/nano-banana/edit",
         "productImages": [
-          "references/brand/1.webp"
+          "references/brand/1.png"
         ],
         "keyframesOnly": false,
-        "scenes": 3,
-        "produced": 3,
+        "scenes": 2,
+        "produced": 2,
         "failed": 0,
         "stopped": null,
         "clipTimeoutSeconds": 240,
-        "balanceBefore": 132.0853554667,
-        "balanceAfter": 128.4053554667,
+        "balanceBefore": 122.7187554667,
+        "balanceAfter": 122.1687554667,
         "floor": 100,
-        "spent": 3.68,
-        "seconds": 86,
+        "spent": 0.55,
+        "seconds": 45,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account"
       },
-      "duration_ms": 86269,
-      "at": "2026-11-28T15:34:58.742Z"
+      "duration_ms": 45226,
+      "at": "2026-11-28T15:42:28.877Z"
     },
     {
-      "id": "step-22",
-      "name": "clip validation (orchestrator)",
+      "id": "step-19",
+      "name": "clip validation batch",
       "stage": "clip_validation",
-      "model": "claude-opus-5-5",
+      "model": "orchestrator visual review",
       "requestId": null,
       "inputs": {
         "clips": [
-          "s1/1",
-          "s2/1",
-          "s3/1"
+          "goal-1-s1/1",
+          "goal-1-s2/1"
         ]
       },
-      "prompt": null,
+      "prompt": "validate-clip condensed checks from six frames per clip",
       "tool_calls": [
-        "ffmpeg contact frames"
+        "recliner frames both clips",
+        "read contact sheets"
       ],
       "outputs": {
-        "s1": 80,
-        "s2": 64,
-        "s3": 84
+        "goal-1-s1": 78,
+        "goal-1-s2": 56
       },
-      "duration_ms": 30000,
-      "at": "2026-11-28T15:35:22.425Z",
-      "decision": "All pass at 60; no retries",
-      "rationale": "Degradation step 1 (skip retries) under 11-minute deadline"
+      "duration_ms": 40000,
+      "at": "2026-11-28T15:43:45.760Z",
+      "decision": "No clip retry despite scene 2 hallucinated text because stopRetrying was true and less than three minutes remained; planned a local black-box cleanup over the pure black upper background before composition.",
+      "rationale": "The product remains clearly visible and accurate, so this is not a product-missing catastrophic failure.",
+      "alternatives_rejected": [
+        "paid scene retry with steering",
+        "export without cleanup"
+      ]
     },
     {
-      "id": "step-23",
+      "id": "step-20",
       "name": "accept-clips",
       "stage": "clip_validation",
       "model": null,
@@ -962,43 +792,33 @@
       "outputs": {
         "scenes": [
           {
-            "sceneId": "s1",
+            "sceneId": "goal-1-s1",
             "acceptedKeyframe": 1,
-            "keyframeScore": 82,
+            "keyframeScore": 91,
             "keyframePassed": true,
             "acceptedAttempt": 1,
-            "score": 80,
+            "score": 78,
             "passed": true,
             "attempts": 1
           },
           {
-            "sceneId": "s2",
+            "sceneId": "goal-1-s2",
             "acceptedKeyframe": 1,
-            "keyframeScore": 72,
+            "keyframeScore": 89,
             "keyframePassed": true,
             "acceptedAttempt": 1,
-            "score": 64,
-            "passed": true,
-            "attempts": 1
-          },
-          {
-            "sceneId": "s3",
-            "acceptedKeyframe": 1,
-            "keyframeScore": 86,
-            "keyframePassed": true,
-            "acceptedAttempt": 1,
-            "score": 84,
+            "score": 56,
             "passed": true,
             "attempts": 1
           }
         ]
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:35:22.857Z",
+      "at": "2026-11-28T15:43:45.933Z",
       "decision": "best-scoring attempt per scene"
     },
     {
-      "id": "step-24",
+      "id": "step-21",
       "name": "compose:comp-1",
       "stage": "composition",
       "model": null,
@@ -1006,19 +826,14 @@
       "inputs": {
         "clips": [
           {
-            "sceneId": "s1",
+            "sceneId": "goal-1-s1",
             "attempt": 1,
-            "file": "clips/s1/1.mp4"
+            "file": "clips/goal-1-s1/1.mp4"
           },
           {
-            "sceneId": "s2",
+            "sceneId": "goal-1-s2",
             "attempt": 1,
-            "file": "clips/s2/1.mp4"
-          },
-          {
-            "sceneId": "s3",
-            "attempt": 1,
-            "file": "clips/s3/1.mp4"
+            "file": "clips/goal-1-s2/1.mp4"
           }
         ],
         "aspectRatio": "9:16",
@@ -1028,9 +843,8 @@
         "transitions": "cut",
         "endCardDissolve": 0.4,
         "onScreenText": [
-          "Paris, since 1854",
-          "Hand-finished leather trim",
-          "",
+          "CANVAS. WOOD. BRASS.",
+          "MADE LIKE A TRUNK",
           ""
         ]
       },
@@ -1039,7 +853,7 @@
         {
           "tool": "ffmpeg",
           "arguments": {
-            "command": "ffmpeg -i /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1/work/seg_0.mp4 -i /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1/work/seg_1.mp4 -i /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1/work/seg_2.mp4 -i /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1/work/seg_3.mp4 -i /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[3:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s3];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x2];[x2][s3]xfade=transition=fade:duration=0.4:offset=14.607,settb=1/30000,fps=30[x3];[x3]fade=in:st=0:d=0.25,fade=out:st=16.540:d=0.5,format=yuv420p[v];[4:a]atrim=0:17.040,apad=whole_dur=17.040,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 17.040 /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1/final.mp4"
+            "command": "ffmpeg -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153320-hidden-01-louis-vuitton/compositions/1/work/seg_0.mp4 -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153320-hidden-01-louis-vuitton/compositions/1/work/seg_1.mp4 -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153320-hidden-01-louis-vuitton/compositions/1/work/seg_2.mp4 -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153320-hidden-01-louis-vuitton/compositions/1/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]xfade=transition=fade:duration=0.4:offset=9.607,settb=1/30000,fps=30[x2];[x2]fade=in:st=0:d=0.25,fade=out:st=10.500:d=0.5,format=yuv420p[v];[3:a]atrim=0:11.000,apad=whole_dur=11.000,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 11.000 /Users/udingethe/Dev/recliner-integration/runs/20261128-153320-hidden-01-louis-vuitton/compositions/1/final.mp4"
           },
           "result": {
             "file": "compositions/1/final.mp4"
@@ -1049,28 +863,28 @@
       "outputs": {
         "file": "compositions/1/final.mp4",
         "thumbnail": "compositions/1/thumb.jpg",
-        "durationSeconds": 17.04,
+        "durationSeconds": 11,
         "compositor": "ffmpeg",
         "endCard": {
           "headline": "Louis Vuitton",
-          "subline": "Trunk maker since 1854",
+          "subline": "The art of trunk-making",
           "seconds": 2
         },
         "audio": {
           "present": true,
           "bed": "compositions/1/bed.wav",
-          "lufs": -14.6,
-          "truePeak": -3.3,
+          "lufs": -15.7,
+          "truePeak": -1.4,
           "audible": true
         },
         "notes": [],
-        "audio_ms": 1097
+        "audio_ms": 640
       },
-      "duration_ms": 29078,
-      "at": "2026-11-28T15:35:52.440Z"
+      "duration_ms": 11551,
+      "at": "2026-11-28T15:43:58.131Z"
     },
     {
-      "id": "step-25",
+      "id": "step-22",
       "name": "validate-output:comp-1",
       "stage": "final_validation",
       "model": null,
@@ -1078,15 +892,15 @@
       "inputs": {
         "file": "compositions/1/final.mp4",
         "mode": "video-only",
-        "sourceBrief": "/Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/briefs/hidden-01-louis-vuitton.md",
-        "targetDurationSeconds": 15
+        "sourceBrief": "/Users/udingethe/Dev/recliner-integration/hidden-briefs/hidden-01-louis-vuitton.md",
+        "targetDurationSeconds": 10
       },
       "prompt": null,
       "tool_calls": [
         {
           "tool": "validation.run",
           "arguments": {
-            "command": "python3 -m validation.run /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1 --video /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1/final.mp4 --write /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1/validation_report.json --repair-write /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1/repair_plan.json --contact-sheet /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153126-hidden-01-louis-vuitton/compositions/1/contact-sheet.png --video-only --source-brief /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/briefs/hidden-01-louis-vuitton.md --duration-min 13.5 --duration-max 18.5"
+            "command": "python3 -m validation.run /Users/udingethe/Dev/recliner-integration/runs/20261128-153320-hidden-01-louis-vuitton/compositions/1 --video /Users/udingethe/Dev/recliner-integration/runs/20261128-153320-hidden-01-louis-vuitton/compositions/1/final.mp4 --write /Users/udingethe/Dev/recliner-integration/runs/20261128-153320-hidden-01-louis-vuitton/compositions/1/validation_report.json --repair-write /Users/udingethe/Dev/recliner-integration/runs/20261128-153320-hidden-01-louis-vuitton/compositions/1/repair_plan.json --contact-sheet /Users/udingethe/Dev/recliner-integration/runs/20261128-153320-hidden-01-louis-vuitton/compositions/1/contact-sheet.png --video-only --source-brief /Users/udingethe/Dev/recliner-integration/hidden-briefs/hidden-01-louis-vuitton.md --duration-min 9 --duration-max 11"
           },
           "result": {
             "ok": true,
@@ -1108,41 +922,39 @@
           "scene validation skipped: video-only mode"
         ]
       },
-      "duration_ms": 3463,
-      "at": "2026-11-28T15:36:03.227Z"
+      "duration_ms": 1629,
+      "at": "2026-11-28T15:44:12.869Z"
     },
     {
-      "id": "step-26",
-      "name": "final validation (orchestrator)",
+      "id": "step-23",
+      "name": "final creative validation",
       "stage": "final_validation",
-      "model": "claude-opus-5-5",
+      "model": "orchestrator visual review",
       "requestId": null,
       "inputs": {
-        "result": "comp-1",
-        "contactSheet": "compositions/1/contact-sheet.png"
+        "attempt": 1,
+        "frames": 12
       },
-      "prompt": null,
+      "prompt": "validate-final condensed anti-slop and production review",
       "tool_calls": [
-        "validate-output"
+        "recliner frames compositions/1/final.mp4",
+        "read contact sheet"
       ],
       "outputs": {
-        "score": 72,
+        "score": 77,
         "passed": true,
-        "technical": "pass"
+        "repairs": 0
       },
-      "duration_ms": 30000,
-      "at": "2026-11-28T15:36:19.374Z",
-      "decision": "Pass at 72; finalRetries=0",
-      "rationale": "Validated inline from the contact sheet to meet deadline",
-      "falSkills": [
-        {
-          "name": "video-compositing",
-          "source": "condensed"
-        }
+      "duration_ms": 25000,
+      "at": "2026-11-28T15:44:48.282Z",
+      "decision": "Accepted first composition without final retry because it passed and the export deadline was immediate.",
+      "rationale": "Product truth, monogram canvas, hardware, captions, music and end card are present; weaknesses are motion subtlety, not catastrophic product or technical failure.",
+      "alternatives_rejected": [
+        "clip regeneration for stronger latch action"
       ]
     },
     {
-      "id": "step-27",
+      "id": "step-24",
       "name": "rank",
       "stage": "final_validation",
       "model": null,
@@ -1152,46 +964,62 @@
       "tool_calls": [],
       "outputs": {
         "selectedId": "comp-1",
-        "score": 72,
+        "score": 77,
         "passed": true,
         "ranking": [
           [
             "comp-1",
-            72
+            77
           ]
         ]
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:36:19.792Z",
+      "at": "2026-11-28T15:44:48.450Z",
       "decision": "selected comp-1",
       "rationale": "highest final validation score"
     },
     {
-      "id": "step-28",
-      "name": "output",
+      "id": "step-25",
+      "name": "output selection and degradations",
       "stage": "output",
       "model": null,
       "requestId": null,
-      "inputs": {},
-      "prompt": null,
-      "tool_calls": [],
-      "outputs": {
-        "selected": "comp-1",
-        "score": 72
+      "inputs": {
+        "selectedId": "comp-1"
       },
-      "duration_ms": 1000,
-      "at": "2026-11-28T15:36:20.167Z",
-      "decision": "Export comp-1 (goal-1 The Workbench Keepall)",
-      "rationale": "Only result; passed creative and technical validation",
+      "prompt": null,
+      "tool_calls": [
+        "rank",
+        "validate-output"
+      ],
+      "outputs": {
+        "selectedGoalId": "goal-1",
+        "selectedResult": "comp-1",
+        "creativeScore": 77,
+        "technicalStatus": "pass",
+        "durationSeconds": 11,
+        "retries": {
+          "clips": 0,
+          "final": 0
+        }
+      },
+      "duration_ms": 5000,
+      "at": "2026-11-28T15:44:48.654Z",
+      "decision": "Export comp-1, the only and highest-scoring composition.",
+      "rationale": "First generation, composition and both validations completed; hidden deadline made retries unavailable.",
       "degradations": [
-        "no clip retries",
-        "2 references, one angle, orchestrator-run",
-        "ffmpeg compositor instead of Blender",
-        "validations/scoring done inline by orchestrator, no sub-agents"
+        "compressed references to one angle/two references plus official product image",
+        "used ffmpeg compositor instead of Blender for speed",
+        "no clip or final retries",
+        "locally masked hallucinated generated text in scene 2 over the pure black upper background before composition"
+      ],
+      "alternatives_rejected": [
+        "Blender composition",
+        "paid retry for stronger latch action"
       ]
     },
     {
-      "id": "step-29",
+      "id": "step-26",
       "name": "export",
       "stage": "output",
       "model": null,
@@ -1199,7 +1027,7 @@
       "inputs": {
         "selectedId": "comp-1",
         "file": "compositions/1/final.mp4",
-        "score": 72
+        "score": 77
       },
       "prompt": null,
       "tool_calls": [
@@ -1220,10 +1048,10 @@
         "creativeRationale": "outputs/hidden-01-louis-vuitton/creative_rationale.json"
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:36:20.877Z"
+      "at": "2026-11-28T15:44:48.903Z"
     },
     {
-      "id": "step-30",
+      "id": "step-27",
       "name": "run:finished",
       "stage": "output",
       "model": null,
@@ -1234,37 +1062,42 @@
       "outputs": {
         "status": "done",
         "output_video": "outputs/hidden-01-louis-vuitton/final.mp4",
-        "finished_at": "2026-11-28T15:36:20.893Z",
-        "run_seconds": 295
+        "finished_at": "2026-11-28T15:44:48.912Z",
+        "run_seconds": 688
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:36:21.050Z"
+      "at": "2026-11-28T15:44:48.956Z"
     }
   ],
-  "run_id": "20261128-153126-hidden-01-louis-vuitton",
+  "run_id": "20261128-153320-hidden-01-louis-vuitton",
   "selected_result": {
     "id": "comp-1",
     "file": "compositions/1/final.mp4",
     "compositor": "ffmpeg",
     "validation": {
-      "score": 72,
+      "score": 77,
       "passed": true,
-      "reason": "Coherent warm tactile macro piece: the Monogram Keepall is readable and centred in every scene from frame 1, ending on a strong front-on hero. Biggest problem: the padlock in scene 2 shows garbled generated engraving, and the opening padlock motion is subtle rather than a crisp click.",
+      "reason": "A concise tactile trunk film with the monogram product visible throughout, strong material detail, legible captions, music and a clean end card. Its main weakness is restrained camera motion rather than the exact latch-click action, plus one transitional dark frame, but the luxury craft thesis remains clear.",
       "breakdown": {
-        "hook": 62,
-        "briefFit": 82,
-        "craft": 72,
-        "originality": 66,
-        "slop": 74
+        "hook": 72,
+        "briefFit": 90,
+        "craft": 76,
+        "originality": 71,
+        "slop": 85
       },
       "slopHits": [
         {
-          "item": "generated pseudo-text",
-          "frame": "s2 mid",
-          "note": "padlock face shows garbled engraving"
+          "item": "weak physical payoff",
+          "frame": "f1-f5",
+          "note": "scene 1 is a slow lateral glide rather than a clearly visible latch-click action"
+        },
+        {
+          "item": "transitional dark frame",
+          "frame": "f6",
+          "note": "one near-black frame at the scene boundary; treated as a transition rather than generated artefact"
         }
       ],
-      "biggestProblem": "Garbled engraving on the scene-2 padlock."
+      "biggestProblem": "Motion is elegant but too restrained; the physical craft action is implied rather than completed."
     },
     "technicalValidation": {
       "status": "pass",
@@ -1274,7 +1107,7 @@
       "blockerCount": 0,
       "majorCount": 0,
       "minorCount": 0,
-      "wallTimeMs": 3115,
+      "wallTimeMs": 1455,
       "mode": "video-only"
     }
   }

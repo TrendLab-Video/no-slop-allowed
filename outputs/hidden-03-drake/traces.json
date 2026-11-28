@@ -1,8 +1,8 @@
 {
-  "brief": "briefs/hidden-03-drake.md",
+  "brief": "hidden-briefs/hidden-03-drake.md",
   "output_video": "outputs/hidden-03-drake/final.mp4",
-  "started_at": "2026-11-28T15:31:23.417Z",
-  "finished_at": "2026-11-28T15:35:49.792Z",
+  "started_at": "2026-11-28T15:33:21.222Z",
+  "finished_at": "2026-11-28T15:43:45.882Z",
   "steps": [
     {
       "id": "step-1",
@@ -17,9 +17,9 @@
       "tool_calls": [],
       "outputs": {
         "brief": {
-          "runId": "20261128-153123-hidden-03-drake",
+          "runId": "20261128-153321-hidden-03-drake",
           "source": "file",
-          "file": "briefs/hidden-03-drake.md",
+          "file": "hidden-briefs/hidden-03-drake.md",
           "promote": "Drake",
           "objective": "A Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.",
           "url": "https://drakerelated.com/",
@@ -29,22 +29,22 @@
           "aspectRatio": "9:16",
           "notes": "",
           "raw": "# Drake\n\nURL: https://drakerelated.com/\n\nA Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.",
-          "submittedAt": "2026-11-28T15:31:23.494Z"
+          "submittedAt": "2026-11-28T15:33:21.268Z"
         },
         "config": {
-          "effort": 2,
-          "scenes": 3,
+          "effort": 1,
+          "scenes": 2,
           "clipSeconds": 5,
-          "parallelism": 3,
+          "parallelism": 2,
           "videoModel": "fal-ai/vidu/q3/text-to-video/turbo",
           "imageModel": "fal-ai/flux/schnell",
-          "resolution": "720p",
-          "referencesCount": 3,
-          "goalsCount": 5,
+          "resolution": "480p",
+          "referencesCount": 2,
+          "goalsCount": 3,
           "clipRetries": 1,
           "finalRetries": 0,
-          "passScore": 60,
-          "timeBudgetMinutes": 12,
+          "passScore": 50,
+          "timeBudgetMinutes": 6,
           "scorer": "haiku",
           "compositor": "blender",
           "audio": true,
@@ -52,7 +52,7 @@
         }
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:31:23.561Z"
+      "at": "2026-11-28T15:33:21.307Z"
     },
     {
       "id": "step-2",
@@ -69,7 +69,7 @@
           "result": {
             "ok": true,
             "status": 200,
-            "balance": 132.2227554667,
+            "balance": 131.4853554667,
             "reason": null
           }
         }
@@ -77,163 +77,226 @@
       "outputs": {
         "ok": true,
         "reason": null,
-        "balance": 132.2227554667,
+        "balance": 131.4853554667,
         "floor": 100,
-        "headroom": 32.22
+        "headroom": 31.49
       },
-      "duration_ms": 1234,
-      "at": "2026-11-28T15:31:29.611Z"
+      "duration_ms": 1394,
+      "at": "2026-11-28T15:34:24.277Z"
     },
     {
       "id": "step-3",
-      "name": "search",
-      "stage": "references",
-      "model": "tavily",
-      "requestId": null,
-      "inputs": {
-        "query": "album rollout visualizer vinyl unboxing TikTok viral music promo night city",
-        "max": 5,
-        "recency": "year"
-      },
-      "prompt": null,
-      "tool_calls": [
-        {
-          "tool": "tavily",
-          "arguments": {
-            "query": "album rollout visualizer vinyl unboxing TikTok viral music promo night city"
-          },
-          "result": {
-            "results": 4,
-            "images": 5
-          }
-        }
-      ],
-      "outputs": {
-        "urls": [
-          "https://www.tiktok.com/discover/what-tiktok-gift-plays-music",
-          "https://rachelberryman.com/s/Berryman-RA-2025-Analysing-Virtual-Influencers-PhD-Thesis.pdf",
-          "https://tavily.com/knowledge/company/jHIaUVeHDsp8",
-          "https://www.scribd.com/document/967417059/AI-Prompt-Engineering-Bible-7-Books-in-1-Beginner-To-Pro-System-to-Master-ChatGPT-and-Generative-AI-for-Powerful-Results-and-Real-Income-nodrm"
-        ]
-      },
-      "duration_ms": 3824,
-      "at": "2026-11-28T15:31:43.500Z"
-    },
-    {
-      "id": "step-4",
-      "name": "search",
-      "stage": "references",
-      "model": "tavily",
-      "requestId": null,
-      "inputs": {
-        "query": "Drake Take Care Views Scorpion album cover vinyl Toronto CN Tower OVO",
-        "max": 5,
-        "recency": "year"
-      },
-      "prompt": null,
-      "tool_calls": [
-        {
-          "tool": "tavily",
-          "arguments": {
-            "query": "Drake Take Care Views Scorpion album cover vinyl Toronto CN Tower OVO"
-          },
-          "result": {
-            "results": 5,
-            "images": 5
-          }
-        }
-      ],
-      "outputs": {
-        "urls": [
-          "https://www.complex.com/music/a/complexstaff3/best-drake-vinyl-cds-buy-on-complex",
-          "https://linkedin.com/in/scorpion-sting-4969732a",
-          "https://linkedin.com/in/scorpion-jacks-116699175",
-          "https://tavily.com/knowledge/company/x3S6kggMEwRr",
-          "https://tavily.com/knowledge/company/XZEibS5Us0oF"
-        ]
-      },
-      "duration_ms": 4680,
-      "at": "2026-11-28T15:31:44.342Z"
-    },
-    {
-      "id": "step-5",
-      "name": "references-merge",
+      "name": "fetch-ref",
       "stage": "references",
       "model": null,
       "requestId": null,
       "inputs": {
-        "queries": 2
+        "referenceId": "brand",
+        "url": "https://drakerelated.com/",
+        "kind": "brand"
       },
       "prompt": null,
       "tool_calls": [
         {
-          "tool": "recliner search",
-          "provider": "tavily",
-          "count": 2
+          "tool": "fetch",
+          "arguments": {
+            "url": "https://drakerelated.com/"
+          },
+          "result": 200
         }
       ],
       "outputs": {
-        "references": 2,
-        "productImages": 0
+        "ok": true,
+        "referenceId": "brand",
+        "mode": "image",
+        "files": [
+          "references/brand/1.webp",
+          "references/brand/2.webp"
+        ],
+        "sources": {
+          "references/brand/1.webp": {
+            "url": "https://cdn.shopify.com/s/files/1/0454/5616/2972/files/cover-image_1b6f9254-77d4-4b0a-abdf-e3119f0ff44a.webp?v=1686597752",
+            "via": "page"
+          },
+          "references/brand/2.webp": {
+            "url": "https://cdn.shopify.com/s/files/1/0454/5616/2972/files/front_frozen.png?v=1777936635?w=100",
+            "via": "page"
+          }
+        },
+        "recordedIn": "references.json"
       },
-      "duration_ms": 25000,
-      "at": "2026-11-28T15:32:00.853Z",
-      "decision": "orchestrator wrote references directly, 2 refs",
-      "rationale": "hard 11-minute deadline; degradation step 2 (fewer references); Tavily results weak so known formats with null metrics",
-      "likenessRule": "no portraits or album covers with the artist face used; productImages empty",
-      "falSkills": [
+      "duration_ms": 516,
+      "at": "2026-11-28T15:35:25.079Z"
+    },
+    {
+      "id": "step-4",
+      "name": "fetch-ref",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "referenceId": "ref-2",
+        "url": "https://www.tiktok.com/@rap/video/7231353234437328171?lang=en",
+        "kind": "reference"
+      },
+      "prompt": null,
+      "tool_calls": [
         {
-          "name": "cinematography",
-          "source": "condensed"
+          "tool": "yt-dlp",
+          "arguments": {
+            "url": "https://www.tiktok.com/@rap/video/7231353234437328171?lang=en"
+          },
+          "result": "ok"
         }
-      ]
+      ],
+      "outputs": {
+        "ok": true,
+        "referenceId": "ref-2",
+        "mode": "video",
+        "frames": [
+          "references/ref-2/frame-1.jpg",
+          "references/ref-2/frame-2.jpg",
+          "references/ref-2/frame-3.jpg",
+          "references/ref-2/frame-4.jpg",
+          "references/ref-2/frame-5.jpg",
+          "references/ref-2/frame-6.jpg"
+        ],
+        "durationSeconds": 40.97,
+        "cuts": 6,
+        "secondsPerShot": 5.85,
+        "metrics": {
+          "views": 454300,
+          "likes": 41500,
+          "comments": 150,
+          "shares": 964
+        },
+        "uploader": "rap",
+        "recordedIn": "references.json"
+      },
+      "duration_ms": 9321,
+      "at": "2026-11-28T15:35:33.884Z"
+    },
+    {
+      "id": "step-5",
+      "name": "fetch-ref",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "referenceId": "ref-1",
+        "url": "https://www.tiktok.com/@ovosound/video/7330766977801227562",
+        "kind": "reference"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "yt-dlp",
+          "arguments": {
+            "url": "https://www.tiktok.com/@ovosound/video/7330766977801227562"
+          },
+          "result": "ok"
+        }
+      ],
+      "outputs": {
+        "ok": true,
+        "referenceId": "ref-1",
+        "mode": "video",
+        "frames": [
+          "references/ref-1/frame-1.jpg",
+          "references/ref-1/frame-2.jpg",
+          "references/ref-1/frame-3.jpg",
+          "references/ref-1/frame-4.jpg",
+          "references/ref-1/frame-5.jpg",
+          "references/ref-1/frame-6.jpg"
+        ],
+        "durationSeconds": 43.95,
+        "cuts": 2,
+        "secondsPerShot": 14.65,
+        "metrics": {
+          "views": 31900,
+          "likes": 2344,
+          "comments": 24,
+          "shares": 61
+        },
+        "uploader": "ovosound",
+        "recordedIn": "references.json"
+      },
+      "duration_ms": 9397,
+      "at": "2026-11-28T15:35:33.956Z"
     },
     {
       "id": "step-6",
-      "name": "goals-written",
-      "stage": "goals",
-      "model": "claude-opus-5-5",
+      "name": "references research compressed for hidden brief",
+      "stage": "references",
+      "model": null,
       "requestId": null,
       "inputs": {
-        "references": 2
+        "briefSlug": "hidden-03-drake",
+        "angle": "platform/native plus transfer",
+        "capSeconds": 90
       },
       "prompt": null,
-      "tool_calls": [],
-      "outputs": {
-        "goals": 5
-      },
-      "duration_ms": 40000,
-      "at": "2026-11-28T15:32:45.296Z",
-      "decision": "orchestrator wrote goals directly; modality hint atmospheric music-culture as goal-1",
-      "rationale": "11-minute deadline, no sub-agent startup; avoided product-macro/physical-action and ring-pull opening from style memory",
-      "falSkills": [
+      "tool_calls": [
         {
-          "name": "fal-script-writer",
-          "source": "condensed"
+          "tool": "web_search",
+          "detail": "TikTok/OVO/Drake reference discovery"
         },
         {
-          "name": "fal-shot-craft",
-          "source": "condensed"
+          "tool": "fetch-ref",
+          "detail": "ref-1, ref-2 and drakerelated brand assets"
         }
       ],
-      "likenessRule": "no faces; figures from behind, hands, headphones only"
+      "outputs": {
+        "referenceIds": [
+          "ref-1",
+          "ref-2",
+          "brand"
+        ],
+        "count": 2,
+        "brandAssets": 2
+      },
+      "duration_ms": 95000,
+      "at": "2026-11-28T15:36:38.644Z",
+      "decision": "used 2 references in one compressed angle because hidden-brief time is short",
+      "rationale": "both references are directly grounded in Drake/OVO/Toronto and supply contrasting documentary modes: live-room performance and archival interview mythology",
+      "alternatives_rejected": [
+        "generic Drake performance compilation",
+        "long Take Care music video",
+        "unverified fan edits"
+      ],
+      "degradation": "single-angle compressed research; no separate transfer-angle agent"
     },
     {
       "id": "step-7",
-      "name": "scoring-self",
-      "stage": "scoring",
-      "model": "claude-opus-5-5",
+      "name": "goals written directly by orchestrator under hidden-brief time pressure",
+      "stage": "goals",
+      "model": "orchestrator",
       "requestId": null,
-      "inputs": {},
-      "prompt": "Does this goal match the intended brief?",
+      "inputs": {
+        "goalsCount": 3,
+        "scenes": 2,
+        "clipSeconds": 5,
+        "modalityHint": "talent documentary / rhythmic editorial / Toronto music mythology"
+      },
+      "prompt": "Write three genuinely distinct Drake goals grounded in Toronto, OVO, drakerelated.com and album mythology.",
       "tool_calls": [],
       "outputs": {
-        "selected": "goal-1"
+        "goalIds": [
+          "goal-1",
+          "goal-2",
+          "goal-3"
+        ],
+        "strongest": "goal-1"
       },
-      "duration_ms": 5000,
-      "at": "2026-11-28T15:32:45.462Z",
-      "decision": "orchestrator scored (last-resort path)",
-      "rationale": "deadline; no Haiku sub-agent startup"
+      "duration_ms": 42000,
+      "at": "2026-11-28T15:39:37.731Z",
+      "decision": "wrote goals directly instead of launching a slower sub-agent",
+      "rationale": "time cap required immediate execution; strongest goal uses the requested talent documentary/rhythmic editorial modality while avoiding the exact athlete-documentary hook pair in recent style memory",
+      "alternatives_rejected": [
+        "generic arena performance montage",
+        "simple album-cover slideshow",
+        "creator talking-head format incompatible with the artist brief"
+      ]
     },
     {
       "id": "step-8",
@@ -246,9 +309,7 @@
         "goals": [
           "goal-1",
           "goal-2",
-          "goal-3",
-          "goal-4",
-          "goal-5"
+          "goal-3"
         ],
         "requestedScorer": "haiku"
       },
@@ -258,195 +319,146 @@
         "scores": [
           {
             "goalId": "goal-1",
-            "confidence": 0.86,
-            "reason": "Atmospheric Toronto-at-night piece that names all three brief albums and promotes the music through record, city and listener without likeness."
+            "confidence": 0.89,
+            "reason": "Best match: Drake is central in a Toronto/OVO talent documentary with concrete studio, city, winter and arena-scale grounding, and it uses both reference modes without becoming generic performance content."
           },
           {
             "goalId": "goal-2",
-            "confidence": 0.7,
-            "reason": "Strong city mood but weaker link to the albums."
+            "confidence": 0.8,
+            "reason": "Strong album mythology and real Take Care/OVO grounding, but the technology-reenactment emphasis risks putting the hard drive ahead of Drake as the promoted subject."
           },
           {
             "goalId": "goal-3",
-            "confidence": 0.68,
-            "reason": "Studio is on brief but generic without the artist."
-          },
-          {
-            "goalId": "goal-4",
-            "confidence": 0.6,
-            "reason": "Crowds are hard to generate and risk implying a real event."
-          },
-          {
-            "goalId": "goal-5",
-            "confidence": 0.62,
-            "reason": "Pleasant but thin connection to the music."
+            "confidence": 0.73,
+            "reason": "Clearly Drake-specific and arena-scale yet introspective, but it uses less of the strongest interview/live-room reference evidence and is closer to a familiar empty-arena music promo."
           }
         ],
         "selectedGoalId": "goal-1",
-        "confidence": 0.86,
-        "creativeThesis": "One night in Toronto told through a record: the needle drops, the city listens, the sleeve comes home.",
+        "confidence": 0.89,
+        "creativeThesis": "Drake's Toronto mythology in two moves: the warm, red OVO studio where the sound is built, then the cold city scale it grew to command.",
         "realWorldGrounding": [
-          "Toronto skyline with the CN Tower and Lake Ontario at night",
-          "OVO Sound vinyl releases (Scorpion 2LP) as physical collectible objects",
-          "albums named from the brief: Take Care, Views, Scorpion"
+          "drakerelated.com imagery uses a saturated red studio interior with couch, keys, mixing equipment and microphone as an OVO-world anchor",
+          "Drake is a Toronto rapper, singer and songwriter whose albums Take Care, Views and Scorpion span hip-hop, R&B and pop",
+          "OVO Sound is Toronto-rooted and the reference post explicitly frames a live musical moment as 'Live From Toronto'",
+          "Toronto winter, snow, black SUVs and the city's arena scale recur in Drake/OVO visual mythology"
         ],
         "files": [
           "scores.json",
           "plan.json"
         ]
       },
-      "duration_ms": 80,
-      "at": "2026-11-28T15:32:45.645Z",
+      "duration_ms": 62,
+      "at": "2026-11-28T15:39:54.562Z",
       "decision": "selected goal-1",
-      "rationale": "Atmospheric Toronto-at-night piece that names all three brief albums and promotes the music through record, city and listener without likeness.",
+      "rationale": "Best match: Drake is central in a Toronto/OVO talent documentary with concrete studio, city, winter and arena-scale grounding, and it uses both reference modes without becoming generic performance content.",
       "fallback": null
     },
     {
       "id": "step-9",
       "name": "keyframe:goal-1-s1#1",
       "stage": "clips",
-      "model": "fal-ai/flux/schnell",
-      "requestId": "01a222c9-ae92-7b20-95c4-7e35a6aa6ae0",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "01a222d0-3bcd-70a3-b766-69913ce1d5db",
       "inputs": {
         "sceneId": "goal-1-s1",
         "attempt": 1,
         "steering": null,
         "aspectRatio": "9:16",
         "seconds": 5,
-        "resolution": "720p",
+        "resolution": "480p",
         "keyframesOnly": true
       },
-      "prompt": "Macro close-up, low angle: a black 12-inch vinyl record with a plain cream centre label spinning on a black turntable platter, the silver tonearm needle just above the grooves, centred in frame, warm amber lamp light from the left, deep navy room shadows, blurred city lights through a window behind, dust motes, 35mm film grain. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "Medium close-up: Drake, the Toronto rapper, centred in frame in a black OVO hoodie with a small owl pendant, seated at a drum machine inside a saturated red-orange Toronto studio modeled on drakerelated.com: large couch, keyboards, mixing equipment, microphone and cables around him; his right hand is frozen just above one drum pad, jaw calm and focused, snow-blue night and a distant CN Tower silhouette visible through a narrow window behind him, warm practical lamps from the left, cold window light from the right, 35mm documentary film grain, no text anywhere. Style: Talent documentary / rhythmic editorial: saturated red studio practicals, blue-white winter night, 35mm grain, handheld but composed, introspective OVO atmosphere with arena-scale negative space. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
       "tool_calls": [
         {
-          "tool": "fal:fal-ai/flux/schnell",
+          "tool": "fal:fal-ai/nano-banana/edit",
           "arguments": {
-            "prompt": "Macro close-up, low angle: a black 12-inch vinyl record with a plain cream centre label spinning on a black turntable platter, the silver tonearm needle just above the grooves, centred in frame, warm amber lamp light from the left, deep navy room shadows, blurred city lights through a window behind, dust motes, 35mm film grain. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "image_size": "portrait_16_9",
+            "prompt": "Medium close-up: Drake, the Toronto rapper, centred in frame in a black OVO hoodie with a small owl pendant, seated at a drum machine inside a saturated red-orange Toronto studio modeled on drakerelated.com: large couch, keyboards, mixing equipment, microphone and cables around him; his right hand is frozen just above one drum pad, jaw calm and focused, snow-blue night and a distant CN Tower silhouette visible through a narrow window behind him, warm practical lamps from the left, cold window light from the right, 35mm documentary film grain, no text anywhere. Style: Talent documentary / rhythmic editorial: saturated red studio practicals, blue-white winter night, 35mm grain, handheld but composed, introspective OVO atmosphere with arena-scale negative space. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
+            "aspect_ratio": "9:16",
             "num_images": 1,
             "output_format": "png",
-            "enable_safety_checker": true
+            "image_urls": [
+              "references/ref-2/frame-1.jpg"
+            ]
           },
           "result": {
-            "requestId": "01a222c9-ae92-7b20-95c4-7e35a6aa6ae0",
+            "requestId": "01a222d0-3bcd-70a3-b766-69913ce1d5db",
             "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44b9d/ejV0SblcPu8xiFsmR_80X.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bc8/Hup0ESEsfrpiTr3Vp_FvP_q3244EEe.png",
             "cost": null,
             "metrics": {
-              "inference_time": 0.7839999198913574
+              "inference_time": 9.638999938964844
             },
             "error": null,
-            "duration_ms": 3607
+            "duration_ms": 12002
           }
         }
       ],
       "outputs": {
         "file": "clips/goal-1-s1/1.keyframe.png",
-        "productImages": null,
+        "productImages": [
+          "references/ref-2/frame-1.jpg"
+        ],
         "error": null,
         "cost": null
       },
-      "duration_ms": 3607,
-      "at": "2026-11-28T15:32:56.683Z"
+      "duration_ms": 12002,
+      "at": "2026-11-28T15:40:14.900Z"
     },
     {
       "id": "step-10",
-      "name": "keyframe:goal-1-s3#1",
-      "stage": "clips",
-      "model": "fal-ai/flux/schnell",
-      "requestId": "01a222c9-ae8a-7323-890a-a69785aaf1b9",
-      "inputs": {
-        "sceneId": "goal-1-s3",
-        "attempt": 1,
-        "steering": null,
-        "aspectRatio": "9:16",
-        "seconds": 5,
-        "resolution": "720p",
-        "keyframesOnly": true
-      },
-      "prompt": "Hero close-up, eye level: a plain matte black square vinyl record sleeve standing upright on a window sill beside a black 12-inch vinyl record with a plain cream centre label on a turntable, centred and filling the lower half of frame, Toronto night skyline and CN Tower glowing out of focus behind, warm gold lamp light, rain droplets on glass, 35mm grain. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-      "tool_calls": [
-        {
-          "tool": "fal:fal-ai/flux/schnell",
-          "arguments": {
-            "prompt": "Hero close-up, eye level: a plain matte black square vinyl record sleeve standing upright on a window sill beside a black 12-inch vinyl record with a plain cream centre label on a turntable, centred and filling the lower half of frame, Toronto night skyline and CN Tower glowing out of focus behind, warm gold lamp light, rain droplets on glass, 35mm grain. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "image_size": "portrait_16_9",
-            "num_images": 1,
-            "output_format": "png",
-            "enable_safety_checker": true
-          },
-          "result": {
-            "requestId": "01a222c9-ae8a-7323-890a-a69785aaf1b9",
-            "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44b9d/-W_M9PPf7RacQqrlb0280.png",
-            "cost": null,
-            "metrics": {
-              "inference_time": 0.8940000534057617
-            },
-            "error": null,
-            "duration_ms": 3694
-          }
-        }
-      ],
-      "outputs": {
-        "file": "clips/goal-1-s3/1.keyframe.png",
-        "productImages": null,
-        "error": null,
-        "cost": null
-      },
-      "duration_ms": 3694,
-      "at": "2026-11-28T15:32:56.754Z"
-    },
-    {
-      "id": "step-11",
       "name": "keyframe:goal-1-s2#1",
       "stage": "clips",
-      "model": "fal-ai/flux/schnell",
-      "requestId": "01a222c9-ae8a-7bb1-ba1b-cc344650482b",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "01a222d0-3c4c-7750-b337-cbf50b56d7c4",
       "inputs": {
         "sceneId": "goal-1-s2",
         "attempt": 1,
         "steering": null,
         "aspectRatio": "9:16",
         "seconds": 5,
-        "resolution": "720p",
+        "resolution": "480p",
         "keyframesOnly": true
       },
-      "prompt": "Wide shot from behind: an anonymous figure in a dark hoodie wearing black over-ear headphones, back to camera, silhouetted at a floor-to-ceiling window, the Toronto skyline at night beyond with the CN Tower lit and Lake Ontario dark, light rain on the glass, deep navy and sodium amber, centred composition, 35mm film grain. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "Wide low-angle establishing shot: Drake, the Toronto rapper, centred small but unmistakable in frame, wearing the same black OVO hoodie and small owl pendant, stepping out of a black SUV at the service entrance of a large Toronto arena at night; heavy snow, blue-white winter light, wet asphalt reflections, the CN Tower far in the background, arena concrete towering above him, one warm doorway light behind, documentary realism, 35mm grain, no text anywhere. Style: Talent documentary / rhythmic editorial: saturated red studio practicals, blue-white winter night, 35mm grain, handheld but composed, introspective OVO atmosphere with arena-scale negative space. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
       "tool_calls": [
         {
-          "tool": "fal:fal-ai/flux/schnell",
+          "tool": "fal:fal-ai/nano-banana/edit",
           "arguments": {
-            "prompt": "Wide shot from behind: an anonymous figure in a dark hoodie wearing black over-ear headphones, back to camera, silhouetted at a floor-to-ceiling window, the Toronto skyline at night beyond with the CN Tower lit and Lake Ontario dark, light rain on the glass, deep navy and sodium amber, centred composition, 35mm film grain. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "image_size": "portrait_16_9",
+            "prompt": "Wide low-angle establishing shot: Drake, the Toronto rapper, centred small but unmistakable in frame, wearing the same black OVO hoodie and small owl pendant, stepping out of a black SUV at the service entrance of a large Toronto arena at night; heavy snow, blue-white winter light, wet asphalt reflections, the CN Tower far in the background, arena concrete towering above him, one warm doorway light behind, documentary realism, 35mm grain, no text anywhere. Style: Talent documentary / rhythmic editorial: saturated red studio practicals, blue-white winter night, 35mm grain, handheld but composed, introspective OVO atmosphere with arena-scale negative space. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
+            "aspect_ratio": "9:16",
             "num_images": 1,
             "output_format": "png",
-            "enable_safety_checker": true
+            "image_urls": [
+              "references/ref-2/frame-1.jpg"
+            ]
           },
           "result": {
-            "requestId": "01a222c9-ae8a-7bb1-ba1b-cc344650482b",
+            "requestId": "01a222d0-3c4c-7750-b337-cbf50b56d7c4",
             "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44b9d/97b9x84AXZpi_QqMKMyxf.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bc8/pBJReEuBtpdaZ0LBNOCq7_v6XHP5SK.png",
             "cost": null,
             "metrics": {
-              "inference_time": 0.7860000133514404
+              "inference_time": 9.547999858856201
             },
             "error": null,
-            "duration_ms": 3730
+            "duration_ms": 12156
           }
         }
       ],
       "outputs": {
         "file": "clips/goal-1-s2/1.keyframe.png",
-        "productImages": null,
+        "productImages": [
+          "references/ref-2/frame-1.jpg"
+        ],
         "error": null,
         "cost": null
       },
-      "duration_ms": 3730,
-      "at": "2026-11-28T15:32:56.824Z"
+      "duration_ms": 12156,
+      "at": "2026-11-28T15:40:15.444Z"
     },
     {
-      "id": "step-12",
+      "id": "step-11",
       "name": "generate-keyframes:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
@@ -454,62 +466,35 @@
       "inputs": {
         "scene": null,
         "steering": null,
-        "parallelism": 3,
+        "parallelism": 2,
         "keyframes": true
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
         "model": "fal-ai/vidu/q3/text-to-video/turbo",
-        "imageModel": "fal-ai/flux/schnell",
-        "productImages": [],
+        "imageModel": "fal-ai/nano-banana/edit",
+        "productImages": [
+          "references/ref-2/frame-1.jpg"
+        ],
         "keyframesOnly": true,
-        "scenes": 3,
-        "produced": 3,
+        "scenes": 2,
+        "produced": 2,
         "failed": 0,
         "stopped": null,
         "clipTimeoutSeconds": 240,
-        "balanceBefore": 132.2227554667,
-        "balanceAfter": 132.2227554667,
+        "balanceBefore": 127.1725554667,
+        "balanceAfter": 126.4025554667,
         "floor": 100,
-        "spent": 0,
-        "seconds": 8,
+        "spent": 0.77,
+        "seconds": 17,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account"
       },
-      "duration_ms": 7715,
-      "at": "2026-11-28T15:32:58.102Z"
+      "duration_ms": 17125,
+      "at": "2026-11-28T15:40:16.790Z"
     },
     {
-      "id": "step-13",
-      "name": "keyframe-validation",
-      "stage": "clips",
-      "model": "claude-opus-5-5",
-      "requestId": null,
-      "inputs": {
-        "stills": 3
-      },
-      "prompt": null,
-      "tool_calls": [],
-      "outputs": {
-        "scores": [
-          82,
-          88,
-          85
-        ]
-      },
-      "duration_ms": 20000,
-      "at": "2026-11-28T15:33:16.934Z",
-      "decision": "orchestrator validated stills inline",
-      "rationale": "deadline; likeness check: no faces in any still",
-      "falSkills": [
-        {
-          "name": "fal-shot-craft",
-          "source": "condensed"
-        }
-      ]
-    },
-    {
-      "id": "step-14",
+      "id": "step-12",
       "name": "accept-clips",
       "stage": "clip_validation",
       "model": null,
@@ -522,7 +507,7 @@
           {
             "sceneId": "goal-1-s1",
             "acceptedKeyframe": 1,
-            "keyframeScore": 82,
+            "keyframeScore": 92,
             "keyframePassed": true,
             "acceptedAttempt": null,
             "score": null,
@@ -532,17 +517,7 @@
           {
             "sceneId": "goal-1-s2",
             "acceptedKeyframe": 1,
-            "keyframeScore": 88,
-            "keyframePassed": true,
-            "acceptedAttempt": null,
-            "score": null,
-            "passed": false,
-            "attempts": 1
-          },
-          {
-            "sceneId": "goal-1-s3",
-            "acceptedKeyframe": 1,
-            "keyframeScore": 85,
+            "keyframeScore": 86,
             "keyframePassed": true,
             "acceptedAttempt": null,
             "score": null,
@@ -552,84 +527,84 @@
         ]
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:33:17.334Z",
+      "at": "2026-11-28T15:40:30.750Z",
       "decision": "best-scoring attempt per scene"
     },
     {
-      "id": "step-15",
+      "id": "step-13",
       "name": "audio:music",
       "stage": "composition",
       "model": "fal-ai/stable-audio-25/text-to-audio",
       "requestId": null,
       "inputs": {
-        "prompt": "Moody downtempo R&B instrumental, 70 bpm, filtered Rhodes chords, deep 808 sub, soft vinyl crackle; crackle only 0-1s, Rhodes enters on the needle drop, sub bass joins at 5s over the skyline, fullest at 10s on the sleeve, fades out for the end card; instrumental, no vocals, original composition.",
-        "seconds_total": 17
+        "prompt": "Nocturnal Toronto hip-hop and R&B hybrid, 82 bpm, deep sub bass, sparse minor-key piano, soft vinyl noise and restrained trap hats; isolated drum-machine hit at 0s, warm beat builds 1-5s, opens into colder spacious drums 5-10s, ends abruptly for the end card; instrumental, no vocals.",
+        "seconds_total": 12
       },
-      "prompt": "Moody downtempo R&B instrumental, 70 bpm, filtered Rhodes chords, deep 808 sub, soft vinyl crackle; crackle only 0-1s, Rhodes enters on the needle drop, sub bass joins at 5s over the skyline, fullest at 10s on the sleeve, fades out for the end card; instrumental, no vocals, original composition.",
+      "prompt": "Nocturnal Toronto hip-hop and R&B hybrid, 82 bpm, deep sub bass, sparse minor-key piano, soft vinyl noise and restrained trap hats; isolated drum-machine hit at 0s, warm beat builds 1-5s, opens into colder spacious drums 5-10s, ends abruptly for the end card; instrumental, no vocals.",
       "tool_calls": [
         {
           "tool": "fal:fal-ai/stable-audio-25/text-to-audio",
           "arguments": {
-            "prompt": "Moody downtempo R&B instrumental, 70 bpm, filtered Rhodes chords, deep 808 sub, soft vinyl crackle; crackle only 0-1s, Rhodes enters on the needle drop, sub bass joins at 5s over the skyline, fullest at 10s on the sleeve, fades out for the end card; instrumental, no vocals, original composition.",
-            "seconds_total": 17
+            "prompt": "Nocturnal Toronto hip-hop and R&B hybrid, 82 bpm, deep sub bass, sparse minor-key piano, soft vinyl noise and restrained trap hats; isolated drum-machine hit at 0s, warm beat builds 1-5s, opens into colder spacious drums 5-10s, ends abruptly for the end card; instrumental, no vocals.",
+            "seconds_total": 12
           },
           "result": {
-            "requestId": "01a222ca-189f-7ad0-a942-fdafed644a02",
+            "requestId": "01a222d0-b533-7d72-922e-fc943316ece3",
             "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44ba0/ocg_ifz7rHdTp3XMmYj5y_2VIzggEq.wav",
+            "url": "https://v3b.fal.media/files/b/0ab44bcb/jUFlmo5-x0Go1-Fxi450U_KQwI5x3j.wav",
             "cost": null,
             "metrics": {
-              "inference_time": 3.5799999237060547
+              "inference_time": 3.763000011444092
             },
             "error": null,
-            "duration_ms": 5878
+            "duration_ms": 5667
           }
         }
       ],
       "outputs": {
         "status": "ok",
-        "url": "https://v3b.fal.media/files/b/0ab44ba0/ocg_ifz7rHdTp3XMmYj5y_2VIzggEq.wav",
+        "url": "https://v3b.fal.media/files/b/0ab44bcb/jUFlmo5-x0Go1-Fxi450U_KQwI5x3j.wav",
         "error": null
       },
-      "duration_ms": 5878,
-      "at": "2026-11-28T15:33:27.717Z"
+      "duration_ms": 5667,
+      "at": "2026-11-28T15:40:40.074Z"
     },
     {
-      "id": "step-16",
+      "id": "step-14",
       "name": "generate-clip:goal-1-s1#1",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "01a222ca-189a-76c0-9e24-78284cd5d86e",
+      "requestId": "01a222d0-b5ac-7c01-9afd-06ef0955df9d",
       "inputs": {
         "sceneId": "goal-1-s1",
         "attempt": 1,
         "steering": null,
         "aspectRatio": "9:16",
         "seconds": 5,
-        "resolution": "720p",
+        "resolution": "480p",
         "keyframesOnly": false
       },
-      "prompt": "The a black 12-inch vinyl record with a plain cream centre label spins as the silver tonearm lowers and the needle settles into the groove, a tiny glint runs along the grooves, camera pushes in slowly, a single continuous take, no cuts. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "Drake, the Toronto rapper in the black OVO hoodie, slams his right hand down onto the drum-machine pad, the red studio lights pulse subtly as he nods once into the rhythm and the machine keeps glowing, camera holds intimate handheld medium close-up with a slight push-in, his face and the drum machine remain central and sharp, ending on his hand lifting after the hit, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
       "tool_calls": [
         {
           "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
           "arguments": {
-            "prompt": "The a black 12-inch vinyl record with a plain cream centre label spins as the silver tonearm lowers and the needle settles into the groove, a tiny glint runs along the grooves, camera pushes in slowly, a single continuous take, no cuts. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "prompt": "Drake, the Toronto rapper in the black OVO hoodie, slams his right hand down onto the drum-machine pad, the red studio lights pulse subtly as he nods once into the rhythm and the machine keeps glowing, camera holds intimate handheld medium close-up with a slight push-in, his face and the drum machine remain central and sharp, ending on his hand lifting after the hit, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
             "duration": 5,
-            "resolution": "720p",
+            "resolution": "540p",
             "audio": false,
-            "image_url": "https://v3b.fal.media/files/b/0ab44b9d/ejV0SblcPu8xiFsmR_80X.png"
+            "image_url": "https://v3b.fal.media/files/b/0ab44bc8/Hup0ESEsfrpiTr3Vp_FvP_q3244EEe.png"
           },
           "result": {
-            "requestId": "01a222ca-189a-76c0-9e24-78284cd5d86e",
+            "requestId": "01a222d0-b5ac-7c01-9afd-06ef0955df9d",
             "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44ba4/d_X-sRgWTGi7DBZkp1fFt_output.mp4",
+            "url": "https://v3b.fal.media/files/b/0ab44bce/3t6RfNhLM2MLokHGV7MHH_output.mp4",
             "cost": null,
             "metrics": {
-              "inference_time": 49.478999853134155
+              "inference_time": 35.86899995803833
             },
             "error": null,
-            "duration_ms": 51319
+            "duration_ms": 38705
           }
         }
       ],
@@ -644,98 +619,45 @@
         "cost": null,
         "notes": []
       },
-      "duration_ms": 51319,
-      "at": "2026-11-28T15:34:13.018Z"
+      "duration_ms": 38705,
+      "at": "2026-11-28T15:41:13.060Z"
     },
     {
-      "id": "step-17",
-      "name": "generate-clip:goal-1-s3#1",
-      "stage": "clips",
-      "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "01a222ca-18a5-7e02-8e03-9752872ed6a9",
-      "inputs": {
-        "sceneId": "goal-1-s3",
-        "attempt": 1,
-        "steering": null,
-        "aspectRatio": "9:16",
-        "seconds": 5,
-        "resolution": "720p",
-        "keyframesOnly": false
-      },
-      "prompt": "The black vinyl sleeve stands on the sill while the record beside it keeps spinning, the city lights behind flicker on one by one, camera dollies slowly towards the sleeve, a single continuous take, no cuts. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-      "tool_calls": [
-        {
-          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
-          "arguments": {
-            "prompt": "The black vinyl sleeve stands on the sill while the record beside it keeps spinning, the city lights behind flicker on one by one, camera dollies slowly towards the sleeve, a single continuous take, no cuts. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-            "duration": 5,
-            "resolution": "720p",
-            "audio": false,
-            "image_url": "https://v3b.fal.media/files/b/0ab44b9d/-W_M9PPf7RacQqrlb0280.png"
-          },
-          "result": {
-            "requestId": "01a222ca-18a5-7e02-8e03-9752872ed6a9",
-            "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44ba4/Z43orPe60H4M4Weu2mSl-_output.mp4",
-            "cost": null,
-            "metrics": {
-              "inference_time": 51.40899991989136
-            },
-            "error": null,
-            "duration_ms": 53586
-          }
-        }
-      ],
-      "outputs": {
-        "file": "clips/goal-1-s3/1.mp4",
-        "status": "generated",
-        "mode": "image-to-video",
-        "keyframe": "clips/goal-1-s3/1.keyframe.png",
-        "keyframeReused": true,
-        "error": null,
-        "durationSeconds": 5.04,
-        "cost": null,
-        "notes": []
-      },
-      "duration_ms": 53586,
-      "at": "2026-11-28T15:34:14.155Z"
-    },
-    {
-      "id": "step-18",
+      "id": "step-15",
       "name": "generate-clip:goal-1-s2#1",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "01a222ca-189f-7d70-a4b0-09271abe9657",
+      "requestId": "01a222d0-b5ac-7113-9c39-9f7d23a8ed2d",
       "inputs": {
         "sceneId": "goal-1-s2",
         "attempt": 1,
         "steering": null,
         "aspectRatio": "9:16",
         "seconds": 5,
-        "resolution": "720p",
+        "resolution": "480p",
         "keyframesOnly": false
       },
-      "prompt": "The anonymous figure in black headphones, back to camera, slowly lifts a hand to press one ear cup, rain streaks down the glass and city lights shimmer, camera holds static, face never visible, a single continuous take, no cuts. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "Drake steps fully out of the black SUV into falling snow, the door closes behind him and he walks two deliberate steps toward the arena entrance while breath fogs in the cold air, camera slowly rises from low angle to reveal the scale of the building and distant CN Tower, ending as he reaches the warm doorway light, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
       "tool_calls": [
         {
           "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
           "arguments": {
-            "prompt": "The anonymous figure in black headphones, back to camera, slowly lifts a hand to press one ear cup, rain streaks down the glass and city lights shimmer, camera holds static, face never visible, a single continuous take, no cuts. Style: Night navy, sodium amber and warm gold; practical light only; 35mm grain; shallow depth of field; palette navy,amber,gold; camera macro push-in, locked window wide, slow dolly; pacing three slow 5s takes, hard cuts. Continuity: Hook: needle visibly touches vinyl in second one. Record or headphones visible in every scene. Deep navy and amber light world, slow camera moves. Listener only from behind or in silhouette, never a face. No readable words in frame, no other brands. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "prompt": "Drake steps fully out of the black SUV into falling snow, the door closes behind him and he walks two deliberate steps toward the arena entrance while breath fogs in the cold air, camera slowly rises from low angle to reveal the scale of the building and distant CN Tower, ending as he reaches the warm doorway light, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
             "duration": 5,
-            "resolution": "720p",
+            "resolution": "540p",
             "audio": false,
-            "image_url": "https://v3b.fal.media/files/b/0ab44b9d/97b9x84AXZpi_QqMKMyxf.png"
+            "image_url": "https://v3b.fal.media/files/b/0ab44bc8/pBJReEuBtpdaZ0LBNOCq7_v6XHP5SK.png"
           },
           "result": {
-            "requestId": "01a222ca-189f-7d70-a4b0-09271abe9657",
+            "requestId": "01a222d0-b5ac-7113-9c39-9f7d23a8ed2d",
             "status": "ok",
-            "url": "https://v3b.fal.media/files/b/0ab44ba6/j0jIoLDnyVRUJmGIfIe6p_output.mp4",
+            "url": "https://v3b.fal.media/files/b/0ab44bcf/mENgehrd0fCMUmV0WR0Bz_output.mp4",
             "cost": null,
             "metrics": {
-              "inference_time": 62.17300009727478
+              "inference_time": 48.105000019073486
             },
             "error": null,
-            "duration_ms": 64208
+            "duration_ms": 49332
           }
         }
       ],
@@ -750,11 +672,11 @@
         "cost": null,
         "notes": []
       },
-      "duration_ms": 64208,
-      "at": "2026-11-28T15:34:24.832Z"
+      "duration_ms": 49332,
+      "at": "2026-11-28T15:41:23.650Z"
     },
     {
-      "id": "step-19",
+      "id": "step-16",
       "name": "generate-clips:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
@@ -762,67 +684,72 @@
       "inputs": {
         "scene": null,
         "steering": null,
-        "parallelism": 3,
+        "parallelism": 2,
         "keyframes": true
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
         "model": "fal-ai/vidu/q3/text-to-video/turbo",
-        "imageModel": "fal-ai/flux/schnell",
-        "productImages": [],
+        "imageModel": "fal-ai/nano-banana/edit",
+        "productImages": [
+          "references/ref-2/frame-1.jpg"
+        ],
         "keyframesOnly": false,
-        "scenes": 3,
-        "produced": 3,
+        "scenes": 2,
+        "produced": 2,
         "failed": 0,
         "stopped": null,
         "clipTimeoutSeconds": 240,
-        "balanceBefore": 132.2047554667,
-        "balanceAfter": 131.4853554667,
+        "balanceBefore": 123.6279554667,
+        "balanceAfter": 123.3483554667,
         "floor": 100,
-        "spent": 0.7194,
-        "seconds": 69,
+        "spent": 0.2796,
+        "seconds": 54,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account"
       },
-      "duration_ms": 68891,
-      "at": "2026-11-28T15:34:26.395Z"
+      "duration_ms": 54274,
+      "at": "2026-11-28T15:41:25.156Z"
     },
     {
-      "id": "step-20",
-      "name": "clip-validation",
+      "id": "step-17",
+      "name": "clip validation compressed into one orchestrator pass",
       "stage": "clip_validation",
-      "model": "claude-opus-5-5",
+      "model": "orchestrator-visual-review",
       "requestId": null,
       "inputs": {
-        "clips": 3
+        "scenes": [
+          "goal-1-s1",
+          "goal-1-s2"
+        ],
+        "attempts": [
+          1,
+          1
+        ]
       },
-      "prompt": null,
+      "prompt": "Validate both clips against plan prompts, references and product/subject continuity.",
       "tool_calls": [
         {
-          "tool": "ffmpeg contact sheet"
+          "tool": "frames",
+          "detail": "6 frames extracted per clip"
         }
       ],
       "outputs": {
-        "scores": [
-          76,
-          74,
-          84
-        ]
+        "goal-1-s1": 82,
+        "goal-1-s2": 74,
+        "retries": 0
       },
-      "duration_ms": 30000,
-      "at": "2026-11-28T15:34:43.166Z",
-      "decision": "all passed; no retries",
-      "rationale": "all scores above passScore 60; degradation 1 (skip retries) also applied for deadline",
-      "likenessRule": "no face visible in any frame",
-      "falSkills": [
-        {
-          "name": "fal-shot-craft",
-          "source": "condensed"
-        }
+      "duration_ms": 45000,
+      "at": "2026-11-28T15:42:14.122Z",
+      "decision": "no retries despite minor scene-2 duplication",
+      "rationale": "stopRetrying was already true and the hidden-brief deadline left time only for composition and export; both clips passed the 50-point threshold with the subject clearly present",
+      "alternatives_rejected": [
+        "regenerate scene 2",
+        "drop scene 2"
       ]
     },
     {
-      "id": "step-21",
+      "id": "step-18",
       "name": "accept-clips",
       "stage": "clip_validation",
       "model": null,
@@ -835,41 +762,31 @@
           {
             "sceneId": "goal-1-s1",
             "acceptedKeyframe": 1,
-            "keyframeScore": 82,
+            "keyframeScore": 92,
             "keyframePassed": true,
             "acceptedAttempt": 1,
-            "score": 76,
+            "score": 82,
             "passed": true,
             "attempts": 1
           },
           {
             "sceneId": "goal-1-s2",
             "acceptedKeyframe": 1,
-            "keyframeScore": 88,
+            "keyframeScore": 86,
             "keyframePassed": true,
             "acceptedAttempt": 1,
             "score": 74,
-            "passed": true,
-            "attempts": 1
-          },
-          {
-            "sceneId": "goal-1-s3",
-            "acceptedKeyframe": 1,
-            "keyframeScore": 85,
-            "keyframePassed": true,
-            "acceptedAttempt": 1,
-            "score": 84,
             "passed": true,
             "attempts": 1
           }
         ]
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:34:43.505Z",
+      "at": "2026-11-28T15:42:14.280Z",
       "decision": "best-scoring attempt per scene"
     },
     {
-      "id": "step-22",
+      "id": "step-19",
       "name": "compose:comp-1",
       "stage": "composition",
       "model": null,
@@ -885,11 +802,6 @@
             "sceneId": "goal-1-s2",
             "attempt": 1,
             "file": "clips/goal-1-s2/1.mp4"
-          },
-          {
-            "sceneId": "goal-1-s3",
-            "attempt": 1,
-            "file": "clips/goal-1-s3/1.mp4"
           }
         ],
         "aspectRatio": "9:16",
@@ -899,9 +811,8 @@
         "transitions": "cut",
         "endCardDissolve": 0.4,
         "onScreenText": [
-          "Toronto, after midnight",
-          "The city is listening",
-          "Take Care. Views. Scorpion.",
+          "BUILT IN A RED ROOM",
+          "THE 6 MADE IT MYTH",
           ""
         ]
       },
@@ -910,7 +821,7 @@
         {
           "tool": "ffmpeg",
           "arguments": {
-            "command": "ffmpeg -i /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1/work/seg_0.mp4 -i /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1/work/seg_1.mp4 -i /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1/work/seg_2.mp4 -i /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1/work/seg_3.mp4 -i /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[3:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s3];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x2];[x2][s3]xfade=transition=fade:duration=0.4:offset=14.607,settb=1/30000,fps=30[x3];[x3]fade=in:st=0:d=0.25,fade=out:st=16.540:d=0.5,format=yuv420p[v];[4:a]atrim=0:17.040,apad=whole_dur=17.040,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 17.040 /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1/final.mp4"
+            "command": "ffmpeg -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153321-hidden-03-drake/compositions/1/work/seg_0.mp4 -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153321-hidden-03-drake/compositions/1/work/seg_1.mp4 -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153321-hidden-03-drake/compositions/1/work/seg_2.mp4 -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153321-hidden-03-drake/compositions/1/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]xfade=transition=fade:duration=0.4:offset=9.607,settb=1/30000,fps=30[x2];[x2]fade=in:st=0:d=0.25,fade=out:st=10.500:d=0.5,format=yuv420p[v];[3:a]atrim=0:11.000,apad=whole_dur=11.000,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 11.000 /Users/udingethe/Dev/recliner-integration/runs/20261128-153321-hidden-03-drake/compositions/1/final.mp4"
           },
           "result": {
             "file": "compositions/1/final.mp4"
@@ -920,28 +831,28 @@
       "outputs": {
         "file": "compositions/1/final.mp4",
         "thumbnail": "compositions/1/thumb.jpg",
-        "durationSeconds": 17.04,
+        "durationSeconds": 11,
         "compositor": "ffmpeg",
         "endCard": {
-          "headline": "Drake",
-          "subline": "Take Care. Views. Scorpion.",
+          "headline": "DRAKE",
+          "subline": "Toronto made the sound",
           "seconds": 2
         },
         "audio": {
           "present": true,
           "bed": "compositions/1/bed.wav",
-          "lufs": -13.7,
-          "truePeak": -0.9,
+          "lufs": -14,
+          "truePeak": -1.2,
           "audible": true
         },
         "notes": [],
-        "audio_ms": 1049
+        "audio_ms": 641
       },
-      "duration_ms": 39719,
-      "at": "2026-11-28T15:35:23.639Z"
+      "duration_ms": 13553,
+      "at": "2026-11-28T15:42:28.039Z"
     },
     {
-      "id": "step-23",
+      "id": "step-20",
       "name": "validate-output:comp-1",
       "stage": "final_validation",
       "model": null,
@@ -949,15 +860,15 @@
       "inputs": {
         "file": "compositions/1/final.mp4",
         "mode": "video-only",
-        "sourceBrief": "/Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/briefs/hidden-03-drake.md",
-        "targetDurationSeconds": 15
+        "sourceBrief": "/Users/udingethe/Dev/recliner-integration/hidden-briefs/hidden-03-drake.md",
+        "targetDurationSeconds": 10
       },
       "prompt": null,
       "tool_calls": [
         {
           "tool": "validation.run",
           "arguments": {
-            "command": "python3 -m validation.run /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1 --video /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1/final.mp4 --write /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1/validation_report.json --repair-write /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1/repair_plan.json --contact-sheet /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/runs/20261128-153123-hidden-03-drake/compositions/1/contact-sheet.png --video-only --source-brief /Users/hcjmartin/.flocker-runner/coordinator/coordinator-creative-system-loop-lead/briefs/staging-wt/briefs/hidden-03-drake.md --duration-min 13.5 --duration-max 18.5"
+            "command": "python3 -m validation.run /Users/udingethe/Dev/recliner-integration/runs/20261128-153321-hidden-03-drake/compositions/1 --video /Users/udingethe/Dev/recliner-integration/runs/20261128-153321-hidden-03-drake/compositions/1/final.mp4 --write /Users/udingethe/Dev/recliner-integration/runs/20261128-153321-hidden-03-drake/compositions/1/validation_report.json --repair-write /Users/udingethe/Dev/recliner-integration/runs/20261128-153321-hidden-03-drake/compositions/1/repair_plan.json --contact-sheet /Users/udingethe/Dev/recliner-integration/runs/20261128-153321-hidden-03-drake/compositions/1/contact-sheet.png --video-only --source-brief /Users/udingethe/Dev/recliner-integration/hidden-briefs/hidden-03-drake.md --duration-min 9 --duration-max 11"
           },
           "result": {
             "ok": true,
@@ -979,42 +890,48 @@
           "scene validation skipped: video-only mode"
         ]
       },
-      "duration_ms": 5877,
-      "at": "2026-11-28T15:35:35.390Z"
+      "duration_ms": 1387,
+      "at": "2026-11-28T15:42:56.372Z"
     },
     {
-      "id": "step-24",
-      "name": "final-validation",
+      "id": "step-21",
+      "name": "final creative validation compressed into one orchestrator review",
       "stage": "final_validation",
-      "model": "claude-opus-5-5",
+      "model": "orchestrator-visual-review",
       "requestId": null,
       "inputs": {
-        "result": "comp-1"
+        "attempt": 1,
+        "frames": 12
       },
-      "prompt": null,
+      "prompt": "Review composed video as creative director and scrolling TikTok viewer.",
       "tool_calls": [
         {
-          "tool": "contact-sheet review"
+          "tool": "frames",
+          "detail": "12 frames"
+        },
+        {
+          "tool": "validate-output",
+          "detail": "deterministic technical validation pass"
         }
       ],
       "outputs": {
-        "score": 74,
+        "score": 80,
         "passed": true,
-        "technical": "pass, 0 blockers"
+        "technicalStatus": "pass",
+        "blockers": 0
       },
-      "duration_ms": 30000,
-      "at": "2026-11-28T15:35:48.660Z",
-      "decision": "pass; finalRetries=0 so no recompose",
-      "rationale": "score 74 >= passScore 60; likeness check: no face in any frame",
-      "falSkills": [
-        {
-          "name": "video-compositing",
-          "source": "condensed"
-        }
-      ]
+      "duration_ms": 50000,
+      "at": "2026-11-28T15:43:26.098Z",
+      "decision": "accepted first composition without repairs",
+      "rationale": "finalRetries is 0, stopRetrying is true, technical validation passed, and the score exceeds the 50-point threshold despite the scene-2 continuity artefact",
+      "alternatives_rejected": [
+        "regenerate scene 2",
+        "recompose with Blender"
+      ],
+      "degradation": "used ffmpeg compositor and skipped all retries because of the hidden-brief deadline"
     },
     {
-      "id": "step-25",
+      "id": "step-22",
       "name": "rank",
       "stage": "final_validation",
       "model": null,
@@ -1024,50 +941,68 @@
       "tool_calls": [],
       "outputs": {
         "selectedId": "comp-1",
-        "score": 74,
+        "score": 80,
         "passed": true,
         "ranking": [
           [
             "comp-1",
-            74
+            80
           ]
         ]
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:35:48.968Z",
+      "at": "2026-11-28T15:43:26.243Z",
       "decision": "selected comp-1",
       "rationale": "highest final validation score"
     },
     {
-      "id": "step-26",
-      "name": "output",
+      "id": "step-23",
+      "name": "output selection and export handoff",
       "stage": "output",
       "model": null,
       "requestId": null,
       "inputs": {
-        "selected": "comp-1"
+        "selectedId": "comp-1",
+        "attempt": 1
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
-        "score": 74,
-        "passed": true,
-        "spentUSD": 0.74
+        "selectedResult": "compositions/1/final.mp4",
+        "score": 80,
+        "durationSeconds": 11,
+        "compositor": "ffmpeg",
+        "technicalValidation": "pass",
+        "clipScores": {
+          "goal-1-s1": 82,
+          "goal-1-s2": 74
+        },
+        "keyframeScores": {
+          "goal-1-s1": 92,
+          "goal-1-s2": 86
+        }
       },
-      "duration_ms": 1000,
-      "at": "2026-11-28T15:35:49.265Z",
+      "duration_ms": 10000,
+      "at": "2026-11-28T15:43:45.589Z",
       "decision": "export comp-1",
-      "rationale": "only result; creative 74 pass, technical pass",
+      "rationale": "only composition and highest-scoring result; creative validation passed and deterministic technical validation had zero findings",
+      "retries": {
+        "clip": 0,
+        "keyframe": 0,
+        "final": 0
+      },
       "degradations": [
-        "fewer references (2, one pass)",
-        "ffmpeg compositor",
-        "orchestrator did step-file work inline instead of sub-agents",
-        "no retries needed"
+        "compressed references to one angle/two references",
+        "goals and validations performed directly by orchestrator rather than separate sub-agents",
+        "ffmpeg compositor selected for speed",
+        "all retries skipped because stopRetrying was true"
       ],
-      "likenessRule": "no generated face or likeness, no portrait references, no imitation voice or vocals; artist and albums named only in captions and end card"
+      "remainingIssues": [
+        "scene 2 contains a duplicate-like human continuity artefact but remains legible and passed validation"
+      ]
     },
     {
-      "id": "step-27",
+      "id": "step-24",
       "name": "export",
       "stage": "output",
       "model": null,
@@ -1075,7 +1010,7 @@
       "inputs": {
         "selectedId": "comp-1",
         "file": "compositions/1/final.mp4",
-        "score": 74
+        "score": 80
       },
       "prompt": null,
       "tool_calls": [
@@ -1096,10 +1031,10 @@
         "creativeRationale": "outputs/hidden-03-drake/creative_rationale.json"
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:35:49.768Z"
+      "at": "2026-11-28T15:43:45.872Z"
     },
     {
-      "id": "step-28",
+      "id": "step-25",
       "name": "run:finished",
       "stage": "output",
       "model": null,
@@ -1110,37 +1045,37 @@
       "outputs": {
         "status": "done",
         "output_video": "outputs/hidden-03-drake/final.mp4",
-        "finished_at": "2026-11-28T15:35:49.792Z",
-        "run_seconds": 266
+        "finished_at": "2026-11-28T15:43:45.882Z",
+        "run_seconds": 625
       },
       "duration_ms": null,
-      "at": "2026-11-28T15:35:49.879Z"
+      "at": "2026-11-28T15:43:45.933Z"
     }
   ],
-  "run_id": "20261128-153123-hidden-03-drake",
+  "run_id": "20261128-153321-hidden-03-drake",
   "selected_result": {
     "id": "comp-1",
     "file": "compositions/1/final.mp4",
     "compositor": "ffmpeg",
     "validation": {
-      "score": 74,
+      "score": 80,
       "passed": true,
-      "reason": "A coherent, moody Toronto-at-night piece: record, silhouetted listener under the CN Tower, sleeve hero, with album names only in captions and end card. The opening needle drop is subtle, so the first-second hook is soft.",
+      "reason": "The finished piece clearly sells Drake through a specific Toronto/OVO studio-to-city mythology, with a strong first-frame subject, readable text, audio and a plain end card. Its main flaw is craft continuity in the second scene: a duplicate-like figure/person ambiguity appears during the walk toward the arena entrance.",
       "breakdown": {
-        "hook": 60,
-        "briefFit": 82,
-        "craft": 76,
-        "originality": 70,
-        "slop": 78
+        "hook": 82,
+        "briefFit": 88,
+        "craft": 66,
+        "originality": 78,
+        "slop": 85
       },
       "slopHits": [
         {
-          "item": "weak or delayed hook",
-          "frame": "f1",
-          "note": "tonearm already near the record; drop barely reads"
+          "item": "awkward AI-generated human continuity",
+          "frame": "f10",
+          "note": "scene 2 shows a close foreground Drake while another distant figure reads as a duplicate walking into the doorway"
         }
       ],
-      "biggestProblem": "Hook is a slow push-in rather than a clear needle drop."
+      "biggestProblem": "Scene 2 has a human-continuity/duplication artefact despite strong Toronto scale and atmosphere."
     },
     "technicalValidation": {
       "status": "pass",
@@ -1150,7 +1085,7 @@
       "blockerCount": 0,
       "majorCount": 0,
       "minorCount": 0,
-      "wallTimeMs": 5258,
+      "wallTimeMs": 1231,
       "mode": "video-only"
     }
   }

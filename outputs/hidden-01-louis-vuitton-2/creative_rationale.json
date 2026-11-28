@@ -1,92 +1,90 @@
 {
   "artifact_type": "creative_rationale",
   "version": "0.1.0",
-  "created_at": "2026-11-28T15:42:17.123Z",
-  "runId": "20261128-153658-hidden-01-louis-vuitton-2",
+  "created_at": "2026-11-28T15:47:19.617Z",
+  "runId": "20261128-153920-hidden-01-louis-vuitton-v2",
   "brief": {
-    "file": "briefs/hidden-01-louis-vuitton.md",
+    "file": "hidden-briefs/hidden-01-louis-vuitton.md",
     "promote": "Louis Vuitton",
     "objective": "A French fashion house founded in Paris in 1854 as a trunk maker. Its collections include luggage, handbags, clothing, shoes and accessories.",
     "platform": "TikTok",
     "aspectRatio": "9:16"
   },
-  "creativeThesis": "One Monogram trunk travels from a steam-filled Paris platform, across a liner's deck, to a sunlit station today.",
+  "creativeThesis": "An archival atelier system proves Louis Vuitton by showing wood joinery, monogram canvas and brass hardware becoming a travel trunk in real hand operations.",
   "intent": {
-    "product": "Louis Vuitton Monogram canvas trunk, with the Keepall as the present-day travel piece",
+    "product": "Louis Vuitton Malle Courrier 110 Monogram Canvas travel trunk",
     "objective": "awareness",
-    "audience": "Luxury travel and fashion buyers on vertical social",
-    "message": "Louis Vuitton has been made for travel since it began as a Paris trunk maker in 1854."
+    "audience": "TikTok viewers interested in luxury craft, design history and objects whose construction justifies their price",
+    "message": "Louis Vuitton's authority comes from trunk-making systems and materials proven since 1854."
   },
   "realWorldGrounding": [
-    "Brief fact: founded in Paris in 1854 as a trunk maker",
-    "Real products: Monogram canvas trunk with wooden slats and brass corners; Monogram Keepall (brand product photo)",
-    "Brand travel films A Holiday Journey and Le Keepall: The Legend (ref-1, ref-2)"
+    "1854 Paris trunk-maker origin and continuing Asnières trunk atelier",
+    "front product photo: dark brown LV monogram coated canvas, light wood battens, brown leather lozine trim, aged brass corners, rivets, side latches and central brass lock",
+    "official construction details: Gaboon, poplar and beech wood; Monogram canvas; golden brass locks and finishings; natural cowhide handles",
+    "travel trunks were built as durable load-bearing wardrobes, not soft fashion accessories"
   ],
   "selectedGoal": {
     "id": "goal-1",
-    "title": "The Trunk's Long Journey",
-    "description": "Heritage travel story in three wide, moving stations: the trunk departs, crosses the sea, and arrives in the present beside a Keepall. The 1854 trunk-maker origin is told through journeys, not claims.",
-    "confidence": 0.86,
-    "style": "Steam grey, slate blue and cream daylight; soft period haze in early scenes to crisp present-day light; 35mm and 24mm lenses, wide frames, gentle film grain",
+    "title": "The trunk is built, not decorated",
+    "description": "A vertical archival-evidence film moves from the trunk's wooden architecture to its working brass closure. It sells Louis Vuitton through documented trunk-making substance rather than fashion imagery.",
+    "confidence": 0.91,
+    "style": "Archival atelier evidence: sepia parchment, charcoal shadows, muted brass, worn wood, workshop daylight through high windows, fine film grain, tactile documentary realism, restrained vertical composition",
     "styleTags": {
-      "modality": "heritage travel story",
-      "hookType": "physical-action",
-      "openingAction": "trunk lowered onto a station luggage cart",
-      "palette": [
-        "steam grey",
-        "slate blue",
-        "cream"
-      ],
-      "pacing": "three 5s wide travelling takes, cross-era hard cuts",
-      "cameraLanguage": "lateral dolly, tracking along deck, slow push-in",
-      "musicGenre": "orchestral travel waltz"
+      "modality": "archival atelier system",
+      "hookType": "wood joinery seated in frame one",
+      "palette": "sepia parchment / charcoal / muted brass",
+      "pacing": "two 5s sustained process shots"
     }
   },
   "decisionEvidence": {
     "scorer": "haiku",
-    "selectedReason": "Uses the brief's own 1854 Paris trunk-maker fact and real luggage products as a travel story.",
+    "selectedReason": "Most directly matches Louis Vuitton's 1854 trunk-maker origin with concrete wood, canvas, brass and atelier evidence, while remaining producible in two strong vertical scenes.",
     "alternatives": [
       {
         "goalId": "goal-2",
-        "confidence": 0.62
+        "confidence": 0.84
+      },
+      {
+        "goalId": "goal-3",
+        "confidence": 0.78
       }
     ],
     "referencesUsed": [
       {
-        "id": "ref-1",
+        "id": "ref-platform-1",
         "kind": "reference",
-        "title": "A Holiday Journey | LOUIS VUITTON",
-        "url": "https://www.youtube.com/watch?v=aE0KxAysZiA",
-        "why": "The brand's own journey-led film: travel as the narrative spine, wide moving shots, product carried through places. Transferable: one continuous journey told in stations. Metrics not verified in time (null)."
+        "title": "From stitch to step, this is the savoir faire of Louis Vuitton for #ParisFashionWeek.",
+        "url": "https://www.youtube.com/shorts/JE4q4auk6S8",
+        "why": "Brand-native vertical savoir-faire evidence from LVMH; low view count, but useful as direct category craft language. Transferable: begin on handwork and let stitch, material and tool actions create rhythm. Metrics captured by yt-dlp from the post."
       },
       {
-        "id": "ref-2",
+        "id": "ref-transfer-1",
         "kind": "reference",
-        "title": "Le Keepall: The Legend | LOUIS VUITTON",
-        "url": "https://www.youtube.com/watch?v=lTGwWC5BzuI",
-        "why": "Heritage-object storytelling: one real product (the Keepall) framed as a travel icon across eras. Transferable: period-to-present arc anchored on a single real piece. Metrics not verified in time (null)."
+        "title": "Inside a Hermès leather workshop #hermes #hermeskelly #hermesbirkin ",
+        "url": "https://www.tiktok.com/@60minutes/video/7449075228518452523?lang=en",
+        "why": "Proof that hidden atelier access performs at scale in short vertical form: yt-dlp captured 6.4M views, 353.9K likes, 3,637 comments and 19K shares. Transferable: documentary access plus close, imperfect hand movements makes luxury credible rather than glossy."
       },
       {
         "id": "brand",
         "kind": "brand",
-        "title": "Louis Vuitton site",
-        "url": "https://www.louisvuitton.com/",
-        "why": null
+        "title": "Louis Vuitton Monogram Malle Courrier trunk product photos",
+        "url": "https://www.fashionphile.com/products/louis-vuitton-monogram-malle-courrier-lozine-trunk-110-1627553",
+        "why": "Product-photo ground truth: front view of a monogram canvas Malle Courrier trunk, dark brown LV-patterned coated canvas, light wood battens, brown leather trim, aged brass corners, rivets, side latches and central brass lock. Official product details list Monogram canvas, Gaboon/poplar/beech wood, golden brass locks and finishings, Lozine leather trimmings and natural cowhide handles."
       }
     ],
-    "compositor": "blender"
+    "compositor": "ffmpeg"
   },
   "validationEvidence": {
     "creative": {
-      "score": 78,
+      "score": 82,
       "passed": true,
-      "reason": "A clear three-station heritage travel arc (steam platform, liner deck, modern station) with real Monogram pieces centred in every frame. Opening action is gentle rather than a hard physical hook.",
-      "biggestProblem": "Hook in the first second is soft.",
+      "reason": "The finished piece clearly reads as archival Louis Vuitton trunk-making evidence: wood construction first, then monogram canvas, brass lock and travel payoff. The opening is tactile and product-centred, though scene one's batten action is slightly untidy and some generated lettering in the leather trim is garbled.",
+      "biggestProblem": "Scene one does not perfectly complete the batten-seating action, but the construction system remains clear.",
       "slopHits": [
         {
-          "item": "soft hook",
-          "frame": "f1",
-          "note": "bag already on cart; lowering motion is subtle"
+          "item": "garbled or invented text",
+          "frame": "f10",
+          "note": "tiny illegible generated lettering appears in the leather trim around the lock; it is small and not the compositor's intended copy"
         }
       ]
     },
@@ -98,7 +96,7 @@
       "blockerCount": 0,
       "majorCount": 0,
       "minorCount": 0,
-      "wallTimeMs": 2807,
+      "wallTimeMs": 3713,
       "mode": "video-only"
     }
   }
