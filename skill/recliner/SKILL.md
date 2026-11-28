@@ -104,6 +104,8 @@ Parallel: launch both sub-agents at the same time (one message), splitting `conf
 
 ## 2. Goals (stage `goals`)
 
+**World frames, for `world_collision` runs:** just before starting goals, run `recliner world-library <runId> --offer`. It ranks the provenance-tracked world keyframe library against the brief (BM25, or embeddings when `OPENAI_API_KEY` is set) and writes `$RUN/world-offer.json` — a seeded, per-world-capped offer of frames with product slots. The goals sub-agent anchors each goal on one frame. If the library is empty or the command errors, continue without it; it never blocks a run.
+
 **Start the goals sub-agent the moment `references.json` is merged**, in the same message as the references stage-done calls; do not pause between stages. Sub-agent: `steps/goals.md`. It reads `$RUN/mode_context.json` as a hard creative contract and writes `$RUN/goals.json` with about `config.goalsCount` genuinely distinct goals, each with `config.scenes` scenes of about `config.clipSeconds` seconds. Time cap: 15% of the budget (minimum 30 s), passed to the sub-agent. Fallback: if it fails or overruns, write one goal yourself from the brief and the best reference.
 
 ## 3. Scoring (stage `scoring`)
@@ -135,6 +137,7 @@ at once, in parallel:
         recliner generate-clips <runId> --keyframes-only --scene <sceneId> --steering "<keyframe steering>"
         validate the new still(s) (one sub-agent call for all of them), accept-clips
         recliner generate-clips <runId> --scenes <sceneId>                  # its video, as soon as its still is accepted
+    (if a still keeps failing on world fidelity or fit, repair-route works for keyframe validations too: a re-pick route regenerates the still on a different world frame with --world-frame before any video is paid for)
 ```
 
 **Speed:** sub-agent start-up is the main cost. Batch every validation round into one sub-agent call, and never wait for the slowest scene before paying for the others. If `--scenes` is not available yet, run `generate-clips <runId>` (all scenes) once every still is accepted.
@@ -145,14 +148,22 @@ Video: `generate-clips` animates each scene's accepted still with `scene.prompt`
 
 **One sub-agent call validates every new clip** with `steps/validate-clip.md`, given the list of (sceneId, attempt). It writes one `$RUN/clips/<sceneId>/<attempt>.validation.json` per clip and returns `[{ sceneId, attempt, score, passed, steering }]`. Start it as soon as the clips exist.
 
-Retry loop (scenes in parallel; each round's new clips are validated together in one call):
+Retry loop (scenes in parallel; each round's new clips are validated together in one call). **The retry strategy is routed, not always steered:** run `recliner repair-route <runId> <sceneId> <attempt>` for each failing scene and follow its route. The router reads the validation's failure ids and the scene's attempt history and decides deterministically:
+
+- `regen-seed` — random generation noise (anatomy warps, melting, unrequested cuts): regenerate the same prompt with no steering; a fresh sample usually lands it. If the same failure survives the resample, the router escalates to steering automatically.
+- `regen-prompt` — systematic mismatch (product missing, wrong product, generic atmosphere, no payoff): regenerate with the validator's steering, as before.
+- `re-pick` — world-fit failure (ip-safety tied to the anchor, or the same failure persisting through steered retries): the route output names the next unused frame from `world-offer.json`. Regenerate the still with `--world-frame <worlds/.../frames/00N.jpg>` (plus any steering), validate it, then animate.
 
 ```text
 retries = 0
 maxRetries = config.clipRetries, or 1 if the last score is below 30 (even at effort 1)
 while score < config.passScore and retries < maxRetries and budget allows:
     recliner stage <runId> clip_validation retrying "<sceneId> attempt <n>"
-    recliner generate-clips <runId> --scene <sceneId> --steering "<steering from the last validation>"
+    route=$(recliner repair-route <runId> <sceneId> <attempt>)
+    regen-seed:   recliner generate-clips <runId> --scene <sceneId>
+    regen-prompt: recliner generate-clips <runId> --scene <sceneId> --steering "<steering from the last validation>"
+    re-pick:      recliner generate-clips <runId> --keyframes-only --scene <sceneId> --world-frame "<route.worldFrame.file>" [--steering "..."]
+                  validate the new still, then animate with --scene
     validate the new attempts (one sub-agent call for all of them, steps/validate-clip.md)
     retries += 1
 recliner accept-clips <runId>

@@ -1,0 +1,204 @@
+{
+  "frames": {
+    "001": {
+      "file": "001.jpg",
+      "description": "Close in warm firelight: a young red-haired woman in a traveller's harness looks off-frame with a tender, worried expression, deep shadow behind, orange glow modelling her face. Quiet interior of a dwelling at night.",
+      "shotType": "close",
+      "mood": "tender worry, firelit intimacy",
+      "era": "timeless mythic fantasy",
+      "productSlot": "the object she is looking at with that care: held just below frame, so the product inherits the tenderness of her attention",
+      "characters": [
+        "young red-haired woman warrior"
+      ],
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 120,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      }
+    },
+    "002": {
+      "file": "002.jpg",
+      "description": "Medium: a red-haired young woman stands in a sun-bleached desert-city market street, canvas awnings and timbered stalls around her, dusty golden haze. She scans the street warily, a traveller far from home.",
+      "shotType": "medium",
+      "mood": "wary determination in a strange place",
+      "era": "timeless mythic fantasy",
+      "productSlot": "the ware on the market stall she stops at: the one object in the bazaar that makes her pause",
+      "characters": [
+        "young red-haired woman warrior"
+      ],
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 270,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      }
+    },
+    "004": {
+      "file": "004.jpg",
+      "description": "Wide low angle: a red-haired woman scrambles up a tiled rooftop in a medieval fantasy city, hanging wooden cages and timber scaffolding criss-crossing above narrow streets, hard daylight and long shadows.",
+      "shotType": "wide action",
+      "mood": "scrambling urgency, rooftop chase",
+      "era": "timeless mythic fantasy",
+      "productSlot": "the object clutched to her chest or slung at her hip as she climbs: the thing worth risking the climb for",
+      "characters": [
+        "red-haired woman climbing"
+      ],
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 180,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      }
+    },
+    "006": {
+      "file": "006.jpg",
+      "description": "Close in cold darkness: the red-haired woman stares wide-eyed and frightened, lit by pale blue cavern light, mist coiling behind her. The moment the quester realises what she has found.",
+      "shotType": "close",
+      "mood": "frightened discovery, cavern dread",
+      "era": "timeless mythic fantasy",
+      "productSlot": "the glowing or glinting object she has just seen: the discovery that produces the fear or awe",
+      "characters": [
+        "red-haired woman, frightened"
+      ],
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 540,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      }
+    },
+    "007": {
+      "file": "007.jpg",
+      "description": "Close against a golden sunset sky: a small baby dragon with translucent wings tumbles through the air, mouth open, while a bandaged human hand reaches up to catch it. Warm backlight, soft clouds. The first meeting of quester and companion.",
+      "shotType": "close action",
+      "mood": "rescue, fragile trust",
+      "era": "timeless mythic fantasy",
+      "productSlot": "what the reaching hand offers: the small object that draws the creature down and starts the bond",
+      "characters": [
+        "small baby dragon tumbling",
+        "bandaged human hand reaching"
+      ],
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 330,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      }
+    },
+    "008": {
+      "file": "008.jpg",
+      "description": "Low wide: giant white snowdrop flowers fill the right foreground while a lone woman stands small on a rocky mountain ridge, backlit by low golden sun, misty peaks beyond. Scale contrast of delicate nature and vast journey.",
+      "shotType": "low wide",
+      "mood": "serene awe, dawn after the storm",
+      "era": "timeless mythic fantasy",
+      "productSlot": "nestled among the flowers and rocks in the foreground: the small man-made object inside an untouched natural world",
+      "characters": [
+        "lone woman silhouette"
+      ],
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 720,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      }
+    },
+    "009": {
+      "file": "009.jpg",
+      "description": "Medium wide in a whiteout snowfield: a cloaked traveller sits collapsed in the snow, hair over her face, her spear lying apart from her on the ice among scattered black rocks. Everything she has is reduced to what lies within reach.",
+      "shotType": "medium wide",
+      "mood": "defeat and persistence, bleak whiteness",
+      "era": "timeless mythic fantasy",
+      "productSlot": "the object lying apart from her on the snow, next to the spear: the last thing she must reach for",
+      "characters": [
+        "cloaked traveller collapsed in snow"
+      ],
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 60,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      }
+    },
+    "010": {
+      "file": "010.jpg",
+      "description": "Wide interior of a round hide-and-timber yurt at night: a fire pit burns at centre, charms and ornaments hang from the canopy poles, a young woman sits cross-legged holding a bowl opposite an elderly robed shaman. Warm amber firelight, deep shadow at the edges.",
+      "shotType": "wide interior",
+      "mood": "hearthside hospitality, firelit council",
+      "era": "timeless mythic fantasy",
+      "productSlot": "swap the bowl in her hands or place it by the fire between them: the object offered, shared or examined in council",
+      "characters": [
+        "young woman holding a bowl",
+        "elderly robed shaman"
+      ],
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 130,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      }
+    },
+    "011": {
+      "file": "011.jpg",
+      "description": "Extreme close-up: a round dark-metal medallion fills the frame, embossed with a spreading tree inside rune-like rings, warm golden light raking across the relief, fingers just visible at its edge. An object of obvious meaning, examined closely.",
+      "shotType": "extreme close-up",
+      "mood": "artifact reverence, golden mystery",
+      "era": "timeless mythic fantasy",
+      "productSlot": "the product as the artifact itself: the held object the story revolves around, lit and framed with this same reverence",
+      "characters": [],
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 470,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      }
+    },
+    "012": {
+      "file": "012.jpg",
+      "description": "Wide in a black crystal cavern: clusters of blue-white glowing crystals light the dark, a great white dragon lies across the cave floor with embers glowing at its chest, the small red-haired woman in the foreground edge facing it. Ultimate scale contrast.",
+      "shotType": "wide",
+      "mood": "lair confrontation, luminous dread",
+      "era": "timeless mythic fantasy",
+      "productSlot": "carried into the lair in her hands or lying between her and the dragon: the offering or object the confrontation turns on",
+      "characters": [
+        "red-haired woman in foreground",
+        "great white dragon lying in shadow"
+      ],
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 500,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      }
+    }
+  },
+  "license": {
+    "license": "CC-BY 3.0",
+    "attribution": "Blender Foundation, durian open movie project (sintel.org)",
+    "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+  },
+  "source": {
+    "title": "Sintel (2010)",
+    "url": null
+  }
+}

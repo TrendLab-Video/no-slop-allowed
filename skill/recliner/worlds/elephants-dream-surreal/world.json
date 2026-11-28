@@ -1,0 +1,18 @@
+{
+  "id": "elephants-dream-surreal",
+  "label": "Surreal machine-cathedral world",
+  "genreGrammar": [
+    "vast theatrical machinery: cable cathedrals, vacuum-tube walls, floating platforms, copper coils",
+    "a guide and a dreamer: one performative elder, one fragile wondering youth",
+    "ritual demonstration and impossible physicality: balancing, presenting, examining",
+    "green-lit cramped interiors against red-lit vastness; machine texture as landscape",
+    "objects treated with reverence: switches, devices and artifacts that the world depends on"
+  ],
+  "era": "timeless surreal machine-age",
+  "license": {
+    "license": "CC-BY 2.5",
+    "attribution": "Blender Foundation, orange open movie project (orange.blender.org)",
+    "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+  },
+  "usageNotes": "Best for uncanny, premium or technology collisions: the product is the device the old man demonstrates, the switch on the machine wall, or the object carried across the void. Play the machine-world reverence completely straight \u2014 ceremony, scale, texture \u2014 and let a mundane modern product become absurd or miraculous inside it. Characters are generic archetypes; do not reproduce the exact Proog/Emo character designs in output."
+}

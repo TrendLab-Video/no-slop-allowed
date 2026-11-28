@@ -7,6 +7,7 @@ Never ask the user anything. Time cap: the seconds the orchestrator gave you (de
 ## Inputs
 
 - `$RUN/brief.json`, `$RUN/config.json` (`goalsCount`, `scenes`, `clipSeconds`), `$RUN/references.json` (including `socialEvidence`, `transferableMechanic` and comment intent where present)
+- `$RUN/world-offer.json`, when present: ranked, provenance-tracked genre-world keyframes with `description`, `mood`, `era`, `productSlot` and `genreGrammar` per frame. For `world_collision` this is the world bible; read it before writing anything.
 - `$RUN/mode_context.json`: the selected audience objective, creative mode, assurance mode, hard constraints, structural rules and mode-specific gates. This is the creative contract for the run.
 - Style memory: `recliner style-memory --recent 8` (what recent runs chose: objective, mode, modality, hookType, palette, pacing, references). Empty on the first run.
 - Taste memory: `recliner taste-memory --recent 8` (what recent runs chose and what validators actually caught). Use its failure tags as things to avoid, not as styles to copy.
@@ -37,6 +38,18 @@ Before writing goals, list the modalities, hook types and palettes in the recent
 When a reference has `socialEvidence`, prefer mechanics whose proof matches the selected audience objective: comment intent for the objective, a strong within-account outlier, and high-quality shares/comments matter more than raw views or likes. A reference with missing account evidence can still inspire a goal, but do not treat it as proven audience behaviour. Never copy the exact joke, creator persona, audio, caption or visual sequence; transfer the mechanism (`transferableMechanic`) into this brand and mode.
 
 For every goal that uses a socially proven reference, add `evidenceUse`: 1–3 entries `{ "referenceId": "ref-1", "mechanic": "the transferable mechanism", "audienceProof": "the specific outlier/comment behaviour that supports it" }`. If the evidence is weak, mixed or missing, say so rather than overstating it.
+
+## 0.8. Anchor world-collision goals on world frames
+
+When `mode_context.creativeMode.id` is `world_collision` and `$RUN/world-offer.json` exists with frames:
+
+- **Choose one frame per goal** whose setting, era or mood gives this product a genuine reason to exist in that world. Read every offered frame's full `description`, `mood`, `productSlot` and `genreGrammar` first. A quiet natural fit beats a spectacular forced one; the frame's `match` rank is only a hint.
+- **Play the world straight.** Its characters behave as they always do, in its voice and logic; nobody explains the product or speaks advertising. The surprise is the collision itself.
+- **The product takes the product slot.** The frame's `productSlot` names the object the world's characters already care about (the apple, the nut, the bait, the prize). Your product occupies that slot or its nearest equivalent, with its real shape, colour and material.
+- **One world per goal, different worlds across goals** where the offer allows: variety across goals is what makes scoring meaningful.
+- Attach the chosen frame to the goal as `worldAnchor`: `{ "id": "world/frameId", "file": "worlds/.../frames/00N.jpg", "world": "world-id", "description": "...", "mood": "...", "productSlot": "..." }` copied exactly from the offer. Generation uses it as a conditioning reference; validation judges world fidelity against it.
+- Write every scene as an **original composition inside that world** — same location grammar, lighting, palette and era — never a copy of the anchor frame, and never the copyrighted characters or exact designs of the source film. The anchor transfers world grammar, not IP.
+- If `world-offer.json` is missing or empty, fall back to the mode's plain `referenceRequirements` and say so in the return summary; do not block.
 
 ## 1. Intent
 
@@ -117,6 +130,7 @@ Also:
       "description": "The idea in two sentences: what the viewer sees and why it sells the product.",
       "realWorldGrounding": ["actual product front photo: black mesh upper, volt midsole", "real running cadence and wet asphalt physical detail"],
       "evidenceUse": [{ "referenceId": "ref-2", "mechanic": "split transformation with a match cut payoff", "audienceProof": "within-account outlier plus tagged-friend comments" }],
+      "worldAnchor": { "id": "big-buck-bunny-cartoon/007", "file": "worlds/big-buck-bunny-cartoon/frames/007.jpg", "world": "big-buck-bunny-cartoon", "description": "copied from world-offer.json", "mood": "quiet before the trap", "productSlot": "the bait object placed deliberately in the open" },
       "creativeGuidance": "What to check: ...",
       "durationSeconds": 15,
       "aspectRatio": "9:16",

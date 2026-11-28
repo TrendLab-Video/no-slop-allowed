@@ -1,0 +1,182 @@
+{
+  "frames": {
+    "001": {
+      "file": "001.jpg",
+      "description": "Wide two-shot in a vast pale-green machine hall: towering walls of glowing vacuum-tube-like elements and dense cable webs, a great stone platform where a gaunt bald old man in a long coat leans forward gesturing toward a seated shirtless young man. Cathedral-scale machinery, cold diffused light.",
+      "shotType": "wide two-shot",
+      "mood": "ceremonial demonstration, theatrical sincerity",
+      "era": "timeless surreal machine-age",
+      "productSlot": "the object the old man demonstrates or hands over on the platform between them: the thing his whole performance is about",
+      "characters": [
+        "gaunt bald old man in a long coat, gesturing",
+        "seated shirtless dark-haired young man"
+      ],
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 45,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      }
+    },
+    "002": {
+      "file": "002.jpg",
+      "description": "Detail wide in near-darkness: a dense underwater-like tangle of black cables with small glowing glass bulbs and ribbed insulators drifting in the void. Pure machine-world texture, no human presence.",
+      "shotType": "detail wide",
+      "mood": "submerged darkness, dormant machinery",
+      "era": "timeless surreal machine-age",
+      "productSlot": "the one lit object suspended among the cables: a small pool of meaning in the dark, lit like the bulbs",
+      "characters": [],
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 145,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      }
+    },
+    "003": {
+      "file": "003.jpg",
+      "description": "Extreme close-up: the gaunt bald old man's long face fills the frame, lit red from below, eyes fixed on something with burning intensity or suspicion, deep crimson shadow behind. Theatrical, confrontational scrutiny.",
+      "shotType": "extreme close-up",
+      "mood": "suspicious intensity, red-lit judgement",
+      "era": "timeless surreal machine-age",
+      "productSlot": "the object he scrutinises just below frame: whatever is held up for his inspection, inheriting the intensity of his stare",
+      "characters": [
+        "gaunt bald old man"
+      ],
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 170,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      }
+    },
+    "004": {
+      "file": "004.jpg",
+      "description": "Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world.",
+      "shotType": "full-body wide",
+      "mood": "absurd balance, ritual performance",
+      "era": "timeless surreal machine-age",
+      "productSlot": "the object he reaches toward or holds while balancing: the thing worth performing the impossible for",
+      "characters": [
+        "bald old man balancing"
+      ],
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 270,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      }
+    },
+    "005": {
+      "file": "005.jpg",
+      "description": "Over-shoulder wide: the bald old man stands before a huge riveted machine wall of stained metal, coiled copper tubing and bundled cables, a single red switch detail glowing at lower right. A man before his life's work.",
+      "shotType": "over-shoulder wide",
+      "mood": "confronting the machine, grimy reverence",
+      "era": "timeless surreal machine-age",
+      "productSlot": "swap or sit beside the red switch detail: the control, device or object mounted on the machine wall that everything depends on",
+      "characters": [
+        "bald old man seen from behind"
+      ],
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 295,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      }
+    },
+    "006": {
+      "file": "006.jpg",
+      "description": "Epic wide: a cathedral of black strung wires stretches through darkness, floating stone platforms suspended in a crossing path, rows of glowing insulators on the left, two tiny figures making their way across. Enormous scale, silent and dangerous.",
+      "shotType": "epic wide",
+      "mood": "vast wire cathedral, perilous journey",
+      "era": "timeless surreal machine-age",
+      "productSlot": "carried carefully across the platforms: the object that must not be dropped into the void",
+      "characters": [
+        "two tiny figures crossing platforms"
+      ],
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 95,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      }
+    },
+    "007": {
+      "file": "007.jpg",
+      "description": "Top-down detail: a dark steel spire rises through deep-red murk, cables streaming down its faces, circular vent details at its crown, fog and ember-red light below. The machine world's brooding heart.",
+      "shotType": "top-down detail",
+      "mood": "brooding machine heart, crimson atmosphere",
+      "era": "timeless surreal machine-age",
+      "productSlot": "mounted at the spire's crown or descending past it: the object at the centre of the machine's world",
+      "characters": [],
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 195,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      }
+    },
+    "008": {
+      "file": "008.jpg",
+      "description": "Medium wide interior: a cramped green-lit machine room, curved pipes along the ceiling, scattered papers on the metal floor, a scrawny dark-haired young man and the bald old man stand before a circular porthole set in riveted machinery, a glass dome lamp overhead.",
+      "shotType": "medium wide interior",
+      "mood": "cramped companionship, cluttered inquiry",
+      "era": "timeless surreal machine-age",
+      "productSlot": "the object they examine together near the porthole or on the shelf: the shared focus of their inquiry",
+      "characters": [
+        "scrawny dark-haired young man in grey",
+        "bald old man from behind"
+      ],
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 445,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      }
+    },
+    "009": {
+      "file": "009.jpg",
+      "description": "Profile close: the scrawny dark-haired young man with a long neck stands against green wooden panels, gazing upward with a wistful, fragile expression, soft green light on his face. The dreamer of the machine world.",
+      "shotType": "profile close",
+      "mood": "wistful wondering, fragile hope",
+      "era": "timeless surreal machine-age",
+      "productSlot": "the object he gazes up at with that longing: the thing he believes might be wonderful",
+      "characters": [
+        "scrawny dark-haired young man"
+      ],
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 470,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      }
+    }
+  },
+  "license": {
+    "license": "CC-BY 2.5",
+    "attribution": "Blender Foundation, orange open movie project (orange.blender.org)",
+    "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+  },
+  "source": {
+    "title": "Elephants Dream (2006)",
+    "url": null
+  }
+}

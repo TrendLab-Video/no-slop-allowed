@@ -7,8 +7,10 @@ import {
 } from '../../lib/fal.mjs';
 import { probeDuration, kenBurns, dimensions } from '../../lib/compositors/ffmpeg.mjs';
 import { generateAssets } from '../../lib/audio.mjs';
+import { skillRoot } from '../../lib/modes.mjs';
+import path from 'node:path';
 
-export const describe = 'generate-clips <runId> [--keyframes-only] [--scene id | --scenes a,b] [--steering "..."] [--no-keyframes]: keyframe stills (from plan.productImages when set), then image-to-video per scene in parallel; updates clips.json';
+export const describe = 'generate-clips <runId> [--keyframes-only] [--scene id | --scenes a,b] [--steering "..."] [--no-keyframes] [--world-frame path]: keyframe stills (product photos plus an optional world-library anchor frame as references), then image-to-video per scene in parallel; updates clips.json';
 
 // Bounded parallel map.
 export async function mapLimit(items, limit, fn) {
@@ -57,14 +59,39 @@ export function scenePrompt(plan, scene, steering) {
 }
 
 // Still keyframe prompt: the scene's first frame, composed and lit like a finished shot.
-export function keyframePrompt(plan, scene, steering, { withProduct = false } = {}) {
+export function keyframePrompt(plan, scene, steering, { withProduct = false, worldAnchor = null, productCount = 0 } = {}) {
   let p = clean(scene.keyframePrompt || scene.prompt || scene.description);
   if (plan.style) p += `. Style: ${clean(plan.style)}`;
   const contract = creativeContractLine(plan);
   if (contract) p += `. ${contract}`;
+  if (worldAnchor) {
+    // The world frame conditions location grammar, light, palette, era and texture. The composition
+    // itself must be original: we transfer the world, we do not copy the frame.
+    const worldBits = [worldAnchor.description, worldAnchor.mood && `mood: ${worldAnchor.mood}`, worldAnchor.era && `era: ${worldAnchor.era}`].filter(Boolean).join('; ');
+    p += `. World anchor: the LAST reference image establishes the genre world (${worldBits}). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition`;
+    if (worldAnchor.productSlot) p += `. The product naturally belongs ${worldAnchor.productSlot.replace(/^product slot: */i, '')}`;
+  }
   p += `. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. ${STILL_SUFFIX}`;
-  if (withProduct) p += ` ${PRODUCT_LOCK}`;
+  if (withProduct) p += ` ${PRODUCT_LOCK}${productCount > 1 ? ` The first ${productCount} reference images show the product.` : ''}`;
   return withSteering(p, steering);
+}
+
+// Resolve the scene's world anchor (scene-level override, else the goal/plan anchor) to an on-disk
+// frame inside the run. The skill-relative worlds/... file is copied into the run once, so every run
+// is a self-contained artifact with the exact frame that conditioned it.
+export function resolveWorldAnchor(runId, plan, scene, overrideFile = null) {
+  const anchor = overrideFile ? { file: overrideFile } : scene?.worldAnchor || plan.worldAnchor || null;
+  if (!anchor?.file) return null;
+  const src = path.isAbsolute(anchor.file) ? anchor.file
+    : fs.existsSync(runPath(runId, anchor.file)) ? runPath(runId, anchor.file)
+    : path.join(skillRoot(), anchor.file);
+  if (!fs.existsSync(src)) return null;
+  // Per-frame destination names: scenes re-picked onto different frames must not overwrite each other.
+  const tag = (anchor.id || anchor.frameId || path.basename(src, path.extname(src))).replace(/[^\w-]+/g, '-');
+  const destRel = `world-anchor-${tag}.jpg`;
+  const destAbs = runPath(runId, destRel);
+  try { if (!fs.existsSync(destAbs)) fs.copyFileSync(src, destAbs); } catch { return null; }
+  return { ...anchor, file: destRel, absoluteFile: destAbs };
 }
 
 // plan.productImages (run-relative paths of real product photos) that exist on disk.
@@ -157,7 +184,8 @@ export default async function ([runId], flags) {
   edit((doc) => {
     for (const scene of targets) {
       const s = sceneOf(doc, scene.id);
-      const reuse = useKeyframes && !keyframesOnly && (!steering || s.acceptedKeyframe != null) ? reusableKeyframe(runId, s) : null;
+      // A steering retry or a world-frame re-pick must produce a fresh still, never reuse an old one.
+      const reuse = useKeyframes && !keyframesOnly && !flags['world-frame'] && (!steering || s.acceptedKeyframe != null) ? reusableKeyframe(runId, s) : null;
       const job = { scene, seconds: scene.durationSeconds || config.clipSeconds || 5, resolution: config.resolution || (config.effort <= 1 ? '480p' : '720p'), reused: !!reuse };
       job.attempt = reuse && reuse.status === 'pending' ? reuse.attempt : nextAttempt(s);
       if (job.attempt !== reuse?.attempt) s.attempts.push({ attempt: job.attempt });
@@ -193,14 +221,20 @@ export default async function ([runId], flags) {
     const sid = job.scene.id;
     const withProduct = productUrls.length > 0;
     const m = withProduct ? productModel : imageModel;
-    const prompt = keyframePrompt(plan, job.scene, steering, { withProduct });
-    update(sid, job.attempt, {}, { status: 'generating', model: m, prompt, productImages: withProduct ? products : undefined });
-    let rec = await falRun(m, imageArgs(m, { prompt, aspectRatio }, withProduct ? productUrls : null), { timeoutMs: 3 * 60000 });
+    // A world anchor rides along as the last reference image: product photos first, world frame last.
+    const anchor = resolveWorldAnchor(runId, plan, job.scene, typeof flags['world-frame'] === 'string' ? flags['world-frame'] : null);
+    const anchorUrl = anchor ? dataUri(anchor.absoluteFile) : null;
+    const useRefs = (withProduct || anchor) ? [...(withProduct ? productUrls : []), ...(anchorUrl ? [anchorUrl] : [])] : null;
+    const prompt = keyframePrompt(plan, job.scene, steering, { withProduct, worldAnchor: useRefs ? anchor : null, productCount: productUrls.length });
+    update(sid, job.attempt, {}, { status: 'generating', model: useRefs ? productModel : imageModel, prompt, productImages: withProduct ? products : undefined, worldAnchor: anchor ? { id: anchor.id || null, file: anchor.file, world: anchor.world || null } : undefined });
+    // Without a product photo the plain image model has no edit input, so anchors only apply to the edit model.
+    const m1 = useRefs ? productModel : imageModel;
+    let rec = await falRun(m1, imageArgs(m1, { prompt, aspectRatio }, useRefs), { timeoutMs: 3 * 60000 });
     rec.prompt = prompt;
-    if (withProduct) rec.arguments = { ...rec.arguments, image_urls: products }; // trace the paths, not the data URIs
+    if (useRefs) rec.arguments = { ...rec.arguments, image_urls: [...(withProduct ? products : []), ...(anchor ? [anchor.file] : [])] }; // trace the paths, not the data URIs
     const calls = [rec];
     // A failed product edit falls back to a plain text-to-image still.
-    if (rec.status !== 'ok' && withProduct && !rec.stop) {
+    if (rec.status !== 'ok' && useRefs && !rec.stop) {
       const plain = keyframePrompt(plan, job.scene, steering);
       rec = await falRun(imageModel, imageArgs(imageModel, { prompt: plain, aspectRatio }), { timeoutMs: 3 * 60000 });
       rec.prompt = plain;
@@ -212,7 +246,7 @@ export default async function ([runId], flags) {
     if (rec.status === 'ok' && rec.url) {
       try {
         await download(rec.url, runPath(runId, rel));
-        still = { file: rel, url: rec.url, prompt: rec.prompt, model: rec.endpoint, requestId: rec.requestId, productImages: rec.endpoint === productModel ? products : null };
+        still = { file: rel, url: rec.url, prompt: rec.prompt, model: rec.endpoint, requestId: rec.requestId, productImages: rec.endpoint === productModel ? products : null, worldAnchor: anchor ? { id: anchor.id || null, file: anchor.file, world: anchor.world || null } : null };
       } catch (err) { rec.error = `download: ${err.message}`; }
     }
     update(sid, job.attempt, {}, still ? { ...still, status: 'generated', error: null } : { status: 'failed', error: rec.error || 'no image url' });
