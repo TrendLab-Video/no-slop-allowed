@@ -7,6 +7,7 @@ import { runPath, readJson } from '../../lib/store.mjs';
 import { updateJson, appendTraceLocked } from '../../lib/lock.mjs';
 import { extractFrames, probeDuration } from '../../lib/compositors/ffmpeg.mjs';
 import { searchProvider, pageImages, imageSearch, VIDEO_POST, tiktokPostFromImage } from '../../lib/search.mjs';
+import { enrichReference } from '../../lib/social-evidence.mjs';
 
 // "<brand> <product> product photo", product cut to its first clause, brand not repeated.
 function brandImageQuery(brand, product) {
@@ -74,7 +75,7 @@ async function captureVideo(url, dir, tried) {
     try {
       const j = JSON.parse(fs.readFileSync(infoFile, 'utf8'));
       const n = (v) => (Number.isFinite(v) ? v : null);
-      info = { title: j.title || null, uploader: j.uploader || j.channel || null, uploadDate: j.upload_date ? `${j.upload_date.slice(0, 4)}-${j.upload_date.slice(4, 6)}-${j.upload_date.slice(6, 8)}` : null, webpageUrl: j.webpage_url || null, originalDurationSeconds: n(j.duration), metrics: { views: n(j.view_count), likes: n(j.like_count), comments: n(j.comment_count), shares: n(j.repost_count) } };
+      info = { title: j.title || null, uploader: j.uploader || j.channel || null, channelUrl: j.channel_url || j.uploader_url || null, channelFollowers: n(j.channel_follower_count), uploadDate: j.upload_date ? `${j.upload_date.slice(0, 4)}-${j.upload_date.slice(4, 6)}-${j.upload_date.slice(6, 8)}` : null, webpageUrl: j.webpage_url || null, originalDurationSeconds: n(j.duration), metrics: { views: n(j.view_count), likes: n(j.like_count), comments: n(j.comment_count), shares: n(j.repost_count) } };
     } catch {}
     fs.rmSync(infoFile, { force: true });
     return { frames, durationSeconds, cuts, secondsPerShot: durationSeconds ? +(durationSeconds / (cuts + 1)).toFixed(2) : null, info };
@@ -252,7 +253,7 @@ export default async function ([runId, refId, rawUrl], flags) {
   for (const s of savedList) sources[`references/${refId}/${path.basename(s.file)}`] = { url: s.source, via: 'page' };
   const rels = video ? video.frames.map((f) => `references/${refId}/${path.basename(f)}`) : [...savedList.map((s) => `references/${refId}/${path.basename(s.file)}`), ...extra];
   const rel = rels[0] || null;
-  updateJson(runId, file, { references: [] }, (doc) => {
+  const updatedDoc = updateJson(runId, file, { references: [] }, (doc) => {
     doc.references ||= [];
     let ref = doc.references.find((r) => r.id === refId);
     if (!ref) {
@@ -275,12 +276,23 @@ export default async function ([runId, refId, rawUrl], flags) {
         if (!ref.title || ref.title === refId) ref.title = video.info.title || ref.title;
       }
     }
+    if (!isBrand) {
+      if (video?.info?.channelFollowers != null) {
+        ref.accountEvidence = { ...(ref.accountEvidence || {}) };
+        if (ref.accountEvidence.followers == null) ref.accountEvidence.followers = video.info.channelFollowers;
+        if (!ref.accountEvidence.handle && video.info.uploader) ref.accountEvidence.handle = video.info.uploader;
+        if (!ref.accountEvidence.accountUrl && video.info.channelUrl) ref.accountEvidence.accountUrl = video.info.channelUrl;
+      }
+      Object.assign(ref, enrichReference(ref));
+    }
     return doc;
   });
+  const social = (updatedDoc.references || []).find((r) => r.id === refId)?.socialEvidence;
+  const socialOut = social ? { socialEvidence: { signalScore: social.signalScore, evidenceStrength: social.evidenceStrength, accountMethod: social.account?.method, outperformanceMultiple: social.account?.outperformanceMultiple ?? null } } : {};
   const out = video
-    ? { ok: true, referenceId: refId, mode: 'video', frames: rels, durationSeconds: video.durationSeconds, cuts: video.cuts, secondsPerShot: video.secondsPerShot, metrics: video.info?.metrics ?? null, uploader: video.info?.uploader ?? null, recordedIn: file }
+    ? { ok: true, referenceId: refId, mode: 'video', frames: rels, durationSeconds: video.durationSeconds, cuts: video.cuts, secondsPerShot: video.secondsPerShot, metrics: video.info?.metrics ?? null, uploader: video.info?.uploader ?? null, ...socialOut, recordedIn: file }
     : rels.length
-      ? { ok: true, referenceId: refId, mode: saved ? 'image' : 'search', files: rels, sources, recordedIn: file }
+      ? { ok: true, referenceId: refId, mode: saved ? 'image' : 'search', files: rels, sources, ...socialOut, recordedIn: file }
       : { ok: false, referenceId: refId, reason: 'no image found', recordedIn: file, tried: tried.slice(-6) };
   appendTraceLocked(runId, { name: 'fetch-ref', stage: 'references', inputs: { referenceId: refId, url, kind: flags.kind || 'reference' }, tool_calls: tried.map((t) => ({ tool: t.tool || 'fetch', arguments: { url: t.url }, result: t.error || t.status || t.result })), outputs: out, duration_ms: Date.now() - t0 });
   return out;

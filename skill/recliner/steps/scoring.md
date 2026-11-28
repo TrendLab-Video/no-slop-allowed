@@ -6,7 +6,7 @@ Never ask the user anything. Time cap: the seconds the orchestrator gave you (de
 
 ## Inputs
 
-- `$RUN/brief.json`, `$RUN/goals.json` (including its `intent`), `$RUN/references.json` (`takeaways` only), `$RUN/mode_context.json`
+- `$RUN/brief.json`, `$RUN/goals.json` (including its `intent`), `$RUN/references.json` (especially `socialEvidence`, `transferableMechanic` and comment intent), `$RUN/mode_context.json`
 
 If `brief.objective` or `brief.platform` is empty, judge against `goals.json` `intent` and assume short-form vertical social.
 
@@ -20,7 +20,7 @@ Judge, in this order:
 3. Is the `creativeThesis` specific enough to repeat in one sentence, and is it carried by concrete `realWorldGrounding` rather than atmosphere alone? A goal with no verifiable product truth, real UI/workflow detail, real data, physical specificity or documented brand fact scores below 0.6.
 4. Is the one message clear within the first scene or two?
 5. Can it be produced as written: scene count, length, no reliance on rendered text or logos, no complex hand action?
-6. Does it borrow something proven from the references?
+6. Does it borrow something proven from the references? Prefer goals whose `evidenceUse` accurately transfers a mechanic backed by a within-account outlier or objective-matching comments. Do not reward raw popularity by itself, and do not reward a copied joke/persona/sound as if it were transferable evidence.
 
 Use the whole range. Do not give every goal 0.8; the scores must separate the goals. Ties are broken by you: no two goals get the same confidence.
 

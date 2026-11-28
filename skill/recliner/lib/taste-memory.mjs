@@ -5,6 +5,7 @@ import path from 'node:path';
 import { runsDir, readJson } from './store.mjs';
 import { withLock } from './lock.mjs';
 import { tasteRoot } from './modes.mjs';
+import { compactSocialEvidence } from './social-evidence.mjs';
 
 export const tasteMemoryFile = () => path.join(runsDir(), 'taste-memory.json');
 const MAX = 100;
@@ -39,6 +40,12 @@ export function recordTasteRun(runId) {
   const brief = readJson(runId, 'brief.json', {});
   const result = readJson(runId, 'result.json', {});
   const modeContext = readJson(runId, 'mode_context.json', plan.modeContext || null);
+  const references = readJson(runId, 'references.json', { references: [] }).references || [];
+  const referenceIds = new Set(plan.referenceIds || []);
+  const objectiveId = plan.audienceObjective || modeContext?.audienceObjective?.id || null;
+  const referenceEvidence = references
+    .filter((r) => referenceIds.has(r.id) && r.kind !== 'brand')
+    .map((r) => compactSocialEvidence(r, objectiveId));
   const selected = (result.results || []).find((r) => r.id === result.selectedId) || (result.results || [])[0] || {};
   const validation = selected.validation || {};
   const technical = selected.technicalValidation || {};
@@ -60,6 +67,7 @@ export function recordTasteRun(runId) {
     creativeMode: plan.creativeMode || modeContext?.creativeMode?.id || null,
     assuranceMode: plan.assuranceMode || modeContext?.assuranceMode?.id || null,
     styleTags: plan.styleTags || {},
+    referenceEvidence,
     outcome: {
       score: validation.score ?? null,
       passed: validation.passed ?? null,

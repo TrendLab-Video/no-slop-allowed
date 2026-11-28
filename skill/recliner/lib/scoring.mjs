@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { readJson, writeJson, runPath } from './store.mjs';
 import { loadEnv } from './env.mjs';
 import { updateJson, appendTraceLocked } from './lock.mjs';
+import { referenceSupportForGoal, compactSocialEvidence } from './social-evidence.mjs';
 
 export const QUESTION = 'Does this goal match the intended brief?';
 export const JEV_URL = process.env.JEV_URL || 'https://api.typesafe.ai/v1/systemone'; // override for tests
@@ -33,7 +34,7 @@ function jevKey() {
 }
 
 // What Jev sees for one goal: the brief and the goal without noise.
-function jevState(brief, goal, intent, modeContext = null) {
+function jevState(brief, goal, intent, modeContext = null, referenceEvidence = null) {
   return {
     brief: { promote: brief.promote, objective: brief.objective, url: brief.url, platform: brief.platform, videoType: brief.videoType, domain: brief.domain, notes: brief.notes, raw: brief.raw },
     intent: intent || null,
@@ -49,23 +50,25 @@ function jevState(brief, goal, intent, modeContext = null) {
       creativeThesis: goal.creativeThesis || null,
       description: goal.description,
       realWorldGrounding: goal.realWorldGrounding || [],
+      evidenceUse: goal.evidenceUse || [],
       creativeGuidance: goal.creativeGuidance,
       style: goal.style,
       durationSeconds: goal.durationSeconds,
       scenes: (goal.scenes || []).map((s) => ({ description: s.description, onScreenText: s.onScreenText })),
     },
+    referenceEvidence,
   };
 }
 
 // One Jev call per goal. Choice question so confidence and probabilities are explicit.
-export async function jevScoreGoal(brief, goal, intent, key = jevKey(), modeContext = null) {
+export async function jevScoreGoal(brief, goal, intent, key = jevKey(), modeContext = null, referenceEvidence = null) {
   const t0 = Date.now();
   const modeText = modeContext?.audienceObjective?.id && modeContext?.creativeMode?.id
     ? ` The goal must also fit the selected audience objective (${modeContext.audienceObjective.id}) and creative mode (${modeContext.creativeMode.id}), including their gates and hard constraints.`
     : '';
   const body = {
     model: JEV_MODEL,
-    state: jevState(brief, goal, intent, modeContext),
+    state: jevState(brief, goal, intent, modeContext, referenceEvidence),
     questions: {
       match: {
         type: 'choice',
@@ -133,6 +136,13 @@ export async function scoreRun(runId, { scorer } = {}) {
   const modeContext = readJson(runId, 'mode_context.json', null);
   const goalsDoc = readJson(runId, 'goals.json');
   const goals = checkGoals(goalsDoc);
+  const references = readJson(runId, 'references.json', { references: [] }).references || [];
+  const objectiveId = modeContext?.audienceObjective?.id || null;
+  const brandTerms = [brief.promote, ...String(brief.promote || '').split(/[^A-Za-z0-9]+/).filter((w) => w.length > 3)].filter(Boolean);
+  const evidenceFor = (goal) => (goal.referenceIds || [])
+    .map((id) => references.find((r) => r.id === id))
+    .filter((r) => r && r.kind !== 'brand')
+    .map((r) => compactSocialEvidence(r, objectiveId, { brandTerms }));
   const t0 = Date.now();
   const want = scorer || config.scorer || 'jev';
   const key = jevKey();
@@ -141,7 +151,7 @@ export async function scoreRun(runId, { scorer } = {}) {
 
   if (want === 'jev' && key) {
     try {
-      const results = await Promise.all(goals.map((g) => jevScoreGoal(brief, g, goalsDoc.intent, key, modeContext)));
+      const results = await Promise.all(goals.map((g) => jevScoreGoal(brief, g, goalsDoc.intent, key, modeContext, evidenceFor(g))));
       scores = { scorer: 'jev', question: QUESTION, model: JEV_MODEL, scores: results.map(({ raw, ...r }) => r), raw: results.map((r) => ({ goalId: r.goalId, ...r.raw })) };
     } catch (err) {
       jevError = err.message;
@@ -158,7 +168,24 @@ export async function scoreRun(runId, { scorer } = {}) {
   const ids = new Set(goals.map((g) => g.id));
   const valid = (scores.scores || []).filter((s) => ids.has(s.goalId) && typeof s.confidence === 'number');
   if (!valid.length) throw new Error('scores.json has no scores for goals in goals.json.');
-  for (const s of valid) s.confidence = Math.max(0, Math.min(1, s.confidence));
+  const evidenceNotes = [];
+  for (const s of valid) {
+    const baseConfidence = Math.max(0, Math.min(1, s.confidence));
+    const goal = goals.find((g) => g.id === s.goalId);
+    const support = goal ? referenceSupportForGoal(goal, references, objectiveId, { brandTerms }) : null;
+    s.confidence = baseConfidence;
+    if (support?.references?.length) {
+      // ±4 points maximum, centred on moderate evidence. This rewards objective-aligned proof while
+      // keeping brief/product/mode fit dominant.
+      const adjustment = (support.support - 0.5) * 0.08;
+      s.baseConfidence = baseConfidence;
+      s.evidenceSupport = support;
+      s.confidence = +Math.max(0, Math.min(1, baseConfidence + adjustment)).toFixed(3);
+      const note = `${s.goalId}: social evidence ${support.support} (${support.references.map((r) => `${r.id} ${r.evidenceStrength}/${r.signalScore}`).join(', ')}) adjusted confidence ${baseConfidence} → ${s.confidence}`;
+      evidenceNotes.push(note);
+      s.reason = `${s.reason || ''}${s.reason ? ' ' : ''}Social evidence adjustment ${adjustment >= 0 ? '+' : ''}${adjustment.toFixed(3)} from ${support.references.map((r) => r.id).join(', ')}.`;
+    }
+  }
   // Goals the scorer skipped get 0 so they show up but never win.
   for (const g of goals) if (!valid.find((s) => s.goalId === g.id)) valid.push({ goalId: g.id, confidence: 0, reason: 'not scored' });
   const order = goals.map((g) => g.id);
@@ -199,6 +226,7 @@ export async function scoreRun(runId, { scorer } = {}) {
         `goal confidences: ${valid.map((s) => `${s.goalId}=${s.confidence}`).join(', ')}`,
         modeContext ? `creative contract: ${modeContext.audienceObjective?.id} × ${modeContext.creativeMode?.id} × ${modeContext.assuranceMode?.id}` : 'no mode context recorded',
         best.reason || 'highest confidence',
+        ...evidenceNotes,
       ],
       decision: `selected ${best.goalId}`,
       consequence: `plan.json now carries ${goal.title} plus the selected objective/mode contract into generation, validation, composition and export`,

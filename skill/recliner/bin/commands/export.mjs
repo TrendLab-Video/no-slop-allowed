@@ -3,6 +3,7 @@ import path from 'node:path';
 import { readJson, writeJson, runPath, repoRoot, setStage } from '../../lib/store.mjs';
 import { updateJson, appendTraceLocked } from '../../lib/lock.mjs';
 import { recordTasteRun } from '../../lib/taste-memory.mjs';
+import { compactSocialEvidence } from '../../lib/social-evidence.mjs';
 
 export const describe = 'export <runId> [--slug s]: copy the selected video and traces.json to outputs/<brief-slug>/';
 
@@ -24,7 +25,14 @@ function buildCreativeRationale(runId, brief, selected) {
   const referenceIds = new Set(plan.referenceIds || []);
   const referencesUsed = (referencesDoc.references || [])
     .filter((r) => referenceIds.has(r.id) || r.kind === 'brand')
-    .map((r) => ({ id: r.id, kind: r.kind || 'reference', title: r.title || null, url: r.url || null, why: r.why || null }));
+    .map((r) => ({
+      id: r.id,
+      kind: r.kind || 'reference',
+      title: r.title || null,
+      url: r.url || null,
+      why: r.why || null,
+      socialEvidence: r.kind === 'brand' ? null : compactSocialEvidence(r, plan.audienceObjective || modeContext?.audienceObjective?.id || null),
+    }));
   const selectedScore = (scores.scores || []).find((s) => s.goalId === plan.goalId) || null;
   const alternatives = (scores.scores || [])
     .filter((s) => s.goalId && s.goalId !== plan.goalId)
@@ -58,6 +66,7 @@ function buildCreativeRationale(runId, brief, selected) {
       title: plan.title || null,
       description: plan.description || null,
       confidence: plan.confidence ?? null,
+      evidenceUse: plan.evidenceUse || [],
       style: plan.style || null,
       styleTags: plan.styleTags || null,
     },
