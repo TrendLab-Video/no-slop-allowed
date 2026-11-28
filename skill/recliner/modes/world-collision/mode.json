@@ -1,0 +1,93 @@
+{
+  "artifact_type": "creative_mode",
+  "version": "0.1.0",
+  "id": "world_collision",
+  "label": "World Collision",
+  "status": "active",
+  "oneLine": "Drop the product into a recognisable narrative world and make it the causal object in the surprise.",
+  "whenToUse": [
+    "shareable or humorous briefs",
+    "products that benefit from incongruity or cultural recognition",
+    "commodity categories that need a memorable narrative device",
+    "audiences who need a reason to stop before they care about the product"
+  ],
+  "hardConstraints": [
+    "Use broad genre grammar (heist, expedition, sports broadcast, control room, nature documentary, courtroom, silent-film, cooking show), not exact copyrighted scenes, characters or celebrity likenesses.",
+    "The product must cause, interrupt, enable or resolve the central action; it cannot be a pasted prop.",
+    "The world must be recognisable within two seconds.",
+    "The joke or surprise must have one clear setup, escalation and payoff.",
+    "Product identity remains readable even inside the stylised world."
+  ],
+  "planningInstructions": {
+    "goalSpread": [
+      "one deadpan institutional world",
+      "one high-stakes cinematic world",
+      "one documentary or broadcast world",
+      "one tactile miniature or absurd-world wildcard"
+    ],
+    "sceneGrammar": [
+      "world established with product already implicated",
+      "escalation or comic obstruction",
+      "product causes the turn",
+      "payoff that connects back to the brand"
+    ],
+    "referenceRequirements": [
+      "product photography for identity",
+      "one reference for the chosen world's visual grammar",
+      "one reference for comic timing, documentary tone or cinematic pacing where available"
+    ],
+    "promptRules": [
+      "state the genre world through props, wardrobe, framing and behaviour rather than naming copyrighted IP",
+      "the product enters the action in scene 1 and remains visible or causally present",
+      "prefer one clear gag or dramatic incongruity over many unrelated jokes",
+      "keep faces, hand interaction and complex choreography simple enough to survive generation"
+    ]
+  },
+  "gates": [
+    {
+      "id": "world_collision.world_legible",
+      "question": "Can a stranger identify the narrative world or genre grammar within two seconds?",
+      "failureCap": 55,
+      "repair": "Strengthen world-specific props, wardrobe, framing, sound cues or procedural behaviour."
+    },
+    {
+      "id": "world_collision.product_causal",
+      "question": "Does the product cause, interrupt, enable or resolve the action rather than sit beside it?",
+      "failureCap": 45,
+      "repair": "Rewrite the scene so the product is the object the characters or camera action depends on."
+    },
+    {
+      "id": "world_collision.payoff",
+      "question": "Is there a setup, escalation and payoff that a viewer can retell?",
+      "failureCap": 55,
+      "repair": "Cut extra setup, move the turn earlier and end on the consequence of the product's action."
+    },
+    {
+      "id": "world_collision.ip_safe",
+      "question": "Does the film avoid exact copyrighted characters, scenes, logos or celebrity likenesses while preserving broad genre grammar?",
+      "failureCap": 20,
+      "repair": "Replace exact references with original characters and generic genre cues."
+    },
+    {
+      "id": "world_collision.product_identity",
+      "question": "Does the product remain recognisably the real product inside the stylised world?",
+      "failureCap": 30,
+      "repair": "Repeat exact product shape, colour, material and scale; simplify costume and environment detail."
+    }
+  ],
+  "repairs": [
+    {
+      "finding": "product is decorative",
+      "action": "make the product trigger, interrupt or complete the central action"
+    },
+    {
+      "finding": "world reads as generic",
+      "action": "add genre-specific procedure, props, framing and performance rhythm"
+    },
+    {
+      "finding": "joke is scattered",
+      "action": "remove side gags and build one incongruity to a single payoff"
+    }
+  ],
+  "traceTags": ["mode.world_collision", "taste.controlled_incongruity"]
+}

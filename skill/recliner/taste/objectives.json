@@ -1,0 +1,170 @@
+{
+  "artifact_type": "audience_objective_catalog",
+  "version": "0.1.0",
+  "objectives": [
+    {
+      "id": "watch_to_end",
+      "label": "Watch to the end",
+      "viewerBehavior": "A stranger keeps watching through the payoff instead of scrolling away.",
+      "creativePriorities": [
+        "visible physical hook in the first second",
+        "a change in information, scale, action or stakes every two to four seconds",
+        "a setup that is visibly paid off near the end",
+        "no dead air or repeated visual beat"
+      ],
+      "structuralRules": {
+        "hookBySeconds": 1,
+        "changeEverySeconds": [2, 4],
+        "payoffBeforePercent": 85,
+        "ctaRequired": false
+      },
+      "gates": [
+        "scene 1 contains a visible action or transformation in the first second",
+        "each scene adds new information rather than restating the previous shot",
+        "the strongest payoff happens before the end card",
+        "a viewer can retell the sequence after one watch"
+      ],
+      "judgingQuestions": [
+        "Would a stranger keep watching because something is changing?",
+        "Is the payoff strong enough to justify the setup?"
+      ]
+    },
+    {
+      "id": "share",
+      "label": "Share it",
+      "viewerBehavior": "A viewer sends or reposts the film because it gives them a social reason to share it.",
+      "creativePriorities": [
+        "surprise, incongruity, awe or delight rather than neutral product beauty",
+        "one peak moment that can be described in a sentence",
+        "a recognisable human or cultural situation",
+        "the brand connection survives the joke or spectacle"
+      ],
+      "structuralRules": {
+        "hookBySeconds": 2,
+        "changeEverySeconds": [2, 4],
+        "payoffBeforePercent": 75,
+        "ctaRequired": false
+      },
+      "gates": [
+        "there is one specific shareable moment, not just general polish",
+        "the premise can be repeated without explanation",
+        "the product or brand is connected to the peak moment",
+        "the film does not depend on inside knowledge of the pipeline"
+      ],
+      "judgingQuestions": [
+        "What exact moment would someone send to a friend?",
+        "Would ten teams given the same brief make something less surprising?"
+      ]
+    },
+    {
+      "id": "like",
+      "label": "Like it",
+      "viewerBehavior": "A viewer feels entertained, delighted or recognised enough to react positively.",
+      "creativePriorities": [
+        "charm, humour, texture or emotional recognition",
+        "a human-scale detail or behaviour the audience recognises",
+        "light friction rather than heavy persuasion",
+        "a satisfying visual or sonic payoff"
+      ],
+      "structuralRules": {
+        "hookBySeconds": 2,
+        "changeEverySeconds": [2, 5],
+        "payoffBeforePercent": 80,
+        "ctaRequired": false
+      },
+      "gates": [
+        "there is a recognisable emotion or delight mechanism",
+        "the product appears inside the pleasurable moment rather than beside it",
+        "copy is concrete rather than empty motivational language"
+      ],
+      "judgingQuestions": [
+        "What is emotionally enjoyable here?",
+        "Would the audience feel the brand understands them?"
+      ]
+    },
+    {
+      "id": "click_or_buy",
+      "label": "Click or buy",
+      "viewerBehavior": "A viewer understands what the product is, why it matters and what to do next.",
+      "creativePriorities": [
+        "product or service visible doing its job early",
+        "one concrete customer problem and one concrete resolution",
+        "specific proof over broad claims",
+        "one unambiguous next step"
+      ],
+      "structuralRules": {
+        "hookBySeconds": 2,
+        "productBySeconds": 3,
+        "changeEverySeconds": [2, 4],
+        "payoffBeforePercent": 70,
+        "ctaRequired": true
+      },
+      "gates": [
+        "the product or service is identifiable by second 3",
+        "the key use or customer benefit is demonstrated, not merely claimed",
+        "there is exactly one next step, visible and preferably audible",
+        "no competing messages dilute the action"
+      ],
+      "judgingQuestions": [
+        "Can a stranger say what is being sold and what to do next?",
+        "Is there proof that the product does the promised thing?"
+      ]
+    },
+    {
+      "id": "remember_brand",
+      "label": "Remember the brand",
+      "viewerBehavior": "A viewer remembers the peak moment and correctly associates it with the brand.",
+      "creativePriorities": [
+        "brand codes visible early through the product or world itself",
+        "one distinctive brand-ownable peak image",
+        "product truth and material specificity",
+        "a restrained end card that reinforces rather than introduces the brand"
+      ],
+      "structuralRules": {
+        "brandCueBySeconds": 2,
+        "hookBySeconds": 2,
+        "changeEverySeconds": [2, 5],
+        "payoffBeforePercent": 85,
+        "ctaRequired": false
+      },
+      "gates": [
+        "the brand is recognisable in the first two seconds through product or visual codes",
+        "the peak image could not easily belong to a competitor",
+        "the brand or product name appears again at the end",
+        "a viewer can connect the best moment back to the brand"
+      ],
+      "judgingQuestions": [
+        "What image will be remembered tomorrow?",
+        "Would that image point back to this brand rather than the category?"
+      ]
+    },
+    {
+      "id": "premium_desire",
+      "label": "Create premium desire",
+      "viewerBehavior": "A viewer feels the product is worth aspiring to because its material, craft or world feels specific and rare.",
+      "creativePriorities": [
+        "restraint rather than loudness",
+        "material truth, handcraft, provenance or construction detail",
+        "controlled composition and light",
+        "desire created by specificity rather than generic luxury signifiers"
+      ],
+      "structuralRules": {
+        "brandCueBySeconds": 2,
+        "hookBySeconds": 2,
+        "changeEverySeconds": [3, 5],
+        "payoffBeforePercent": 85,
+        "ctaRequired": false
+      },
+      "gates": [
+        "the film shows a concrete material or craft truth",
+        "the product does not float in a generic luxury void",
+        "light, texture and sound feel intentionally controlled",
+        "copy avoids empty premium adjectives"
+      ],
+      "judgingQuestions": [
+        "What exact detail makes this feel valuable?",
+        "Could the same film be reused for any luxury brand by changing the end card?"
+      ]
+    }
+  ]
+}

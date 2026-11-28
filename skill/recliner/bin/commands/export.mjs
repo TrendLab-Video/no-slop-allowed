@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readJson, writeJson, runPath, repoRoot, setStage } from '../../lib/store.mjs';
 import { updateJson, appendTraceLocked } from '../../lib/lock.mjs';
+import { recordTasteRun } from '../../lib/taste-memory.mjs';
 
 export const describe = 'export <runId> [--slug s]: copy the selected video and traces.json to outputs/<brief-slug>/';
 
@@ -18,6 +19,8 @@ function buildCreativeRationale(runId, brief, selected) {
   const plan = readJson(runId, 'plan.json', {}) || {};
   const scores = readJson(runId, 'scores.json', {}) || {};
   const referencesDoc = readJson(runId, 'references.json', { references: [] }) || { references: [] };
+  const modeContext = readJson(runId, 'mode_context.json', plan.modeContext || null);
+  const traces = readJson(runId, 'traces.json', { steps: [] }) || { steps: [] };
   const referenceIds = new Set(plan.referenceIds || []);
   const referencesUsed = (referencesDoc.references || [])
     .filter((r) => referenceIds.has(r.id) || r.kind === 'brand')
@@ -43,6 +46,12 @@ function buildCreativeRationale(runId, brief, selected) {
     },
     creativeThesis: plan.creativeThesis || plan.title || null,
     intent: plan.intent || null,
+    modeContext: modeContext ? {
+      audienceObjective: modeContext.audienceObjective || null,
+      creativeMode: modeContext.creativeMode || null,
+      assuranceMode: modeContext.assuranceMode || null,
+      selection: modeContext.selection || null,
+    } : null,
     realWorldGrounding: plan.realWorldGrounding || [],
     selectedGoal: {
       id: plan.goalId || null,
@@ -58,6 +67,15 @@ function buildCreativeRationale(runId, brief, selected) {
       alternatives,
       referencesUsed,
       compositor: selected.compositor || null,
+      causalDecisions: (traces.steps || []).filter((s) => s.causal_shape).map((s) => ({
+        name: s.name,
+        stage: s.stage || null,
+        evidence: s.evidence || [],
+        decision: s.decision || null,
+        consequence: s.consequence || null,
+        before: s.before ?? null,
+        after: s.after ?? null,
+      })),
     },
     validationEvidence: {
       creative: selected.validation ? {
@@ -65,6 +83,9 @@ function buildCreativeRationale(runId, brief, selected) {
         passed: selected.validation.passed ?? null,
         reason: selected.validation.reason || null,
         biggestProblem: selected.validation.biggestProblem || null,
+        breakdown: selected.validation.breakdown || null,
+        gateResults: selected.validation.gateResults || [],
+        repairs: selected.validation.repairs || [],
         slopHits: selected.validation.slopHits || [],
       } : null,
       technical: selected.technicalValidation || null,
@@ -95,12 +116,16 @@ export default async function ([runId], flags) {
   const rationale = buildCreativeRationale(runId, brief, selected);
   writeJson(runId, 'creative_rationale.json', rationale);
   fs.copyFileSync(runPath(runId, 'creative_rationale.json'), path.join(outDir, 'creative_rationale.json'));
+  if (fs.existsSync(runPath(runId, 'mode_context.json'))) fs.copyFileSync(runPath(runId, 'mode_context.json'), path.join(outDir, 'mode_context.json'));
+
+  let tasteMemory = null;
+  try { tasteMemory = recordTasteRun(runId).entry; } catch (err) { tasteMemory = { error: err.message }; }
 
   appendTraceLocked(runId, {
     name: 'export', stage: 'output',
     inputs: { selectedId: selected.id, file: selected.file, score: selected.validation?.score ?? null },
     tool_calls: [{ tool: 'copy', arguments: { from: selected.file, to: `${outRel}/final.mp4` }, result: { ok: true } }],
-    outputs: { video: `${outRel}/final.mp4`, traces: `${outRel}/traces.json`, creativeRationale: `${outRel}/creative_rationale.json` },
+    outputs: { video: `${outRel}/final.mp4`, traces: `${outRel}/traces.json`, creativeRationale: `${outRel}/creative_rationale.json`, modeContext: `${outRel}/mode_context.json`, tasteMemory },
   });
   // Mark the run finished before the copy, so the exported traces.json is complete: the output stage is done
   // and the last step records it (a later `recliner stage <runId> output done` is then a no-op).

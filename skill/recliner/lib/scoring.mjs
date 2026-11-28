@@ -33,10 +33,17 @@ function jevKey() {
 }
 
 // What Jev sees for one goal: the brief and the goal without noise.
-function jevState(brief, goal, intent) {
+function jevState(brief, goal, intent, modeContext = null) {
   return {
     brief: { promote: brief.promote, objective: brief.objective, url: brief.url, platform: brief.platform, videoType: brief.videoType, domain: brief.domain, notes: brief.notes, raw: brief.raw },
     intent: intent || null,
+    modeContext: modeContext ? {
+      audienceObjective: modeContext.audienceObjective?.id,
+      creativeMode: modeContext.creativeMode?.id,
+      objectiveGates: modeContext.directives?.objectiveGates || [],
+      modeConstraints: modeContext.directives?.modeConstraints || [],
+      modeGates: (modeContext.directives?.modeGates || []).map((g) => ({ id: g.id, question: g.question })),
+    } : null,
     goal: {
       title: goal.title,
       creativeThesis: goal.creativeThesis || null,
@@ -51,15 +58,18 @@ function jevState(brief, goal, intent) {
 }
 
 // One Jev call per goal. Choice question so confidence and probabilities are explicit.
-export async function jevScoreGoal(brief, goal, intent, key = jevKey()) {
+export async function jevScoreGoal(brief, goal, intent, key = jevKey(), modeContext = null) {
   const t0 = Date.now();
+  const modeText = modeContext?.audienceObjective?.id && modeContext?.creativeMode?.id
+    ? ` The goal must also fit the selected audience objective (${modeContext.audienceObjective.id}) and creative mode (${modeContext.creativeMode.id}), including their gates and hard constraints.`
+    : '';
   const body = {
     model: JEV_MODEL,
-    state: jevState(brief, goal, intent),
+    state: jevState(brief, goal, intent, modeContext),
     questions: {
       match: {
         type: 'choice',
-        instructions: `${QUESTION} Judge whether the goal sells this specific product toward the brief's objective on its platform through a specific creative thesis and real-world grounding, rather than being generic atmosphere.`,
+        instructions: `${QUESTION} Judge whether the goal sells this specific product toward the brief's objective on its platform through a specific creative thesis and real-world grounding, rather than being generic atmosphere.${modeText}`,
         criteria: {
           yes: 'The goal clearly promotes this product toward the brief objective on the brief platform with specific verifiable grounding',
           no: 'The goal is generic, off-objective, off-platform or about something else',
@@ -120,6 +130,7 @@ export async function scoreRun(runId, { scorer } = {}) {
   const brief = readJson(runId, 'brief.json');
   if (!brief) throw new Error(`No brief.json in run ${runId}.`);
   const config = readJson(runId, 'config.json', {});
+  const modeContext = readJson(runId, 'mode_context.json', null);
   const goalsDoc = readJson(runId, 'goals.json');
   const goals = checkGoals(goalsDoc);
   const t0 = Date.now();
@@ -130,7 +141,7 @@ export async function scoreRun(runId, { scorer } = {}) {
 
   if (want === 'jev' && key) {
     try {
-      const results = await Promise.all(goals.map((g) => jevScoreGoal(brief, g, goalsDoc.intent, key)));
+      const results = await Promise.all(goals.map((g) => jevScoreGoal(brief, g, goalsDoc.intent, key, modeContext)));
       scores = { scorer: 'jev', question: QUESTION, model: JEV_MODEL, scores: results.map(({ raw, ...r }) => r), raw: results.map((r) => ({ goalId: r.goalId, ...r.raw })) };
     } catch (err) {
       jevError = err.message;
@@ -165,6 +176,10 @@ export async function scoreRun(runId, { scorer } = {}) {
     goalId: goal.id,
     confidence: best.confidence,
     intent: goalsDoc.intent ?? null,
+    modeContext,
+    audienceObjective: modeContext?.audienceObjective?.id || goal.audienceObjective || null,
+    creativeMode: modeContext?.creativeMode?.id || goal.creativeMode || null,
+    assuranceMode: modeContext?.assuranceMode?.id || null,
     endCard: normaliseEndCard(goal.endCard, brief, goalsDoc.intent),
     scenes: goal.scenes.map((sc) => ({ ...sc, keyframePrompt: sc.keyframePrompt || sc.prompt })),
     productImages: productImages(runId),
@@ -173,12 +188,23 @@ export async function scoreRun(runId, { scorer } = {}) {
     name: 'score-goals',
     stage: 'scoring',
     model: scores.scorer === 'jev' ? (scores.model || JEV_MODEL) : scores.scorer,
-    inputs: { question: QUESTION, goals: goals.map((g) => g.id), requestedScorer: want },
+    inputs: { question: QUESTION, goals: goals.map((g) => g.id), requestedScorer: want, audienceObjective: modeContext?.audienceObjective?.id || null, creativeMode: modeContext?.creativeMode?.id || null },
     prompt: scores.scorer === 'jev' ? QUESTION : 'steps/scoring.md',
     tool_calls: scores.scorer === 'jev' ? goals.map((g) => ({ tool: 'jev', arguments: { url: JEV_URL, goalId: g.id }, result: (scores.raw || []).find((x) => x.goalId === g.id)?.answer ?? null })) : [],
-    outputs: { scores: valid, selectedGoalId: best.goalId, confidence: best.confidence, creativeThesis: goal.creativeThesis || goal.title, realWorldGrounding: goal.realWorldGrounding || [], files: ['scores.json', 'plan.json'] },
+    outputs: { scores: valid, selectedGoalId: best.goalId, confidence: best.confidence, creativeThesis: goal.creativeThesis || goal.title, realWorldGrounding: goal.realWorldGrounding || [], audienceObjective: modeContext?.audienceObjective?.id || null, creativeMode: modeContext?.creativeMode?.id || null, files: ['scores.json', 'plan.json'] },
     duration_ms: Date.now() - t0,
-    extra: { decision: `selected ${best.goalId}`, rationale: best.reason || 'highest confidence', fallback: jevError ? `Jev unavailable: ${jevError}` : null },
+    extra: {
+      causal_shape: 'evidence → decision → consequence',
+      evidence: [
+        `goal confidences: ${valid.map((s) => `${s.goalId}=${s.confidence}`).join(', ')}`,
+        modeContext ? `creative contract: ${modeContext.audienceObjective?.id} × ${modeContext.creativeMode?.id} × ${modeContext.assuranceMode?.id}` : 'no mode context recorded',
+        best.reason || 'highest confidence',
+      ],
+      decision: `selected ${best.goalId}`,
+      consequence: `plan.json now carries ${goal.title} plus the selected objective/mode contract into generation, validation, composition and export`,
+      rationale: best.reason || 'highest confidence',
+      fallback: jevError ? `Jev unavailable: ${jevError}` : null,
+    },
   });
   return { scorer: scores.scorer, selectedGoalId: best.goalId, confidence: best.confidence, scores: valid.map((s) => [s.goalId, s.confidence]), jevError, ...budget(runId) };
 }
@@ -214,8 +240,18 @@ export function acceptClips(runId) {
     allKeyframesPassed: summary.some((s) => s.keyframePassed !== null) ? summary.every((s) => s.keyframePassed === true) : null, ...budget(runId) };
 }
 
+
+function effectivePassScore(runId) {
+  const config = readJson(runId, 'config.json', {});
+  const mode = readJson(runId, 'mode_context.json', null);
+  const base = num(config.passScore) ?? 70;
+  const assurance = mode?.assuranceMode?.id || 'standard';
+  const delta = { draft: -10, standard: 0, strict: 5, audit: 8 }[assurance] ?? 0;
+  return Math.max(30, Math.min(95, base + delta));
+}
+
 function mergeClips(runId, clips, summary) {
-  const passScore = num(readJson(runId, 'config.json', {}).passScore) ?? 70;
+  const passScore = effectivePassScore(runId);
   // keyframe may be a plain path string (sample/older runs) or an object (generate-clips).
   const kfFile = (a) => (typeof a.keyframe === 'string' ? a.keyframe : a.keyframe?.file) || null;
   const kfObj = (a) => (typeof a.keyframe === 'string' ? (a.keyframe = { file: a.keyframe }) : a.keyframe);
@@ -223,11 +259,11 @@ function mergeClips(runId, clips, summary) {
     for (const a of scene.attempts || []) {
       const v = readFile(`clips/${scene.sceneId}/${a.attempt}.validation.json`, runId);
       if (v && num(v.score) !== null) {
-        a.validation = { score: v.score, passed: typeof v.passed === 'boolean' ? v.passed : v.score >= passScore, reason: v.reason || '', steering: v.steering || '' };
+        a.validation = { ...v, score: v.score, passed: typeof v.passed === 'boolean' ? v.passed : v.score >= passScore, reason: v.reason || '', steering: v.steering || '' };
       }
       const kv = kfFile(a) && readFile(`clips/${scene.sceneId}/${a.attempt}.keyframe.validation.json`, runId);
       if (kv && num(kv.score) !== null) {
-        kfObj(a).validation = { score: kv.score, passed: typeof kv.passed === 'boolean' ? kv.passed : kv.score >= passScore, reason: kv.reason || '', steering: kv.steering || '' };
+        kfObj(a).validation = { ...kv, score: kv.score, passed: typeof kv.passed === 'boolean' ? kv.passed : kv.score >= passScore, reason: kv.reason || '', steering: kv.steering || '' };
       }
     }
     // Best still per scene (keyframe-first flow); generate-clips animates scene.acceptedKeyframe.
@@ -248,22 +284,34 @@ export function rankResults(runId) {
   let pick;
   const result = updateJson(runId, 'result.json', { results: [] }, (doc) => { pick = mergeResults(runId, doc); return doc; });
   const out = { selectedId: pick.id, score: pick.validation?.score ?? null, passed: pick.validation?.passed ?? false, ranking: result.results.map((r) => [r.id, r.validation?.score ?? null]) };
-  appendTraceLocked(runId, { name: 'rank', stage: 'final_validation', outputs: out, extra: { decision: `selected ${pick.id}`, rationale: 'highest final validation score' } });
+  appendTraceLocked(runId, {
+    name: 'rank', stage: 'final_validation', outputs: out,
+    extra: {
+      causal_shape: 'evidence → decision → consequence',
+      evidence: out.ranking.map(([id, score]) => `${id}: final score ${score ?? 'unscored'}`),
+      decision: `selected ${pick.id}`,
+      consequence: `${pick.id} becomes the export candidate; lower-scoring compositions remain inspectable alternates`,
+      rationale: 'highest final validation score',
+    },
+  });
   return { ...out, ...budget(runId) };
 }
 
 function mergeResults(runId, result) {
-  const passScore = num(readJson(runId, 'config.json', {}).passScore) ?? 70;
+  const passScore = effectivePassScore(runId);
   for (const r of result.results) {
     const v = readFile(`compositions/${r.attempt}/validation.json`, runId);
     if (v && num(v.score) !== null) {
       r.validation = {
+        ...v,
         score: v.score,
         passed: typeof v.passed === 'boolean' ? v.passed : v.score >= passScore,
         reason: v.reason || '',
         breakdown: v.breakdown || {},
+        gateResults: v.gateResults || [],
         slopHits: v.slopHits || [],
         biggestProblem: v.biggestProblem || null,
+        repairs: v.repairs || [],
       };
     }
   }

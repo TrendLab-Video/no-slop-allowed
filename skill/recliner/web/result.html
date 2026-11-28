@@ -26,13 +26,13 @@ if (!needRun()) {
     const state = await getJson('state.json');
     if (state) diagram.render(state);
     if (tick++ % 2) return;
-    const d = await getRun(['brief.json', 'plan.json', 'result.json', 'scores.json', 'config.json']);
+    const d = await getRun(['brief.json', 'plan.json', 'mode_context.json', 'result.json', 'scores.json', 'config.json']);
     if (changed('result', d)) { data = d; render(); }
   }, 1000);
 }
 
 function render() {
-  const b = data['brief.json'] || {}, plan = data['plan.json'], result = data['result.json'];
+  const b = data['brief.json'] || {}, plan = data['plan.json'], mode = data['mode_context.json'], result = data['result.json'];
   const view = $('#view');
   if (!result?.results?.length) {
     view.innerHTML = `<div class="head"><div><span class="eyebrow">Result</span><h1>${esc(b.promote || 'Result')}</h1><p>No composed video yet. This page fills in when composition and final validation finish.</p></div></div><div class="empty">Waiting for <code>result.json</code>…</div>`;
@@ -45,7 +45,7 @@ function render() {
   const isSel = hero.id === result.selectedId;
   const rank = ranked.indexOf(hero) + 1;
   const bd = v.breakdown || {};
-  const LABELS = { hook: 'Hook', briefFit: 'Brief fit', craft: 'Craft', originality: 'Originality', slop: 'No slop' };
+  const LABELS = { hook: 'Hook', briefFit: 'Brief fit', objectiveModeFit: 'Objective/mode fit', craft: 'Craft', originality: 'Originality', slop: 'No slop' };
 
   const config = data['config.json'];
   view.innerHTML = `
@@ -53,7 +53,7 @@ function render() {
   <div class="hero ${ar === '16:9' ? 'wide' : ''}">
     <div id="hero-video">${video(fileUrl(hero.file), { ar, poster: hero.thumbnail ? fileUrl(hero.thumbnail) : '' })}</div>
     <div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag genb">Generated</span>${isSel ? '<span class="tag ok">selected</span>' : `<span class="tag">alternate · rank ${rank} of ${ranked.length}</span>`}</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag genb">Generated</span>${isSel ? '<span class="tag ok">selected</span>' : `<span class="tag">alternate · rank ${rank} of ${ranked.length}</span>`}${mode ? `<span class="tag">${esc(mode.creativeMode?.id || '')}</span><span class="tag">${esc(String(mode.audienceObjective?.id || '').replaceAll('_', ' '))}</span>` : ''}</div>
       <h1>${esc(b.promote || 'Result')}</h1>
       ${verdictHead(v, config?.passScore)}
       <div class="bignum ${v.passed === false ? 'fail' : ''}">${esc(v.score ?? '–')}<small>/100</small></div>

@@ -7,7 +7,9 @@ Never ask the user anything. Time cap: the seconds the orchestrator gave you (de
 ## Inputs
 
 - `$RUN/brief.json`, `$RUN/config.json` (`goalsCount`, `scenes`, `clipSeconds`), `$RUN/references.json`
-- Style memory: `recliner style-memory --recent 8` (what recent runs chose: modality, hookType, palette, pacing, references). Empty on the first run.
+- `$RUN/mode_context.json`: the selected audience objective, creative mode, assurance mode, hard constraints, structural rules and mode-specific gates. This is the creative contract for the run.
+- Style memory: `recliner style-memory --recent 8` (what recent runs chose: objective, mode, modality, hookType, palette, pacing, references). Empty on the first run.
+- Taste memory: `recliner taste-memory --recent 8` (what recent runs chose and what validators actually caught). Use its failure tags as things to avoid, not as styles to copy.
 - **Reference images**: open every file in each reference's `screenshots`, and above all the brand entry's `productImages` (selected front/hero photos of the actual product; they are ground truth, while other brand images may be partial or wrong). From the product photos, write down what the product actually looks like: colours, materials, shape, the brand mark and where it sits on the product (for example "black swoosh on the lateral side, white midsole"), and the brand palette. Use those exact words in every `keyframePrompt`. Never describe a product look you have not seen or cannot verify; when no image exists, describe its well-known, current design.
 
 ## 0. Steer away from recent runs (diversity is judged)
@@ -18,6 +20,17 @@ Before writing goals, list the modalities, hook types and palettes in the recent
 - If an earlier entry has the same `briefSlug` (a repeat run of this brief), every goal must differ from that run's goal in modality **and** palette, and should borrow from different references.
 - If the orchestrator gave you a **modality hint**, make your strongest goal in that modality (goal-1).
 - Say in your return summary what you avoided.
+
+## 0.5. Honour the mode contract
+
+`mode_context.json` is not a suggestion. Every goal must satisfy the selected **audience objective** and **creative mode** while still being distinct from the other goals.
+
+- Apply `directives.structuralRules`: hook timing, product/brand cue timing, change rhythm, payoff placement and CTA requirements.
+- Apply every item in `directives.modeConstraints`. Treat `directives.modeGates` as the questions the validators will use later.
+- For `brandcraft`: differentiate goals by material truth, construction operation, provenance, handling, transformation or use. Do not write generic luxury montages.
+- For `world_collision`: differentiate goals by broad narrative world and collision mechanism. Use original genre grammar, never exact copyrighted scenes, characters or celebrity likenesses. The product must cause, interrupt, enable or resolve the action.
+- Put the selected objective and mode in each goal as `audienceObjective` and `creativeMode`, and add a short `objectiveFit` sentence explaining exactly how the goal produces the desired viewer behaviour.
+- If taste memory contains repeated failures (for example product identity drift, setup without payoff, flat repeated shots), write scenes that structurally avoid them and say what you avoided in the return summary.
 
 ## 1. Intent
 

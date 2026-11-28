@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { runsDir, runDir, readJson, createRun, newRunId } from '../../lib/store.mjs';
 import { PRESETS, VIDEO_MODEL_OPTIONS, submitBrief, writeKeys } from '../../lib/effort.mjs';
 import { loadEnv } from '../../lib/env.mjs';
+import { loadModeCatalog, loadObjectiveCatalog, ASSURANCE_MODES } from '../../lib/modes.mjs';
 
 export const describe = 'serve [--port 4600]: serve the Brief, Steps and Result pages and the API on 127.0.0.1';
 
@@ -56,6 +57,40 @@ function readBody(req, limit = 1e6) {
   });
 }
 
+
+const slugify = (s) => String(s || '').toLowerCase().replace(/\.md$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'untitled';
+
+function compareGroups() {
+  const groups = new Map();
+  for (const item of listRuns()) {
+    const brief = item.brief || {};
+    const key = slugify(brief.file ? path.basename(String(brief.file)) : brief.promote || item.runId.replace(/^\d{8}-\d{6}-/, ''));
+    const plan = readJson(item.runId, 'plan.json', null);
+    const result = readJson(item.runId, 'result.json', null);
+    const modeContext = readJson(item.runId, 'mode_context.json', null);
+    const selected = result?.results?.find((r) => r.id === result.selectedId) || null;
+    if (!groups.has(key)) groups.set(key, { key, title: brief.promote || key, runs: [] });
+    groups.get(key).runs.push({
+      runId: item.runId,
+      status: item.state?.status || null,
+      updatedAt: item.state?.updatedAt || null,
+      promote: brief.promote || null,
+      audienceObjective: plan?.audienceObjective || modeContext?.audienceObjective?.id || null,
+      creativeMode: plan?.creativeMode || modeContext?.creativeMode?.id || null,
+      assuranceMode: plan?.assuranceMode || modeContext?.assuranceMode?.id || null,
+      goalTitle: plan?.title || null,
+      creativeThesis: plan?.creativeThesis || null,
+      score: selected?.validation?.score ?? null,
+      passed: selected?.validation?.passed ?? null,
+      file: selected?.file || null,
+      thumbnail: selected?.thumbnail || null,
+      durationSeconds: selected?.durationSeconds ?? null,
+    });
+  }
+  return [...groups.values()].map((g) => ({ ...g, runs: g.runs.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt))) }))
+    .sort((a, b) => (b.runs.length - a.runs.length) || a.key.localeCompare(b.key));
+}
+
 function listRuns() {
   let ids = [];
   try { ids = fs.readdirSync(runsDir()).filter((d) => fs.existsSync(path.join(runsDir(), d, 'state.json'))); } catch {}
@@ -98,13 +133,20 @@ async function handle(req, res) {
   const p = url.pathname;
   try {
     if (p === '/api/runs' && req.method === 'GET') return send(res, 200, { runs: listRuns() });
+    if (p === '/api/compare' && req.method === 'GET') return send(res, 200, { groups: compareGroups() });
     if (p === '/api/runs' && req.method === 'POST') {
       const body = await readBody(req);
       const runId = newRunId(body.slug || 'run');
       createRun(runId, body.prefill || {});
       return send(res, 201, { runId });
     }
-    if (p === '/api/effort' && req.method === 'GET') return send(res, 200, { presets: PRESETS, videoModels: VIDEO_MODEL_OPTIONS });
+    if (p === '/api/effort' && req.method === 'GET') return send(res, 200, {
+      presets: PRESETS,
+      videoModels: VIDEO_MODEL_OPTIONS,
+      audienceObjectives: loadObjectiveCatalog().map((o) => ({ id: o.id, label: o.label })),
+      creativeModes: loadModeCatalog().map((m) => ({ id: m.id, label: m.label, oneLine: m.oneLine })),
+      assuranceModes: ASSURANCE_MODES,
+    });
     if (p === '/api/keys' && req.method === 'GET') {
       // Presence only; key values are never sent to the page.
       loadEnv();

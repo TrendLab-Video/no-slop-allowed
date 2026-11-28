@@ -105,6 +105,7 @@ export function header(active) {
       <a href="/${q}" class="${active === 'brief' ? 'on' : ''} ${off}">Brief</a>
       <a href="/steps.html${q}" class="${active === 'steps' ? 'on' : ''} ${off}">Steps</a>
       <a href="/result.html${q}" class="${active === 'result' ? 'on' : ''} ${off}">Result</a>
+      <a href="/compare.html" class="${active === 'compare' ? 'on' : ''}">Compare</a>
     </nav>
     <div class="top-right"><span class="bal" id="bal" title="fal account balance and the minimum a run should start with"></span><span class="rid">${runId ? esc(runId) : 'local'}</span></div>
   </div>`;

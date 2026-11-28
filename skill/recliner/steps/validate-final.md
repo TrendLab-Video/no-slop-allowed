@@ -8,6 +8,8 @@ Never ask the user anything. Time cap: 2 minutes, or 15% of `config.timeBudgetMi
 
 - `runId`, `attempt` (the newest entry in `$RUN/result.json`, or the one you were given)
 - `$RUN/brief.json`, `$RUN/plan.json` (goal, scenes, `creativeThesis`, `realWorldGrounding`, `creativeGuidance`, `intent` if present), `$RUN/references.json`, `$RUN/clips.json` (accepted attempts and their scores)
+- `$RUN/mode_context.json`: selected audience objective, creative mode, assurance mode, structural rules, objective gates and mode gates. Judge the film against this contract.
+- `skill/recliner/taste/failure-modes.json` for the reusable failure taxonomy; prefer its failure ids in `slop`, `fix` or `repairs` when they fit
 
 If the fal skills **fal-video-production** (its review of the finished ad), **video-compositing** and **fal-motion-graphics** are available in your environment, load and follow them for this review; otherwise apply the condensed checks below.
 
@@ -35,15 +37,16 @@ If the fal skills **fal-video-production** (its review of the finished ad), **vi
    - text legible, one element at a time, inside the safe area, on screen long enough to read
    - cuts land on beats or actions; no repeated or near-identical shots
    - a plain end card with the product's real name, set in type
-4. Score each part 0–100, then the overall score:
+4. Apply the mode contract before scoring. For every gate in `mode_context.directives.objectiveGates` and `mode_context.directives.modeGates`, write a `gateResults` entry with pass/fail and one piece of frame evidence. A failed gate caps the overall score at that gate's `failureCap` when present (otherwise 55). Also check the objective's `structuralRules`: hook timing, product/brand cue timing, change rhythm, payoff placement and CTA requirement. In `audit` or `strict` assurance, treat product-truth, causal-product and brand-memory failures as harder caps than craft polish.
+5. Score each part 0–100, then the overall score:
 
 ```text
-score = 0.30 hook + 0.25 briefFit + 0.20 craft + 0.15 originality + 0.10 slop
+score = 0.20 hook + 0.20 briefFit + 0.20 objectiveModeFit + 0.15 craft + 0.15 originality + 0.10 slop
 ```
 
-`slop` is 100 with no hits, minus 15 per hit (minimum 0). `briefFit` checks that it promotes this product toward `brief.objective` on `brief.platform`, carries the goal's message and expresses the `creativeThesis` through the planned `realWorldGrounding`.
+`objectiveModeFit` is high only when the film plausibly produces the selected viewer behaviour *and* satisfies the creative mode's core mechanism. `slop` is 100 with no hits, minus 15 per hit (minimum 0). `briefFit` checks that it promotes this product toward `brief.objective` on `brief.platform`, carries the goal's message and expresses the `creativeThesis` through the planned `realWorldGrounding`.
 
-`passed` = `score >= config.passScore`.
+`passed` = `score >= mode_context.assuranceMode.effectivePassScore` (fall back to `config.passScore` for old runs).
 
 ## Output: `$RUN/compositions/<attempt>/validation.json`
 
@@ -54,7 +57,8 @@ score = 0.30 hook + 0.25 briefFit + 0.20 craft + 0.15 originality + 0.10 slop
   "score": 68,
   "passed": false,
   "reason": "Two sentences: the verdict and the biggest problem.",
-  "breakdown": { "hook": 55, "briefFit": 80, "craft": 70, "originality": 65, "slop": 70 },
+  "breakdown": { "hook": 55, "briefFit": 80, "objectiveModeFit": 60, "craft": 70, "originality": 65, "slop": 70 },
+  "gateResults": [{ "id": "objective_or_mode.gate", "passed": false, "evidence": "frame or timestamp evidence", "cap": 55 }],
   "slopHits": [{ "item": "weak or delayed hook", "frame": "f1", "note": "opens on empty road; shoe appears at f3" }],
   "biggestProblem": "Opening shot does not establish the product.",
   "repairs": [

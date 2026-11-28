@@ -27,10 +27,32 @@ const STILL_SUFFIX = 'No captions, no garbled or fake text, no watermarks.';
 const withSteering = (p, steering) => (steering ? `${clean(steering)}. This is the required change from the previous attempt. ${p}` : p);
 export const PRODUCT_LOCK = 'The product must match the reference images exactly: same shape, colours, controls and markings.';
 
+// Compact generation-time enforcement of the selected creative contract. The goal writer receives the
+// full mode_context; these lines make the constraint survive even when a scene prompt is too thin.
+const MODE_PROMPT_LINES = {
+  brandcraft: 'Creative mode: Brandcraft. Show verifiable material, construction, provenance or usage truth with exact product fidelity; avoid generic luxury atmosphere.',
+  world_collision: 'Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses.',
+};
+const OBJECTIVE_PROMPT_LINES = {
+  watch_to_end: 'Audience objective: make the first second arresting and give every shot new action or information toward a clear payoff.',
+  share: 'Audience objective: build toward one surprising peak moment a viewer could describe and send to a friend.',
+  like: 'Audience objective: create a charming or emotionally recognisable moment with the product inside the pleasure, not beside it.',
+  click_or_buy: 'Audience objective: identify the product early, demonstrate one concrete benefit and leave one unambiguous next step.',
+  remember_brand: 'Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.',
+  premium_desire: 'Audience objective: create desire through restraint, material specificity, controlled light and craft rather than loud luxury clichés.',
+};
+export function creativeContractLine(plan) {
+  const mode = plan.creativeMode || plan.modeContext?.creativeMode?.id;
+  const objective = plan.audienceObjective || plan.modeContext?.audienceObjective?.id;
+  return [MODE_PROMPT_LINES[mode], OBJECTIVE_PROMPT_LINES[objective]].filter(Boolean).join(' ');
+}
+
 // Text-to-video prompt (config.keyframes false, or the fallback when the still or image-to-video fails).
 export function scenePrompt(plan, scene, steering) {
   let p = clean(scene.prompt || scene.description);
   if (plan.style && !p.toLowerCase().includes(String(plan.style).toLowerCase().slice(0, 20))) p += `. Style: ${clean(plan.style)}`;
+  const contract = creativeContractLine(plan);
+  if (contract) p += `. ${contract}`;
   return withSteering(`${p}. ${VIDEO_SUFFIX}`, steering);
 }
 
@@ -38,6 +60,8 @@ export function scenePrompt(plan, scene, steering) {
 export function keyframePrompt(plan, scene, steering, { withProduct = false } = {}) {
   let p = clean(scene.keyframePrompt || scene.prompt || scene.description);
   if (plan.style) p += `. Style: ${clean(plan.style)}`;
+  const contract = creativeContractLine(plan);
+  if (contract) p += `. ${contract}`;
   p += `. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. ${STILL_SUFFIX}`;
   if (withProduct) p += ` ${PRODUCT_LOCK}`;
   return withSteering(p, steering);
@@ -48,7 +72,9 @@ export const productImages = (runId, plan) => (Array.isArray(plan.productImages)
 
 // Image-to-video prompt: the motion from the still (scene.prompt per the contract).
 export function motionPrompt(plan, scene, steering) {
-  const p = clean(scene.prompt || scene.description);
+  let p = clean(scene.prompt || scene.description);
+  const contract = creativeContractLine(plan);
+  if (contract) p += `. ${contract}`;
   return withSteering(`${p}. Keep the subject, framing and look of the start frame; smooth, natural motion. ${VIDEO_SUFFIX}`, steering);
 }
 

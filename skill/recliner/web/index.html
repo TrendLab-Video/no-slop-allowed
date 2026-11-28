@@ -31,7 +31,12 @@ const ADV_CFG = [
   ['clipRetries', 'Clip retries', 'number'], ['finalRetries', 'Final retries', 'number'], ['passScore', 'Pass score (0–100)', 'number'],
   ['scorer', 'Scorer', ['jev', 'haiku']], ['compositor', 'Compositor', ['blender', 'ffmpeg']], ['keyframes', 'Keyframes (still per scene first)', ['true', 'false']],
 ];
-const ALL_CFG = [...MAIN_CFG, ...ADV_CFG];
+const MODE_CFG = [
+  ['audienceObjective', 'Audience objective', 'audienceObjectives'],
+  ['creativeMode', 'Creative mode', 'creativeModes'],
+  ['assuranceMode', 'Assurance', 'assuranceModes'],
+];
+const ALL_CFG = [...MAIN_CFG, ...MODE_CFG, ...ADV_CFG];
 const PLATFORMS = ['TikTok', 'Instagram Reels', 'YouTube Shorts', 'YouTube', 'LinkedIn', 'X'];
 
 // ---------- No run: list runs ----------
@@ -70,14 +75,22 @@ async function start() {
 
 // ---------- Brief form ----------
 async function briefForm(view, prefill, onStarted, isDone) {
-  const [{ presets, videoModels = [] }, keys] = await Promise.all([api('/api/effort'), api('/api/keys').catch(() => ({}))]);
+  const [{ presets, videoModels = [], audienceObjectives = [], creativeModes = [], assuranceModes = [] }, keys] = await Promise.all([api('/api/effort'), api('/api/keys').catch(() => ({}))]);
   if (isDone()) return;
   const edited = new Set(ALL_CFG.map(([k]) => k).filter((k) => prefill[k] !== undefined));
   let effort = Number(prefill.effort) || 1;
   let ar = prefill.aspectRatio || '9:16';
 
-  const cfgField = ([k, label, type0, wide]) => { const type = type0 === 'videoModels' ? [...new Set([...videoModels, prefill.videoModel].filter(Boolean))] : type0; return `<div class="field ${wide || ''}" data-k="${k}"><label for="c-${k}">${esc(label)}<button type="button" class="reset" hidden>reset</button></label>
-    ${Array.isArray(type) ? `<select id="c-${k}">${type.map((o) => `<option>${o}</option>`).join('')}</select>` : `<input id="c-${k}" type="${type}" ${type === 'number' ? 'min="0" step="1"' : ''}>`}</div>`; };
+  const cfgField = ([k, label, type0, wide]) => {
+    let type = type0;
+    if (type0 === 'videoModels') type = [...new Set([...videoModels, prefill.videoModel].filter(Boolean))];
+    if (type0 === 'audienceObjectives') type = ['auto', ...audienceObjectives.map((o) => o.id)];
+    if (type0 === 'creativeModes') type = ['auto', ...creativeModes.map((m) => m.id)];
+    if (type0 === 'assuranceModes') type = assuranceModes.map((m) => m.id);
+    if (Array.isArray(type) && prefill[k] && !type.includes(prefill[k])) type = [prefill[k], ...type];
+    return `<div class="field ${wide || ''}" data-k="${k}"><label for="c-${k}">${esc(label)}<button type="button" class="reset" hidden>reset</button></label>
+    ${Array.isArray(type) ? `<select id="c-${k}">${type.map((o) => `<option>${o}</option>`).join('')}</select>` : `<input id="c-${k}" type="${type}" ${type === 'number' ? 'min="0" step="1"' : ''}>`}</div>`;
+  };
 
   view.innerHTML = `
   <div class="head"><div><span class="eyebrow">Step 0 · Brief</span><h1>What are we promoting?</h1>
@@ -104,7 +117,7 @@ async function briefForm(view, prefill, onStarted, isDone) {
         <input type="range" id="effort" min="1" max="5" step="1">
         <div class="ticks" id="ticks">${[1, 2, 3, 4, 5].map((i) => `<span data-v="${i}">${esc(presets[i].label)}</span>`).join('')}</div>
       </div>
-      <div class="cfg">${MAIN_CFG.map(cfgField).join('')}</div>
+      <div class="cfg">${[...MAIN_CFG, ...MODE_CFG].map(cfgField).join('')}</div>
       <details class="adv" id="adv">
         <summary>Advanced</summary>
         <div class="cfg">${ADV_CFG.map(cfgField).join('')}
@@ -194,7 +207,7 @@ async function falStatus(fresh) {
 }
 
 // ---------- Live run view ----------
-const LIVE_FILES = ['brief.json', 'config.json', 'references.json', 'goals.json', 'scores.json', 'plan.json', 'clips.json', 'result.json', 'traces.json'];
+const LIVE_FILES = ['brief.json', 'config.json', 'mode_context.json', 'references.json', 'goals.json', 'scores.json', 'plan.json', 'clips.json', 'result.json', 'traces.json'];
 let liveData = null;
 let stage = null;
 async function live(view, state) {
@@ -211,7 +224,7 @@ async function live(view, state) {
 }
 
 function renderLive(d) {
-  const b = d['brief.json'] || {}, c = d['config.json'] || {}, refs = d['references.json'], goals = d['goals.json'], scores = d['scores.json'], plan = d['plan.json'], clips = d['clips.json'], result = d['result.json'];
+  const b = d['brief.json'] || {}, c = d['config.json'] || {}, mode = d['mode_context.json'], refs = d['references.json'], goals = d['goals.json'], scores = d['scores.json'], plan = d['plan.json'], clips = d['clips.json'], result = d['result.json'];
   const q = `?run=${encodeURIComponent(runId)}`;
   const ar = plan?.aspectRatio || b.aspectRatio || '9:16';
   const selGoal = plan || goals?.goals?.find((g) => g.id === scores?.selectedGoalId);
@@ -226,6 +239,8 @@ function renderLive(d) {
         <dl class="kv">${[['Platform', b.platform], ['Type', b.videoType], ['Domain', b.domain], ['Aspect', b.aspectRatio], ['Link', b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url)}</a>` : ''], ['Notes', esc(b.notes)]]
           .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${k === 'Link' || k === 'Notes' ? v : esc(v)}</dd>`).join('')}</dl></div>
       <div class="card"><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><h2>Config</h2><span class="tag info">effort ${esc(c.effort ?? '–')}</span></div>
+        ${mode ? `<div class="chips" style="margin-bottom:10px"><span class="chip"><b>objective</b>${esc(mode.audienceObjective?.id || '')}</span><span class="chip"><b>mode</b>${esc(mode.creativeMode?.id || '')}</span><span class="chip"><b>assurance</b>${esc(mode.assuranceMode?.id || '')}</span></div>
+        <p class="small muted" style="margin:0 0 10px">${esc(mode.selection?.creativeMode?.reason || '')}</p>` : ''}
         <div class="chips">${Object.entries(c).filter(([k]) => k !== 'effort').map(([k, v]) => `<span class="chip"><b>${esc(k)}</b>${esc(v)}</span>`).join('')}</div></div>
       <div class="card"><div style="display:flex;gap:10px;align-items:baseline;margin-bottom:10px"><h2>References</h2><span class="eyebrow" style="margin-left:auto">${refs ? `${refs.references.length} found` : 'pending'}</span></div>
         ${refs ? `<div class="refcards">${refs.references.map((r) => { const imgs = refImages(r); return `<div class="refcard ${isBrand(r) ? 'isbrand' : ''}">

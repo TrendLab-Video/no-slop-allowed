@@ -33,7 +33,12 @@ export default async function ([runId], flags) {
   const config = readJson(runId, 'config.json', {});
   const brief = readJson(runId, 'brief.json', {}) || {};
   const clips = readJson(runId, 'clips.json', { scenes: [] });
+  const modeContext = readJson(runId, 'mode_context.json', plan.modeContext || null);
   const notes = [];
+
+  // Audience objectives carry an intended change rhythm. Goal writing and validation apply it to scene
+  // durations and pacing; composition records the same contract so edit decisions remain inspectable.
+  const structuralRules = modeContext?.directives?.structuralRules || {};
 
   // Hard cuts between scenes by default (cross-dissolves between generated clips read as AI morphing);
   // config.transitions "dissolve" restores them. The last scene always dissolves into the end card.
@@ -141,7 +146,7 @@ export default async function ([runId], flags) {
   updateJson(runId, 'result.json', { results: [], selectedId: null }, (doc) => { doc.results.push(entry); });
   appendTraceLocked(runId, {
     name: `compose:${entry.id}`, stage: 'composition', model: null,
-    inputs: { clips: used, aspectRatio: aspect, width, height, fps, transitions: sceneX ? 'dissolve' : 'cut', endCardDissolve: TRANSITION, onScreenText: segments.map((s) => s.text) },
+    inputs: { clips: used, aspectRatio: aspect, width, height, fps, transitions: sceneX ? 'dissolve' : 'cut', endCardDissolve: TRANSITION, onScreenText: segments.map((s) => s.text), audienceObjective: modeContext?.audienceObjective?.id || null, creativeMode: modeContext?.creativeMode?.id || null, structuralRules },
     tool_calls: (out.commands || []).map((c) => ({ tool: compositor, arguments: { command: c.length > 4000 ? c.slice(0, 4000) + '…' : c }, result: { file: entry.file } })),
     outputs: { file: entry.file, thumbnail: entry.thumbnail, durationSeconds: entry.durationSeconds, compositor, endCard: entry.endCard, audio, notes, audio_ms: audioMs },
     duration_ms: Date.now() - started,

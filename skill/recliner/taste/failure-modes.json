@@ -1,0 +1,78 @@
+{
+  "artifact_type": "failure_mode_taxonomy",
+  "version": "0.1.0",
+  "failureModes": [
+    {
+      "id": "product_missing_or_late",
+      "severity": "hard",
+      "detection": "The product, service or clearest proxy is absent, tiny, cropped or appears too late.",
+      "repair": "Move the product into the first frame, centre it, increase its scale and restate its concrete shape, colour and material."
+    },
+    {
+      "id": "product_identity_drift",
+      "severity": "hard",
+      "detection": "The product changes shape, colour, proportions, controls, packaging or brand-mark placement across frames or scenes.",
+      "repair": "Regenerate from the accepted product reference, repeat exact product descriptors and reduce close-up complexity."
+    },
+    {
+      "id": "generic_brand_atmosphere",
+      "severity": "major",
+      "detection": "The visuals could be reused for any brand in the category by changing only the end card.",
+      "repair": "Add a verifiable product truth, brand code, workflow detail, material detail or documented fact that competitors cannot share."
+    },
+    {
+      "id": "setup_without_payoff",
+      "severity": "major",
+      "detection": "A scene introduces an action or question but the motion never resolves before the cut.",
+      "repair": "End the scene on the completed action or reveal; cut setup time and move the payoff earlier."
+    },
+    {
+      "id": "flat_or_repeated_shots",
+      "severity": "major",
+      "detection": "Consecutive scenes share framing, scale, angle and energy, making the film feel like a slideshow.",
+      "repair": "Change shot size, camera height, action and information density; remove duplicate beats."
+    },
+    {
+      "id": "weak_first_second",
+      "severity": "major",
+      "detection": "Nothing visible happens or no stakes/product/brand cue appears in the first second.",
+      "repair": "Open on the physical action, transformation, contradiction or product code rather than atmosphere."
+    },
+    {
+      "id": "invented_or_garbled_text",
+      "severity": "hard",
+      "detection": "Generated footage contains unreadable, fake, misspelled or unplanned typography or logos.",
+      "repair": "Remove generated words from the prompt, keep only the real product mark, and move copy to composited on-screen text."
+    },
+    {
+      "id": "anatomy_or_object_slop",
+      "severity": "hard",
+      "detection": "Hands, faces, limbs, product geometry or object physics warp, melt, duplicate or morph.",
+      "repair": "Simplify the action, reduce hand-object complexity, widen the frame or regenerate with stronger reference conditioning."
+    },
+    {
+      "id": "unrequested_cut_or_scene_jump",
+      "severity": "major",
+      "detection": "A clip that should be one continuous take changes angle, location or subject internally.",
+      "repair": "Restate one continuous take, one camera move and one settled action; shorten the requested motion."
+    },
+    {
+      "id": "empty_cta_or_competing_messages",
+      "severity": "major",
+      "detection": "The film asks for several actions, uses vague copy or never names the next step.",
+      "repair": "Keep one concrete call to action tied to the brief objective and remove competing copy."
+    },
+    {
+      "id": "brand_disconnected_peak",
+      "severity": "major",
+      "detection": "The funniest, most beautiful or most surprising moment has no causal connection to the product or brand.",
+      "repair": "Make the product enable, interrupt or resolve the peak moment."
+    },
+    {
+      "id": "music_as_wallpaper",
+      "severity": "minor",
+      "detection": "Audio runs underneath the film without affecting cut timing, silence, reveal or payoff.",
+      "repair": "Place the visual payoff on the sonic turn, add a short pre-reveal silence or align the final brand hit to the ending beat."
+    }
+  ]
+}

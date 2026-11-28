@@ -40,48 +40,55 @@ All JSON. Paths inside files are relative to the run folder.
 `file` is the brief's path relative to the repo root (for example `briefs/02-nike.md`) when it came from a file; `export` uses it for `traces.brief` and the `outputs/<brief-slug>/` folder name (falling back to the run slug).
 
 **`config.json`** (effort slider resolved, with user overrides applied)
-`{ effort: 1..5, scenes, clipSeconds, parallelism, videoModel, imageModel, resolution, referencesCount, goalsCount, clipRetries, finalRetries, passScore, timeBudgetMinutes, scorer: jev|haiku, compositor: blender|ffmpeg, audio: true|false, keyframes: true|false (default true) }`
+`{ effort: 1..5, scenes, clipSeconds, parallelism, videoModel, imageModel, resolution, referencesCount, goalsCount, clipRetries, finalRetries, passScore, timeBudgetMinutes, scorer: jev|haiku, compositor: blender|ffmpeg, audio: true|false, keyframes: true|false (default true), audienceObjective: auto|<objective-id>, creativeMode: auto|brandcraft|world_collision, assuranceMode: draft|standard|strict|audit }`
 Presets live in `lib/effort.mjs`. Effort 1 must finish a whole run in about 3 minutes (2 scenes, cheapest fast model, 0 retries) for build testing.
+
+**`mode_context.json`** (written by `submitBrief`; the run's creative contract)
+`{ selection: { audienceObjective: { id, source, reason }, creativeMode: { id, source, reason }, assuranceMode: { id, source, reason } }, audienceObjective, creativeMode, assuranceMode (including effectivePassScore), directives: { objectiveGates, objectiveQuestions, structuralRules, modeConstraints, modeGates, planningInstructions, repairStrategies } }`
+Catalogs live in `taste/objectives.json` and `modes/<mode>/mode.json`. `auto` inference must record its reason in `selection`. Goal writing, Jev scoring, generation prompts, keyframe/clip/final validation and export rationale all read this contract. It is not a display label.
 
 **`references.json`**
 `{ references: [{ id, kind: reference|brand, title, url, platform, metrics: { views, likes, comments, shares }, why, structure: { durationSeconds, scenes: [string], pacing, music, hook }, screenshots: [path] }], takeaways: [string], diversityNote }`
 
 **`goals.json`**
-`{ goals: [{ id, title, creativeThesis, description, realWorldGrounding: [string], creativeGuidance, durationSeconds, aspectRatio, style, referenceIds: [id], audio: { musicPrompt, voiceover }, endCard: { headline, subline, durationSeconds }, scenes: [{ id, index, durationSeconds, description, keyframePrompt, prompt, onScreenText }] }] }`
+`{ goals: [{ id, title, creativeThesis, description, objectiveFit, audienceObjective, creativeMode, realWorldGrounding: [string], creativeGuidance, durationSeconds, aspectRatio, style, referenceIds: [id], audio: { musicPrompt, voiceover }, endCard: { headline, subline, durationSeconds }, scenes: [{ id, index, durationSeconds, description, keyframePrompt, prompt, onScreenText }] }] }`
 `keyframePrompt` is the still (image model); `prompt` is the motion from that still (image-to-video), or the text-to-video prompt when `config.keyframes` is false.
 
 **`scores.json`**
 `{ scorer, question, scores: [{ goalId, confidence: 0..1, reason }], selectedGoalId }`
 
-**`plan.json`**: the selected goal, unchanged in shape, plus `{ goalId, confidence }`. `score` guarantees `endCard` and a `keyframePrompt` per scene, and adds `productImages: [path]` (run-relative, up to 3): the brand reference's selected front/hero product photos, the ground truth for the product's look and the image references for keyframe generation. The brand entry in `references.json` carries them as `productImages` (plus `rejectedImages: [{ path, reason }]`). This is the input to clip generation.
+**`plan.json`**: the selected goal, unchanged in shape, plus `{ goalId, confidence, modeContext, audienceObjective, creativeMode, assuranceMode }`. `score` guarantees `endCard` and a `keyframePrompt` per scene, and adds `productImages: [path]` (run-relative, up to 3): the brand reference's selected front/hero product photos, the ground truth for the product's look and the image references for keyframe generation. The brand entry in `references.json` carries them as `productImages` (plus `rejectedImages: [{ path, reason }]`). This is the input to clip generation.
 
 **`clips.json`**
-`{ scenes: [{ sceneId, acceptedKeyframe, acceptedAttempt, attempts: [{ attempt, keyframe: { file: "clips/<sceneId>/<attempt>.keyframe.png", prompt, model, requestId, status: generating|generated|failed, error, validation }, file: "clips/<sceneId>/<attempt>.mp4", model, prompt, steering, requestId, status: generating|generated|failed, error, durationSeconds, validation: { score: 0..100, passed, reason, steering } }] }] }`
+`{ scenes: [{ sceneId, acceptedKeyframe, acceptedAttempt, attempts: [{ attempt, keyframe: { file: "clips/<sceneId>/<attempt>.keyframe.png", prompt, model, requestId, status: generating|generated|failed, error, validation }, file: "clips/<sceneId>/<attempt>.mp4", model, prompt, steering, requestId, status: generating|generated|failed, error, durationSeconds, validation: { score: 0..100, passed, reason, steering, gateResults: [{ id, passed, note }] } }] }] }`
 `acceptedAttempt` is the highest scoring attempt, whether or not it passed. `acceptedKeyframe` is the attempt holding the highest scoring still; `generate-clips` (video) animates it.
 Also written by `generate-clips`: attempt `status: pending` for a still-only attempt whose video is not made yet (`--keyframes-only`); attempt `mode: image-to-video|text-to-video|ken-burns` (`ken-burns`: fal timed out or failed, so the clip is a local move over the still) and `notes: [string]`; `keyframe.url` (fal CDN) and `keyframe.reference` (the still it was made from, for scenes after the first).
 Config keys read by `generate-clips` beyond the list above: `clipTimeoutSeconds` (default 240), `referenceImageModel` (default `fal-ai/flux-2/flash/edit`, `false` disables). Env `RECLINER_MIN_BALANCE` (USD, default 100, 0 disables) is the fal spend floor below which every paid call is refused.
-Keyframe validators write `clips/<sceneId>/<attempt>.keyframe.validation.json` (`{ sceneId, attempt, score, passed, reason, steering }`), merged by `accept-clips` into `keyframe.validation`.
-Validation sub-agents run in parallel, so they never write `clips.json`: each writes `clips/<sceneId>/<attempt>.validation.json` (`{ sceneId, attempt, score, passed, reason, steering }`) and `accept-clips` merges them.
+Keyframe validators write `clips/<sceneId>/<attempt>.keyframe.validation.json` (`{ sceneId, attempt, score, passed, reason, gateResults, steering }`), merged by `accept-clips` into `keyframe.validation`.
+Validation sub-agents run in parallel, so they never write `clips.json`: each writes `clips/<sceneId>/<attempt>.validation.json` (`{ sceneId, attempt, score, passed, reason, gateResults, steering }`) and `accept-clips` merges them.
 
 **`result.json`**
-`{ results: [{ id, attempt, file: "compositions/<attempt>/final.mp4", thumbnail, compositor, durationSeconds, validation: { score: 0..100, passed, reason, breakdown: { hook, briefFit, craft, originality, slop }, slopHits, biggestProblem }, technicalValidation: { status, report, repairPlan, contactSheet, blockerCount, majorCount, minorCount, wallTimeMs, mode } }], selectedId }`
+`{ results: [{ id, attempt, file: "compositions/<attempt>/final.mp4", thumbnail, compositor, durationSeconds, validation: { score: 0..100, passed, reason, breakdown: { hook, briefFit, objectiveModeFit, craft, originality, slop }, gateResults: [{ id, passed, evidence, cap }], slopHits, biggestProblem }, technicalValidation: { status, report, repairPlan, contactSheet, blockerCount, majorCount, minorCount, wallTimeMs, mode } }], selectedId }`
 `selectedId` is the highest scoring result.
-The final validator writes `compositions/<attempt>/validation.json` (`{ id, attempt, score, passed, reason, breakdown, slopHits, biggestProblem, repairs: [{ sceneId, steering }] }`) and `rank` merges it.
+The final validator writes `compositions/<attempt>/validation.json` (`{ id, attempt, score, passed, reason, breakdown, gateResults, slopHits, biggestProblem, repairs: [{ sceneId, steering }] }`) and `rank` merges it.
 
 `technicalValidation` is written by `validate-output`. It is deterministic ffmpeg/audio validation, separate from the creative validator's `validation` score. The report and repair plan live beside the composition (`compositions/<attempt>/validation_report.json`, `repair_plan.json`, `contact-sheet.png`) and are copied into `outputs/<brief-slug>/` by `export` when present. In video-only mode Blender scene metadata gates are skipped because this pipeline uses Blender as a compositor rather than a scene-generation substrate.
 
-**`creative_rationale.json`** is written by `export` into both the run folder and `outputs/<brief-slug>/`. It compresses the judging story into one artifact: brief, one-sentence creative thesis, real-world grounding, selected goal, scoring evidence, rejected alternatives, references used, compositor and validation evidence. It is explanatory evidence, not a generation input.
+**`creative_rationale.json`** is written by `export` into both the run folder and `outputs/<brief-slug>/`. It compresses the judging story into one artifact: brief, one-sentence creative thesis, real-world grounding, selected goal, scoring evidence, rejected alternatives, references used, compositor, causal decisions and validation evidence. It is explanatory evidence, not a generation input.
 
-**`traces.json`**: shape of `traces.example.json`, appended through `appendTrace`. Each step also carries `stage` and `at`.
+**`traces.json`**: shape of `traces.example.json`, appended through `appendTrace`. Each step also carries `stage` and `at`. Creative decisions should use the causal shape flattened onto the step: `causal_shape`, `evidence: [string]`, `decision`, `consequence`, optional `rationale`, `alternatives_rejected`, `before`, `after`. `recliner decision <runId> -` appends this shape from JSON on stdin.
 
 ## CLI commands
 
 | Command | Does |
 |---|---|
 | `serve [--port 4600]` | Serves `web/` and the API; prints the URL |
-| `new-run [--slug s] [--prefill file.json] [--brief brief.md]` | Creates a run. With `--brief`, writes `brief.json` and `config.json` at once (headless). Prints `{ runId, url }` |
+| `new-run [--slug s] [--prefill file.json] [--brief brief.md] [--audience-objective id] [--creative-mode id] [--assurance-mode id]` | Creates a run. With `--brief`, writes `brief.json`, `config.json` and `mode_context.json` at once (headless). Prints `{ runId, url }` |
 | `wait-brief <runId>` | Blocks until `brief.json` exists, then prints it with `config.json` |
 | `stage`, `trace` | As above |
+| `mode-context [<runId>] [--list]` | Lists objective/mode/assurance catalogs, or re-resolves a run's `mode_context.json` with optional overrides |
+| `decision <runId> <decision.json \| ->` | Appends an evidence → decision → consequence causal trace step |
+| `taste-memory <runId> \| --recent [n] \| --taxonomy` | Records a finished run's outcome/failure tags or inspects persistent taste memory |
 | `generate-clips <runId> [--keyframes-only] [--scene id --steering "..."]` | fal generation, all scenes in parallel, or one scene as a retry attempt. `--keyframes-only` makes stills from `keyframePrompt`; without it, video animates each scene's `acceptedKeyframe` (or text-to-video when `config.keyframes` is false). Updates `clips.json` |
 | `preflight [runId] [--probe]` | Checks `FAL_KEY` is set and accepted by fal (free balance check; `--probe` submits a tiny job). Exits 1 with a one-line reason; with a runId, adds a trace step |
 | `frames <video> <outDir> [--count 6]` | Extracts evenly spaced frames for validation sub-agents |
@@ -91,7 +98,7 @@ The final validator writes `compositions/<attempt>/validation.json` (`{ id, atte
 | `compose <runId>` | Composes accepted clips with the configured compositor (Blender, ffmpeg fallback) and adds audio. Adds an entry to `result.json` |
 | `rank <runId>` | Sets `selectedId` in `result.json` |
 | `validate-output <runId> [--attempt n] [--strict]` | Runs deterministic technical validation on a composed video, deriving duration gates from `plan.durationSeconds`; writes `validation_report.json`, `repair_plan.json` and `contact-sheet.png`, merges the summary into `result.json`, and appends a trace step |
-| `export <runId>` | Copies the selected video, `traces.json`, `creative_rationale.json` and available validation evidence to `outputs/<brief-slug>/` |
+| `export <runId>` | Copies the selected video, `traces.json`, `creative_rationale.json`, `mode_context.json` and available validation evidence to `outputs/<brief-slug>/`; records the run in taste memory |
 
 ## Remote Blender composition
 
@@ -115,6 +122,7 @@ The host needs SSH access, ffmpeg-era codecs available to Blender, and the Blend
 | `GET /runs/<runId>/<path>` | Serves any run file (JSON, images, video with range requests) |
 | `POST /api/runs` | Creates a run, returns `{ runId }` |
 | `POST /api/runs/<runId>/brief` | Body `{ brief, config, keys? }`. Writes `brief.json` and `config.json`, sets stage `brief` to done, writes any keys to `.env`. Rejected once a brief exists |
-| `GET /api/effort` | Returns the effort presets |
+| `GET /api/effort` | Returns the effort presets plus audience-objective, creative-mode and assurance-mode catalogs |
+| `GET /api/compare` | Groups runs by brief slug and returns selected videos, scores, theses and mode/objective metadata for the Compare page |
 
-Pages: `/?run=<runId>` (Brief, then the live run view after Start), `/steps.html?run=<runId>`, `/result.html?run=<runId>`. Pages poll run files every second; no page writes anything after the brief is submitted.
+Pages: `/?run=<runId>` (Brief, then the live run view after Start), `/steps.html?run=<runId>`, `/result.html?run=<runId>`, `/compare.html` (same-brief cuts grouped by audience objective and creative mode). Pages poll run files every second; no page writes anything after the brief is submitted.
