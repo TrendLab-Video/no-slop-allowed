@@ -1,0 +1,103 @@
+{
+  "artifact_type": "creative_rationale",
+  "version": "0.1.0",
+  "created_at": "2026-11-28T15:43:45.837Z",
+  "runId": "20261128-153321-hidden-03-drake",
+  "brief": {
+    "file": "hidden-briefs/hidden-03-drake.md",
+    "promote": "Drake",
+    "objective": "A Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.",
+    "platform": "TikTok",
+    "aspectRatio": "9:16"
+  },
+  "creativeThesis": "Drake's Toronto mythology in two moves: the warm, red OVO studio where the sound is built, then the cold city scale it grew to command.",
+  "intent": {
+    "product": "Drake as a Toronto-rooted artist and cultural world spanning hip-hop, R&B and pop",
+    "objective": "awareness",
+    "audience": "TikTok music fans who know Drake but respond to deeper Toronto/OVO mythology rather than generic performance clips",
+    "message": "Drake's scale comes from intimate Toronto craft and city mythology."
+  },
+  "realWorldGrounding": [
+    "drakerelated.com imagery uses a saturated red studio interior with couch, keys, mixing equipment and microphone as an OVO-world anchor",
+    "Drake is a Toronto rapper, singer and songwriter whose albums Take Care, Views and Scorpion span hip-hop, R&B and pop",
+    "OVO Sound is Toronto-rooted and the reference post explicitly frames a live musical moment as 'Live From Toronto'",
+    "Toronto winter, snow, black SUVs and the city's arena scale recur in Drake/OVO visual mythology"
+  ],
+  "selectedGoal": {
+    "id": "goal-1",
+    "title": "The Room and the 6",
+    "description": "A compressed talent documentary: Drake physically starts the beat in a nocturnal Toronto studio, then steps alone into the snow outside an arena-scale doorway. The contrast sells him as both introspective craftsman and city-defining performer.",
+    "confidence": 0.89,
+    "style": "Talent documentary / rhythmic editorial: saturated red studio practicals, blue-white winter night, 35mm grain, handheld but composed, introspective OVO atmosphere with arena-scale negative space",
+    "styleTags": {
+      "modality": "talent documentary / rhythmic editorial",
+      "hookType": "documentary object action with sound-first beat",
+      "palette": "studio red / Toronto ice blue",
+      "pacing": "two 5s sustained documentary shots"
+    }
+  },
+  "decisionEvidence": {
+    "scorer": "haiku",
+    "selectedReason": "Best match: Drake is central in a Toronto/OVO talent documentary with concrete studio, city, winter and arena-scale grounding, and it uses both reference modes without becoming generic performance content.",
+    "alternatives": [
+      {
+        "goalId": "goal-2",
+        "confidence": 0.8
+      },
+      {
+        "goalId": "goal-3",
+        "confidence": 0.73
+      }
+    ],
+    "referencesUsed": [
+      {
+        "id": "ref-1",
+        "kind": "reference",
+        "title": "OVO Sound live from Toronto: Summers Over Interlude",
+        "url": "https://www.tiktok.com/@ovosound/video/7330766977801227562",
+        "why": "Native OVO Sound TikTok post explicitly framed as live from Toronto; public counters are visible in search/page metadata but several values are ambiguous, so unverified fields are null. Transferable: intimate performance documentary, city-first captioning, and a single sustained musical moment rather than generic montage."
+      },
+      {
+        "id": "ref-2",
+        "kind": "reference",
+        "title": "Drake explains why he named Take Care",
+        "url": "https://www.tiktok.com/@rap/video/7231353234437328171?lang=en",
+        "why": "RapTV TikTok from May 2023 with visible public counters in page metadata (33.9K likes, 162 comments, 3,168 shares; views not visible in the snippet). Transferable: archival interview as mythology, direct address, and album-title meaning used as a narrative reveal."
+      },
+      {
+        "id": "brand",
+        "kind": "brand",
+        "title": "Drake Related site",
+        "url": "https://drakerelated.com/",
+        "why": "The brand's own page image: what the product, logo and palette actually look like."
+      }
+    ],
+    "compositor": "ffmpeg"
+  },
+  "validationEvidence": {
+    "creative": {
+      "score": 80,
+      "passed": true,
+      "reason": "The finished piece clearly sells Drake through a specific Toronto/OVO studio-to-city mythology, with a strong first-frame subject, readable text, audio and a plain end card. Its main flaw is craft continuity in the second scene: a duplicate-like figure/person ambiguity appears during the walk toward the arena entrance.",
+      "biggestProblem": "Scene 2 has a human-continuity/duplication artefact despite strong Toronto scale and atmosphere.",
+      "slopHits": [
+        {
+          "item": "awkward AI-generated human continuity",
+          "frame": "f10",
+          "note": "scene 2 shows a close foreground Drake while another distant figure reads as a duplicate walking into the doorway"
+        }
+      ]
+    },
+    "technical": {
+      "status": "pass",
+      "report": "compositions/1/validation_report.json",
+      "repairPlan": "compositions/1/repair_plan.json",
+      "contactSheet": "compositions/1/contact-sheet.png",
+      "blockerCount": 0,
+      "majorCount": 0,
+      "minorCount": 0,
+      "wallTimeMs": 1231,
+      "mode": "video-only"
+    }
+  }
+}

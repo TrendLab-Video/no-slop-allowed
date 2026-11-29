@@ -1,0 +1,113 @@
+{
+  "artifact_type": "creative_rationale",
+  "version": "0.1.0",
+  "created_at": "2026-11-28T15:49:39.314Z",
+  "runId": "20261128-153920-hidden-02-no-slop-allowed-v2",
+  "brief": {
+    "file": "hidden-briefs/hidden-02-no-slop-allowed.md",
+    "promote": "No Slop Allowed",
+    "objective": "A one-day creative AI hackathon from 36 Labs and fal at Ramen Space in Dalston, London. Teams build systems that turn briefs into finished videos and compete for $4,000 in prizes.",
+    "platform": "TikTok",
+    "aspectRatio": "9:16"
+  },
+  "creativeThesis": "Machine abundance is not the achievement; taste is the scarce thing humans must build into creative systems.",
+  "intent": {
+    "product": "No Slop Allowed, a one-day creative harness hackathon by 36 Labs and fal at Ramen Space in Dalston",
+    "objective": "drive qualified builders to request a spot at the event",
+    "audience": "creative AI engineers, builders, designers and technically literate creators in London",
+    "message": "When models can generate anything, human taste and better creative systems decide what is worth watching; build them in one day for $4,000 in prizes."
+  },
+  "realWorldGrounding": [
+    "Luma event facts: 36 Labs x fal, one-day creative harness hackathon",
+    "Ramen Space, Unit 6 Sledge Tower, Dalston Square, east London",
+    "$4,000 prize pool and Saturday 28 November date",
+    "ordinary hackathon materials: paper briefs, laptops, cables, coffee cups, whiteboards"
+  ],
+  "selectedGoal": {
+    "id": "goal-1",
+    "title": "Infinite videos, unfortunately",
+    "description": "A printed hackathon brief slams onto a crowded builder table, then a deadpan builder closes a laptop and holds eye contact as the real stakes land. It sells No Slop Allowed by treating the anti-slop premise as a dry manifesto backed by concrete event facts.",
+    "confidence": 0.94,
+    "style": "Deadpan documentary realism: paper white, matte black, safety orange and one restrained red event accent; mixed daylight and humming fluorescent practicals; handheld but settled camera, natural skin, 35mm grain, slightly cramped vertical composition",
+    "styleTags": {
+      "modality": "deadpan anti-slop manifesto",
+      "hookType": "paper brief slam",
+      "palette": "paper white / matte black / safety orange",
+      "pacing": "two 5s sustained documentary shots"
+    }
+  },
+  "decisionEvidence": {
+    "scorer": "haiku",
+    "selectedReason": "Most directly expresses human taste versus machine abundance while using the exact hackathon facts and a producible deadpan physical action.",
+    "alternatives": [
+      {
+        "goalId": "goal-2",
+        "confidence": 0.86
+      },
+      {
+        "goalId": "goal-3",
+        "confidence": 0.78
+      }
+    ],
+    "referencesUsed": [
+      {
+        "id": "ref-1",
+        "kind": "reference",
+        "title": "Railway: The peaceful way to ship software",
+        "url": "https://www.youtube.com/watch?v=HtmvvzNphB8",
+        "why": "Railway's own postmortem reports 5M+ YouTube views and 12M+ X/Twitter views. Transferable: a deadpan comic premise aimed at developers, real-world production texture, and a sharp anti-slop line rather than feature-list hype."
+      },
+      {
+        "id": "ref-2",
+        "kind": "reference",
+        "title": "Temporal: Will the intern survive?",
+        "url": "https://www.youtube.com/watch?v=TQZfvp1LKPU",
+        "why": "A developer-tool ad disguised as a nature documentary, with the product revealed through a concrete workflow problem. Transferable: serious narration over ordinary office behaviour makes technical work funny without purple AI clichés; metrics unverified from search snippet."
+      },
+      {
+        "id": "brand",
+        "kind": "brand",
+        "title": "No Slop Allowed Luma event page",
+        "url": "https://luma.com/x0qhqiyl",
+        "why": null
+      }
+    ],
+    "compositor": "ffmpeg"
+  },
+  "validationEvidence": {
+    "creative": {
+      "score": 74,
+      "passed": true,
+      "reason": "A deadpan, physically grounded anti-slop manifesto: the paper-slap hook is immediate, the hackathon room and builder feel human and specific, and the real event facts plus plain end card land clearly. The main weakness is generated/garbled text in the underlying clips, especially the prominent invented paper headline, while the laptop-close payoff is mostly implicit.",
+      "biggestProblem": "Invented generated text inside scene 1 competes with the deliberate typography.",
+      "slopHits": [
+        {
+          "item": "garbled or invented text",
+          "frame": "f1-f5",
+          "note": "the generated paper carries a large invented 'Hackatthief' headline despite the prompt"
+        },
+        {
+          "item": "garbled or invented text",
+          "frame": "f6-f10",
+          "note": "background venue signage is partially garbled"
+        },
+        {
+          "item": "scenes that set something up and never pay it off",
+          "frame": "f6-f10",
+          "note": "the laptop-close action is mostly already complete, so the second payoff is softer than planned"
+        }
+      ]
+    },
+    "technical": {
+      "status": "pass",
+      "report": "compositions/1/validation_report.json",
+      "repairPlan": "compositions/1/repair_plan.json",
+      "contactSheet": "compositions/1/contact-sheet.png",
+      "blockerCount": 0,
+      "majorCount": 0,
+      "minorCount": 0,
+      "wallTimeMs": 1667,
+      "mode": "video-only"
+    }
+  }
+}

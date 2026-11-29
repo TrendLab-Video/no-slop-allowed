@@ -1,0 +1,103 @@
+{
+  "artifact_type": "creative_rationale",
+  "version": "0.1.0",
+  "created_at": "2026-11-28T15:47:57.580Z",
+  "runId": "20261128-153920-hidden-01-louis-vuitton-v3",
+  "brief": {
+    "file": "hidden-briefs/hidden-01-louis-vuitton.md",
+    "promote": "Louis Vuitton",
+    "objective": "A French fashion house founded in Paris in 1854 as a trunk maker. Its collections include luggage, handbags, clothing, shoes and accessories.",
+    "platform": "TikTok",
+    "aspectRatio": "9:16"
+  },
+  "creativeThesis": "Louis Vuitton's 1854 trunk-maker system becomes a kinetic inventory: luggage lands first, then the trunk opens into handbags, clothing, shoes and accessories.",
+  "intent": {
+    "product": "Louis Vuitton travel system led by the Monogram Keepall and trunk luggage, spanning luggage, handbags, clothing, shoes and accessories",
+    "objective": "awareness",
+    "audience": "TikTok viewers who recognize luxury codes but need a fast, concrete reason to associate Louis Vuitton with a complete travel system",
+    "message": "Louis Vuitton has organized the art of travel since 1854."
+  },
+  "realWorldGrounding": [
+    "Official Louis Vuitton commercial frames: brown Monogram canvas Keepall, tan vachetta leather strap and luggage tag, brass hardware",
+    "Keepall Bandouliere 50 product truth: cylindrical soft travel bag, double top handles, removable shoulder strap, zip closure, cabin-size function",
+    "Louis Vuitton was founded in Paris in 1854 as a trunk maker; current collections include luggage, handbags, clothing, shoes and accessories",
+    "Current Louis Vuitton travel campaign features Monogram Horizon luggage, Soft Keepall, Alzer luggage and Coffret pieces"
+  ],
+  "selectedGoal": {
+    "id": "goal-1",
+    "title": "The Travel System, Indexed",
+    "description": "A two-beat vertical taxonomy where real Louis Vuitton travel objects move like entries in a living index. The first impact isolates luggage; the second reveals the complete travel system as an organized collection, with category typography supplied by the edit rather than generated imagery.",
+    "confidence": 0.91,
+    "style": "Kinetic editorial inventory: warm chocolate Monogram brown, cream vachetta, ink black, ivory negative space, crisp museum-catalogue composition, shallow but legible material texture, direct softbox light, precise rhythmic movement, no glossy abstract CGI",
+    "styleTags": {
+      "modality": "kinetic typographic inventory",
+      "hookType": "luggage-tag slap and category snap",
+      "palette": "monogram brown / cream vachetta / ink black",
+      "pacing": "two 5s inventory beats with compositor type snaps"
+    }
+  },
+  "decisionEvidence": {
+    "scorer": "haiku",
+    "selectedReason": "Most directly matches Louis Vuitton's real travel heritage and full category inventory while using the requested kinetic typographic taxonomy rather than generic fashion imagery.",
+    "alternatives": [
+      {
+        "goalId": "goal-2",
+        "confidence": 0.78
+      },
+      {
+        "goalId": "goal-3",
+        "confidence": 0.72
+      }
+    ],
+    "referencesUsed": [
+      {
+        "id": "ref-1",
+        "kind": "reference",
+        "title": "j-hope and the Keepall",
+        "url": "https://www.youtube.com/watch?v=XSrRlcg85e0",
+        "why": "Official Louis Vuitton 20-second Keepall performance film; YouTube metadata reported about 522.5K views and 67.9K likes in search results. Transferable: the bag is the constant central prop while fast body movement and rhythmic cuts turn one travel product into a system of motion."
+      },
+      {
+        "id": "ref-2",
+        "kind": "reference",
+        "title": "Under Armour Tom Brady kinetic typography promo",
+        "url": "https://www.acrylic.tv/underarmour",
+        "why": "Acrylic’s production case study reports over 1 million Instagram views and performance 10x better than Under Armour’s average video content. Transferable: fast see-say kinetic type, halftone texture, high-contrast graphic beats and a disciplined system that can carry inventory labels without needing fashion models."
+      },
+      {
+        "id": "brand",
+        "kind": "brand",
+        "title": "Louis Vuitton Keepall product",
+        "url": "https://us.louisvuitton.com/eng-us/products/keepall-bandouliere-50-g66-nvprod2350050v/M45392",
+        "why": "Official Louis Vuitton commercial frames and current LVMH travel-campaign imagery establish the real Keepall/travel-goods look: brown Monogram canvas, tan leather straps and luggage tag, black Eclipse leather/canvas variants, brass hardware, structured cylindrical duffle proportions. Direct brand-site image fetch was blocked (403), so official captured frames were used as product ground truth."
+      }
+    ],
+    "compositor": "ffmpeg"
+  },
+  "validationEvidence": {
+    "creative": {
+      "score": 82,
+      "passed": true,
+      "reason": "The piece immediately establishes the Monogram Keepall through the dropping luggage-tag action, then resolves into a legible collection taxonomy with category typography and a clean 1854 end card. Its main weakness is that the second scene is more a slow pull-out than a truly sliding inventory, so the kinetic system is carried more by editing and text than object motion.",
+      "biggestProblem": "Scene two lacks the planned object-motion payoff, though the taxonomy remains readable.",
+      "slopHits": [
+        {
+          "item": "scene motion does not fully pay off",
+          "frame": "f7-f12",
+          "note": "the trunk inventory is already arranged and mostly pulls out instead of visibly sliding into lanes"
+        }
+      ]
+    },
+    "technical": {
+      "status": "pass",
+      "report": "compositions/1/validation_report.json",
+      "repairPlan": "compositions/1/repair_plan.json",
+      "contactSheet": "compositions/1/contact-sheet.png",
+      "blockerCount": 0,
+      "majorCount": 0,
+      "minorCount": 0,
+      "wallTimeMs": 1837,
+      "mode": "video-only"
+    }
+  }
+}

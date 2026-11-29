@@ -1,0 +1,108 @@
+{
+  "artifact_type": "creative_rationale",
+  "version": "0.1.0",
+  "created_at": "2026-11-28T15:44:48.865Z",
+  "runId": "20261128-153320-hidden-01-louis-vuitton",
+  "brief": {
+    "file": "hidden-briefs/hidden-01-louis-vuitton.md",
+    "promote": "Louis Vuitton",
+    "objective": "A French fashion house founded in Paris in 1854 as a trunk maker. Its collections include luggage, handbags, clothing, shoes and accessories.",
+    "platform": "TikTok",
+    "aspectRatio": "9:16"
+  },
+  "creativeThesis": "A macro-material portrait of the Courrier Lozine 110 where canvas tension, brass and lozine edging make trunk-making craft feel physically present.",
+  "intent": {
+    "product": "Louis Vuitton Courrier Lozine 110 hard-sided trunk in Monogram canvas",
+    "objective": "consideration",
+    "audience": "TikTok luxury, design and craft viewers who respond to material proof rather than generic fashion imagery",
+    "message": "Louis Vuitton luxury is grounded in trunk-making craft: wood, canvas, leather edging and brass assembled by hand since 1854."
+  },
+  "realWorldGrounding": [
+    "Official Courrier Lozine 110 product photo: rectangular Monogram canvas trunk, dark lozine trim, cowhide handles, golden brass hardware",
+    "Louis Vuitton product page: gaboon, poplar and beech wooden structure; linen trays; quilted cotton lining; golden brass locks and finishings",
+    "Asnieres trunk-making documented with woodwork, canvas stretching, lozine edging, metalwork and locksmith craft",
+    "Louis Vuitton founded in Paris in 1854 as a trunk maker"
+  ],
+  "selectedGoal": {
+    "id": "goal-1",
+    "title": "The trunk remembers every hand",
+    "description": "A tactile two-shot study of the iconic hard trunk: first the hand-fitted edge and hardware bite into attention, then the full monogram trunk resolves as the crafted object. It sells Louis Vuitton by showing construction truth, not fashion imagery.",
+    "confidence": 0.91,
+    "style": "Warm atelier macro realism: brown-and-tan monogram canvas, honey wood, dark leather lozine edging, golden brass, soft directional window light, fine material grain, shallow depth of field, no glossy CGI",
+    "styleTags": {
+      "modality": "luxury product macro",
+      "hookType": "hardware snap / tactile craft action",
+      "palette": "monogram brown / brass gold / honey wood",
+      "pacing": "two 5s tactile single takes"
+    }
+  },
+  "decisionEvidence": {
+    "scorer": "haiku",
+    "selectedReason": "Most directly matches the modality hint and brief by grounding desire in tactile Monogram canvas, brass, lozine edging and real trunk construction.",
+    "alternatives": [
+      {
+        "goalId": "goal-2",
+        "confidence": 0.84
+      },
+      {
+        "goalId": "goal-3",
+        "confidence": 0.79
+      }
+    ],
+    "referencesUsed": [
+      {
+        "id": "ref-1",
+        "kind": "reference",
+        "title": "Understanding the Materials of my Louis Vuitton Bag",
+        "url": "https://www.tiktok.com/@tanner.leatherstein/video/7133743434057223470?lang=en",
+        "why": "A native TikTok leather-worker material teardown; yt-dlp read the public post metadata as 2.8M views, 125.3K likes, 1.9K comments and 9,834 shares. Transferable hook is tactile scrutiny of real Monogram canvas and leather, turning product construction into the story rather than a fashion-model montage."
+      },
+      {
+        "id": "ref-2",
+        "kind": "reference",
+        "title": "How the iconic Louis Vuitton trunks are made",
+        "url": "https://www.youtube.com/watch?v=FUJVlOnSgqI",
+        "why": "CNA Luxury / Remarkable Living, published 27 Feb 2024, documents the Asnieres trunk atelier where over 330 artisans use traditional hand-crafted methods. Transferable lesson: build luxury desire from process facts — wood structure, canvas stretching, lozine edging, brass hardware and locksmiths — rather than generic glamour."
+      },
+      {
+        "id": "brand",
+        "kind": "brand",
+        "title": "Louis Vuitton Courrier Lozine 110",
+        "url": "https://us.louisvuitton.com/eng-us/products/malle-courrier-110-monogram-canvas-009857/M13210",
+        "why": "Official Louis Vuitton product photography for the Courrier Lozine 110 in Monogram canvas: rectangular hard trunk, brown-and-tan repeating LV monogram coated canvas, dark leather lozine edging and corner reinforcement, natural cowhide side handles, and golden brass lock/hardware. The product page specifies gaboon/poplar/beech wood, linen trays, quilted cotton lining, golden brass locks and finishings, made in France."
+      }
+    ],
+    "compositor": "ffmpeg"
+  },
+  "validationEvidence": {
+    "creative": {
+      "score": 77,
+      "passed": true,
+      "reason": "A concise tactile trunk film with the monogram product visible throughout, strong material detail, legible captions, music and a clean end card. Its main weakness is restrained camera motion rather than the exact latch-click action, plus one transitional dark frame, but the luxury craft thesis remains clear.",
+      "biggestProblem": "Motion is elegant but too restrained; the physical craft action is implied rather than completed.",
+      "slopHits": [
+        {
+          "item": "weak physical payoff",
+          "frame": "f1-f5",
+          "note": "scene 1 is a slow lateral glide rather than a clearly visible latch-click action"
+        },
+        {
+          "item": "transitional dark frame",
+          "frame": "f6",
+          "note": "one near-black frame at the scene boundary; treated as a transition rather than generated artefact"
+        }
+      ]
+    },
+    "technical": {
+      "status": "pass",
+      "report": "compositions/1/validation_report.json",
+      "repairPlan": "compositions/1/repair_plan.json",
+      "contactSheet": "compositions/1/contact-sheet.png",
+      "blockerCount": 0,
+      "majorCount": 0,
+      "minorCount": 0,
+      "wallTimeMs": 1455,
+      "mode": "video-only"
+    }
+  }
+}

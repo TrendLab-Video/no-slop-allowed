@@ -1,0 +1,103 @@
+{
+  "artifact_type": "creative_rationale",
+  "version": "0.1.0",
+  "created_at": "2026-11-28T15:47:19.617Z",
+  "runId": "20261128-153920-hidden-01-louis-vuitton-v2",
+  "brief": {
+    "file": "hidden-briefs/hidden-01-louis-vuitton.md",
+    "promote": "Louis Vuitton",
+    "objective": "A French fashion house founded in Paris in 1854 as a trunk maker. Its collections include luggage, handbags, clothing, shoes and accessories.",
+    "platform": "TikTok",
+    "aspectRatio": "9:16"
+  },
+  "creativeThesis": "An archival atelier system proves Louis Vuitton by showing wood joinery, monogram canvas and brass hardware becoming a travel trunk in real hand operations.",
+  "intent": {
+    "product": "Louis Vuitton Malle Courrier 110 Monogram Canvas travel trunk",
+    "objective": "awareness",
+    "audience": "TikTok viewers interested in luxury craft, design history and objects whose construction justifies their price",
+    "message": "Louis Vuitton's authority comes from trunk-making systems and materials proven since 1854."
+  },
+  "realWorldGrounding": [
+    "1854 Paris trunk-maker origin and continuing Asnières trunk atelier",
+    "front product photo: dark brown LV monogram coated canvas, light wood battens, brown leather lozine trim, aged brass corners, rivets, side latches and central brass lock",
+    "official construction details: Gaboon, poplar and beech wood; Monogram canvas; golden brass locks and finishings; natural cowhide handles",
+    "travel trunks were built as durable load-bearing wardrobes, not soft fashion accessories"
+  ],
+  "selectedGoal": {
+    "id": "goal-1",
+    "title": "The trunk is built, not decorated",
+    "description": "A vertical archival-evidence film moves from the trunk's wooden architecture to its working brass closure. It sells Louis Vuitton through documented trunk-making substance rather than fashion imagery.",
+    "confidence": 0.91,
+    "style": "Archival atelier evidence: sepia parchment, charcoal shadows, muted brass, worn wood, workshop daylight through high windows, fine film grain, tactile documentary realism, restrained vertical composition",
+    "styleTags": {
+      "modality": "archival atelier system",
+      "hookType": "wood joinery seated in frame one",
+      "palette": "sepia parchment / charcoal / muted brass",
+      "pacing": "two 5s sustained process shots"
+    }
+  },
+  "decisionEvidence": {
+    "scorer": "haiku",
+    "selectedReason": "Most directly matches Louis Vuitton's 1854 trunk-maker origin with concrete wood, canvas, brass and atelier evidence, while remaining producible in two strong vertical scenes.",
+    "alternatives": [
+      {
+        "goalId": "goal-2",
+        "confidence": 0.84
+      },
+      {
+        "goalId": "goal-3",
+        "confidence": 0.78
+      }
+    ],
+    "referencesUsed": [
+      {
+        "id": "ref-platform-1",
+        "kind": "reference",
+        "title": "From stitch to step, this is the savoir faire of Louis Vuitton for #ParisFashionWeek.",
+        "url": "https://www.youtube.com/shorts/JE4q4auk6S8",
+        "why": "Brand-native vertical savoir-faire evidence from LVMH; low view count, but useful as direct category craft language. Transferable: begin on handwork and let stitch, material and tool actions create rhythm. Metrics captured by yt-dlp from the post."
+      },
+      {
+        "id": "ref-transfer-1",
+        "kind": "reference",
+        "title": "Inside a Hermès leather workshop #hermes #hermeskelly #hermesbirkin ",
+        "url": "https://www.tiktok.com/@60minutes/video/7449075228518452523?lang=en",
+        "why": "Proof that hidden atelier access performs at scale in short vertical form: yt-dlp captured 6.4M views, 353.9K likes, 3,637 comments and 19K shares. Transferable: documentary access plus close, imperfect hand movements makes luxury credible rather than glossy."
+      },
+      {
+        "id": "brand",
+        "kind": "brand",
+        "title": "Louis Vuitton Monogram Malle Courrier trunk product photos",
+        "url": "https://www.fashionphile.com/products/louis-vuitton-monogram-malle-courrier-lozine-trunk-110-1627553",
+        "why": "Product-photo ground truth: front view of a monogram canvas Malle Courrier trunk, dark brown LV-patterned coated canvas, light wood battens, brown leather trim, aged brass corners, rivets, side latches and central brass lock. Official product details list Monogram canvas, Gaboon/poplar/beech wood, golden brass locks and finishings, Lozine leather trimmings and natural cowhide handles."
+      }
+    ],
+    "compositor": "ffmpeg"
+  },
+  "validationEvidence": {
+    "creative": {
+      "score": 82,
+      "passed": true,
+      "reason": "The finished piece clearly reads as archival Louis Vuitton trunk-making evidence: wood construction first, then monogram canvas, brass lock and travel payoff. The opening is tactile and product-centred, though scene one's batten action is slightly untidy and some generated lettering in the leather trim is garbled.",
+      "biggestProblem": "Scene one does not perfectly complete the batten-seating action, but the construction system remains clear.",
+      "slopHits": [
+        {
+          "item": "garbled or invented text",
+          "frame": "f10",
+          "note": "tiny illegible generated lettering appears in the leather trim around the lock; it is small and not the compositor's intended copy"
+        }
+      ]
+    },
+    "technical": {
+      "status": "pass",
+      "report": "compositions/1/validation_report.json",
+      "repairPlan": "compositions/1/repair_plan.json",
+      "contactSheet": "compositions/1/contact-sheet.png",
+      "blockerCount": 0,
+      "majorCount": 0,
+      "minorCount": 0,
+      "wallTimeMs": 3713,
+      "mode": "video-only"
+    }
+  }
+}

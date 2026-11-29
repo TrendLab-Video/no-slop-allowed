@@ -19,7 +19,7 @@ Judge, in this order:
 2. Does it fit the selected audience objective and creative mode in `mode_context.json`? Apply `directives.modeConstraints`, `directives.objectiveGates` and `directives.modeGates` as hard constraints: a goal that violates one scores below 0.5 even when it is attractive. For `brandcraft`, generic luxury atmosphere is not brandcraft. For `world_collision`, a decorative product or exact copyrighted-character/IP recipe is not world collision.
 3. Is the `creativeThesis` specific enough to repeat in one sentence, and is it carried by concrete `realWorldGrounding` rather than atmosphere alone? A goal with no verifiable product truth, real UI/workflow detail, real data, physical specificity or documented brand fact scores below 0.6.
 4. Is the one message clear within the first scene or two?
-5. Can it be produced as written: scene count, length, no reliance on rendered text or logos, no complex hand action?
+5. **Can current video models produce this?** Lower confidence (about 0.15 per scene that needs one) for: speaking faces (no lip-sync), fine hand work or object manipulation, crowds, readable text inside the shot, complex physics, precise multi-step actions. Also check scene count, length, and that text and logos come from composition.
 6. Does it borrow something proven from the references? Prefer goals whose `evidenceUse` accurately transfers a mechanic backed by a within-account outlier or objective-matching comments. Do not reward raw popularity by itself, and do not reward a copied joke/persona/sound as if it were transferable evidence.
 
 Use the whole range. Do not give every goal 0.8; the scores must separate the goals. Ties are broken by you: no two goals get the same confidence.

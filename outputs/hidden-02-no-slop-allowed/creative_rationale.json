@@ -1,0 +1,103 @@
+{
+  "artifact_type": "creative_rationale",
+  "version": "0.1.0",
+  "created_at": "2026-11-28T15:44:26.786Z",
+  "runId": "20261128-153321-hidden-02-no-slop-allowed",
+  "brief": {
+    "file": "hidden-briefs/hidden-02-no-slop-allowed.md",
+    "promote": "No Slop Allowed",
+    "objective": "A one-day creative AI hackathon from 36 Labs and fal at Ramen Space in Dalston, London. Teams build systems that turn briefs into finished videos and compete for $4,000 in prizes.",
+    "platform": "TikTok",
+    "aspectRatio": "9:16"
+  },
+  "creativeThesis": "A black-magenta-orange live pipeline machine turns a rough brief into a finished video while the hackathon facts lock in like interface cards.",
+  "intent": {
+    "product": "No Slop Allowed, the one-day creative AI hackathon by 36 Labs and fal",
+    "objective": "conversion",
+    "audience": "creative technologists, AI builders, designers and filmmakers in London who would attend a one-day hackathon",
+    "message": "Build an intentional brief-to-video system in one day at Ramen Space Dalston and compete for $4,000."
+  },
+  "realWorldGrounding": [
+    "No Slop Allowed event poster: black field, hot magenta/orange wave, white 36 × fal identity",
+    "one-day creative AI hackathon from 36 Labs and fal at Ramen Space, Dalston",
+    "$4,000 prize pool and brief-to-video systems as the actual competition format",
+    "Dalston interior anchor: concrete, long communal worktables, exposed practical light"
+  ],
+  "selectedGoal": {
+    "id": "goal-1",
+    "title": "The Anti-Slop Machine",
+    "description": "A hand fires a physical control console and a vertical pipeline visualization comes alive: brief fragments become timed clips, then the finished system locks into the No Slop Allowed event identity. It sells the hackathon as a craft challenge about intentional pipelines, not generic AI magic.",
+    "confidence": 0.91,
+    "style": "System-interface kinetic type world: matte black hardware, hot magenta and orange waveform light, white mono interface glyphs, halftone grain echoing the real poster, crisp vertical composition, practical industrial light",
+    "styleTags": {
+      "modality": "kinetic type system interface",
+      "hookType": "hand slams pipeline trigger",
+      "palette": "matte black / hot magenta / orange",
+      "pacing": "two 5s continuous system shots, compositor text snaps"
+    }
+  },
+  "decisionEvidence": {
+    "scorer": "haiku",
+    "selectedReason": "Most directly turns the hackathon's real brief-to-video systems premise into a visible machine, grounded in the exact poster palette, venue, one-day format and prize.",
+    "alternatives": [
+      {
+        "goalId": "goal-2",
+        "confidence": 0.78
+      },
+      {
+        "goalId": "goal-3",
+        "confidence": 0.7
+      }
+    ],
+    "referencesUsed": [
+      {
+        "id": "ref-1",
+        "kind": "reference",
+        "title": "Welcome to the AI Showrunner Arena at Qwen Cloud Global AI Hackathon",
+        "url": "https://www.youtube.com/shorts/paVhJF7fbMA",
+        "why": "Direct-category proof: a vertical AI-hackathon promo uses an arena/system premise rather than generic office footage. Transferable: make the event feel like a live machine or competition pipeline. Metrics unavailable in search results; post URL verified by web search."
+      },
+      {
+        "id": "ref-2",
+        "kind": "reference",
+        "title": "Embrace your failures — kinetic typography in Blender",
+        "url": "https://www.youtube.com/shorts/TjQDat6yJNw",
+        "why": "Transfer reference: a vertical kinetic-type piece where oversized letterforms, hard motion and physical rhythm carry the message without conventional footage. Transferable: type as a machine/interface element rather than decoration. Metrics unavailable in search results; post URL verified by web search."
+      },
+      {
+        "id": "brand",
+        "kind": "brand",
+        "title": "No Slop Allowed Luma event page",
+        "url": "https://luma.com/x0qhqiyl",
+        "why": null
+      }
+    ],
+    "compositor": "ffmpeg"
+  },
+  "validationEvidence": {
+    "creative": {
+      "score": 82,
+      "passed": true,
+      "reason": "The video opens with a physical trigger action and turns the hackathon into a legible brief-to-video machine using the real black, magenta and orange event identity. It is grounded in the prize and one-day facts, though the venue is mostly atmospheric and the plain end card is visually restrained.",
+      "biggestProblem": "Venue and human builder presence are lighter than the system-interface spectacle.",
+      "slopHits": [
+        {
+          "item": "restrained generic end card",
+          "frame": "end card",
+          "note": "the end card is legible and correct but visually plain compared with the system-interface world"
+        }
+      ]
+    },
+    "technical": {
+      "status": "pass",
+      "report": "compositions/1/validation_report.json",
+      "repairPlan": "compositions/1/repair_plan.json",
+      "contactSheet": "compositions/1/contact-sheet.png",
+      "blockerCount": 0,
+      "majorCount": 0,
+      "minorCount": 0,
+      "wallTimeMs": 1380,
+      "mode": "video-only"
+    }
+  }
+}

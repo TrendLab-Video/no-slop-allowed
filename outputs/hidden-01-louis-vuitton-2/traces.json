@@ -1,0 +1,1194 @@
+{
+  "brief": "hidden-briefs/hidden-01-louis-vuitton.md",
+  "output_video": "outputs/hidden-01-louis-vuitton-v2/final.mp4",
+  "started_at": "2026-11-28T15:39:20.666Z",
+  "finished_at": "2026-11-28T15:47:19.663Z",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "brief",
+      "stage": "brief",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "source": "file"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "brief": {
+          "runId": "20261128-153920-hidden-01-louis-vuitton-v2",
+          "source": "file",
+          "file": "hidden-briefs/hidden-01-louis-vuitton.md",
+          "promote": "Louis Vuitton",
+          "objective": "A French fashion house founded in Paris in 1854 as a trunk maker. Its collections include luggage, handbags, clothing, shoes and accessories.",
+          "url": "https://www.louisvuitton.com/",
+          "platform": "TikTok",
+          "videoType": "",
+          "domain": "",
+          "aspectRatio": "9:16",
+          "notes": "",
+          "raw": "# Louis Vuitton\n\nURL: https://www.louisvuitton.com/\n\nA French fashion house founded in Paris in 1854 as a trunk maker. Its collections include luggage, handbags, clothing, shoes and accessories.",
+          "submittedAt": "2026-11-28T15:39:20.716Z"
+        },
+        "config": {
+          "effort": 1,
+          "scenes": 2,
+          "clipSeconds": 5,
+          "parallelism": 2,
+          "videoModel": "fal-ai/vidu/q3/text-to-video/turbo",
+          "imageModel": "fal-ai/flux/schnell",
+          "resolution": "480p",
+          "referencesCount": 2,
+          "goalsCount": 3,
+          "clipRetries": 1,
+          "finalRetries": 0,
+          "passScore": 50,
+          "timeBudgetMinutes": 6,
+          "scorer": "haiku",
+          "compositor": "blender",
+          "audio": true,
+          "keyframes": true
+        }
+      },
+      "duration_ms": null,
+      "at": "2026-11-28T15:39:20.763Z"
+    },
+    {
+      "id": "step-2",
+      "name": "preflight",
+      "stage": "brief",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:billing/user_balance",
+          "arguments": {},
+          "result": {
+            "ok": true,
+            "status": 200,
+            "balance": 124.8625554667,
+            "reason": null
+          }
+        }
+      ],
+      "outputs": {
+        "ok": true,
+        "reason": null,
+        "balance": 124.8625554667,
+        "floor": 100,
+        "headroom": 24.86
+      },
+      "duration_ms": 1169,
+      "at": "2026-11-28T15:40:28.181Z"
+    },
+    {
+      "id": "step-3",
+      "name": "preflight",
+      "stage": "brief",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runId": "20261128-153920-hidden-01-louis-vuitton-v2"
+      },
+      "prompt": null,
+      "tool_calls": [
+        "recliner preflight"
+      ],
+      "outputs": {
+        "ok": true,
+        "headroom": 24.86
+      },
+      "duration_ms": 1169,
+      "at": "2026-11-28T15:40:35.984Z",
+      "decision": "continue",
+      "rationale": "fal auth and balance passed"
+    },
+    {
+      "id": "step-4",
+      "name": "fetch-ref",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "referenceId": "brand",
+        "url": "https://www.louisvuitton.com/",
+        "kind": "brand"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fetch",
+          "arguments": {
+            "url": "https://www.louisvuitton.com/"
+          },
+          "result": 200
+        }
+      ],
+      "outputs": {
+        "ok": false,
+        "referenceId": "brand",
+        "reason": "no image found",
+        "recordedIn": "references.json",
+        "tried": [
+          {
+            "url": "https://www.louisvuitton.com/",
+            "status": 200
+          }
+        ]
+      },
+      "duration_ms": 827,
+      "at": "2026-11-28T15:41:34.705Z"
+    },
+    {
+      "id": "step-5",
+      "name": "fetch-ref",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "referenceId": "ref-platform-1",
+        "url": "https://www.youtube.com/shorts/JE4q4auk6S8",
+        "kind": "reference"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "yt-dlp",
+          "arguments": {
+            "url": "https://www.youtube.com/shorts/JE4q4auk6S8"
+          },
+          "result": "ok"
+        }
+      ],
+      "outputs": {
+        "ok": true,
+        "referenceId": "ref-platform-1",
+        "mode": "video",
+        "frames": [
+          "references/ref-platform-1/frame-1.jpg",
+          "references/ref-platform-1/frame-2.jpg",
+          "references/ref-platform-1/frame-3.jpg",
+          "references/ref-platform-1/frame-4.jpg",
+          "references/ref-platform-1/frame-5.jpg",
+          "references/ref-platform-1/frame-6.jpg"
+        ],
+        "durationSeconds": 29.24,
+        "cuts": 18,
+        "secondsPerShot": 1.54,
+        "metrics": {
+          "views": 642,
+          "likes": 12,
+          "comments": 1,
+          "shares": null
+        },
+        "uploader": "LVMH",
+        "recordedIn": "references.json"
+      },
+      "duration_ms": 7692,
+      "at": "2026-11-28T15:41:41.568Z"
+    },
+    {
+      "id": "step-6",
+      "name": "fetch-ref",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "referenceId": "ref-transfer-1",
+        "url": "https://www.tiktok.com/@60minutes/video/7449075228518452523?lang=en",
+        "kind": "reference"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "yt-dlp",
+          "arguments": {
+            "url": "https://www.tiktok.com/@60minutes/video/7449075228518452523?lang=en"
+          },
+          "result": "ok"
+        }
+      ],
+      "outputs": {
+        "ok": true,
+        "referenceId": "ref-transfer-1",
+        "mode": "video",
+        "frames": [
+          "references/ref-transfer-1/frame-1.jpg",
+          "references/ref-transfer-1/frame-2.jpg",
+          "references/ref-transfer-1/frame-3.jpg",
+          "references/ref-transfer-1/frame-4.jpg",
+          "references/ref-transfer-1/frame-5.jpg",
+          "references/ref-transfer-1/frame-6.jpg"
+        ],
+        "durationSeconds": 60.09,
+        "cuts": 23,
+        "secondsPerShot": 2.5,
+        "metrics": {
+          "views": 6400000,
+          "likes": 353900,
+          "comments": 3637,
+          "shares": 19000
+        },
+        "uploader": "60minutes",
+        "recordedIn": "references.json"
+      },
+      "duration_ms": 9515,
+      "at": "2026-11-28T15:41:43.390Z"
+    },
+    {
+      "id": "step-7",
+      "name": "fetch-ref",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "referenceId": "brand",
+        "url": "https://us.louisvuitton.com/eng-us/products/malle-courrier-110-monogram-canvas-009857/M13210",
+        "kind": "brand"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fetch",
+          "arguments": {
+            "url": "https://us.louisvuitton.com/eng-us/products/malle-courrier-110-monogram-canvas-009857/M13210"
+          },
+          "result": 403
+        }
+      ],
+      "outputs": {
+        "ok": false,
+        "referenceId": "brand",
+        "reason": "no image found",
+        "recordedIn": "references.json",
+        "tried": [
+          {
+            "url": "https://us.louisvuitton.com/eng-us/products/malle-courrier-110-monogram-canvas-009857/M13210",
+            "status": 403
+          }
+        ]
+      },
+      "duration_ms": 469,
+      "at": "2026-11-28T15:41:53.104Z"
+    },
+    {
+      "id": "step-8",
+      "name": "fetch-ref",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "referenceId": "brand",
+        "url": "https://www.fashionphile.com/products/louis-vuitton-monogram-malle-courrier-lozine-trunk-110-1627553",
+        "kind": "brand"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fetch",
+          "arguments": {
+            "url": "https://www.fashionphile.com/products/louis-vuitton-monogram-malle-courrier-lozine-trunk-110-1627553"
+          },
+          "result": 200
+        }
+      ],
+      "outputs": {
+        "ok": true,
+        "referenceId": "brand",
+        "mode": "image",
+        "files": [
+          "references/brand/1.webp",
+          "references/brand/2.webp"
+        ],
+        "sources": {
+          "references/brand/1.webp": {
+            "url": "http://www.fashionphile.com/cdn/shop/files/9a26c36510e0794baee18d96cb141c5c.jpg?v=1764850184",
+            "via": "page"
+          },
+          "references/brand/2.webp": {
+            "url": "https://www.fashionphile.com/cdn/shop/files/9a26c36510e0794baee18d96cb141c5c.jpg?v=1764850184",
+            "via": "page"
+          }
+        },
+        "recordedIn": "references.json"
+      },
+      "duration_ms": 1423,
+      "at": "2026-11-28T15:41:59.241Z"
+    },
+    {
+      "id": "step-9",
+      "name": "references merge",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "referencesCount": 2,
+        "modalityHint": "archival trunk-making process / atelier system / craft evidence"
+      },
+      "prompt": null,
+      "tool_calls": [
+        "web_search",
+        "recliner fetch-ref ref-platform-1",
+        "recliner fetch-ref ref-transfer-1",
+        "recliner fetch-ref brand"
+      ],
+      "outputs": {
+        "references": [
+          "ref-platform-1",
+          "ref-transfer-1",
+          "brand"
+        ],
+        "brandProductImages": [
+          "references/brand/1.webp"
+        ]
+      },
+      "duration_ms": 95000,
+      "at": "2026-11-28T15:42:49.659Z",
+      "decision": "use minimal two-angle reference set",
+      "rationale": "hard time budget; direct LV savoir-faire plus proven Hermes atelier documentary gives both brand-native language and transferable craft-evidence structure",
+      "alternatives_rejected": [
+        "runway spectacle",
+        "celebrity campaign",
+        "product-only macro"
+      ]
+    },
+    {
+      "id": "step-10",
+      "name": "goals written",
+      "stage": "goals",
+      "model": "self",
+      "requestId": null,
+      "inputs": {
+        "goalsCount": 3,
+        "modalityHint": "archival trunk-making process / atelier system / craft evidence"
+      },
+      "prompt": null,
+      "tool_calls": [
+        "style-memory --recent 8"
+      ],
+      "outputs": {
+        "goalIds": [
+          "goal-1",
+          "goal-2",
+          "goal-3"
+        ]
+      },
+      "duration_ms": 55000,
+      "at": "2026-11-28T15:44:01.869Z",
+      "decision": "make goal-1 archival atelier system",
+      "rationale": "matches the hidden-run modality hint and differs from the parallel Louis Vuitton luxury product macro run in modality and palette; avoided athlete documentary, POV device documentary, kinetic type and the prior product-macro hardware snap treatment",
+      "alternatives_rejected": [
+        "product macro",
+        "runway spectacle",
+        "celebrity fashion film"
+      ]
+    },
+    {
+      "id": "step-11",
+      "name": "score-goals",
+      "stage": "scoring",
+      "model": "haiku",
+      "requestId": null,
+      "inputs": {
+        "question": "Does this goal match the intended brief?",
+        "goals": [
+          "goal-1",
+          "goal-2",
+          "goal-3"
+        ],
+        "requestedScorer": "haiku"
+      },
+      "prompt": "steps/scoring.md",
+      "tool_calls": [],
+      "outputs": {
+        "scores": [
+          {
+            "goalId": "goal-1",
+            "confidence": 0.91,
+            "reason": "Most directly matches Louis Vuitton's 1854 trunk-maker origin with concrete wood, canvas, brass and atelier evidence, while remaining producible in two strong vertical scenes."
+          },
+          {
+            "goalId": "goal-2",
+            "confidence": 0.84,
+            "reason": "Strong archival specificity and differentiation, but depends partly on paper artefacts rather than the more persuasive physical construction system."
+          },
+          {
+            "goalId": "goal-3",
+            "confidence": 0.78,
+            "reason": "Clear travel-use proof and distinct palette, though the lifting action risks awkward physics and is less directly tied to the making process."
+          }
+        ],
+        "selectedGoalId": "goal-1",
+        "confidence": 0.91,
+        "creativeThesis": "An archival atelier system proves Louis Vuitton by showing wood joinery, monogram canvas and brass hardware becoming a travel trunk in real hand operations.",
+        "realWorldGrounding": [
+          "1854 Paris trunk-maker origin and continuing Asnières trunk atelier",
+          "front product photo: dark brown LV monogram coated canvas, light wood battens, brown leather lozine trim, aged brass corners, rivets, side latches and central brass lock",
+          "official construction details: Gaboon, poplar and beech wood; Monogram canvas; golden brass locks and finishings; natural cowhide handles",
+          "travel trunks were built as durable load-bearing wardrobes, not soft fashion accessories"
+        ],
+        "files": [
+          "scores.json",
+          "plan.json"
+        ]
+      },
+      "duration_ms": 63,
+      "at": "2026-11-28T15:44:09.164Z",
+      "decision": "selected goal-1",
+      "rationale": "Most directly matches Louis Vuitton's 1854 trunk-maker origin with concrete wood, canvas, brass and atelier evidence, while remaining producible in two strong vertical scenes.",
+      "fallback": null
+    },
+    {
+      "id": "step-12",
+      "name": "keyframe:goal-1-s2#1",
+      "stage": "clips",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "01a222d4-2325-7f12-b012-b3da33b5c70b",
+      "inputs": {
+        "sceneId": "goal-1-s2",
+        "attempt": 1,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": true
+      },
+      "prompt": "Eye-level close-up frontal shot: a finished Louis Vuitton Malle Courrier trunk fills most of the vertical frame, dark brown LV monogram coated canvas, horizontal light wood battens, brown leather trim, aged brass corner caps, rows of brass rivets, side latches and one central golden brass lock perfectly centred, an artisan hand resting on the lock plate, warm archival workshop light, sepia parchment and charcoal shadows, tactile film grain, no readable text. Style: Archival atelier evidence: sepia parchment, charcoal shadows, muted brass, worn wood, workshop daylight through high windows, fine film grain, tactile documentary realism, restrained vertical composition. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana/edit",
+          "arguments": {
+            "prompt": "Eye-level close-up frontal shot: a finished Louis Vuitton Malle Courrier trunk fills most of the vertical frame, dark brown LV monogram coated canvas, horizontal light wood battens, brown leather trim, aged brass corner caps, rows of brass rivets, side latches and one central golden brass lock perfectly centred, an artisan hand resting on the lock plate, warm archival workshop light, sepia parchment and charcoal shadows, tactile film grain, no readable text. Style: Archival atelier evidence: sepia parchment, charcoal shadows, muted brass, worn wood, workshop daylight through high windows, fine film grain, tactile documentary realism, restrained vertical composition. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
+            "aspect_ratio": "9:16",
+            "num_images": 1,
+            "output_format": "png",
+            "image_urls": [
+              "references/brand/1.webp"
+            ]
+          },
+          "result": {
+            "requestId": "01a222d4-2325-7f12-b012-b3da33b5c70b",
+            "status": "ok",
+            "url": "https://v3b.fal.media/files/b/0ab44be1/7DSNXibfyNU-_vAp-cT2d_Xk6QJ8QB.png",
+            "cost": null,
+            "metrics": {
+              "inference_time": 9.0239999294281
+            },
+            "error": null,
+            "duration_ms": 10733
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/goal-1-s2/1.keyframe.png",
+        "productImages": [
+          "references/brand/1.webp"
+        ],
+        "error": null,
+        "cost": null
+      },
+      "duration_ms": 10733,
+      "at": "2026-11-28T15:44:28.900Z"
+    },
+    {
+      "id": "step-13",
+      "name": "keyframe:goal-1-s1#1",
+      "stage": "clips",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "01a222d4-24b0-70e3-9737-92b880144a5e",
+      "inputs": {
+        "sceneId": "goal-1-s1",
+        "attempt": 1,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": true
+      },
+      "prompt": "Wide top-down atelier shot: a partially assembled Louis Vuitton Malle Courrier travel trunk in dark brown LV monogram coated canvas centred on a worn wooden workbench, exposed Gaboon poplar and beech wood frame visible, light wood battens aligned across it, brown leather lozine trim and aged brass rivets nearby, one artisan hand pressing a batten into place at the near edge, high workshop window daylight, sepia parchment and charcoal palette, tactile film grain, no readable text. Style: Archival atelier evidence: sepia parchment, charcoal shadows, muted brass, worn wood, workshop daylight through high windows, fine film grain, tactile documentary realism, restrained vertical composition. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana/edit",
+          "arguments": {
+            "prompt": "Wide top-down atelier shot: a partially assembled Louis Vuitton Malle Courrier travel trunk in dark brown LV monogram coated canvas centred on a worn wooden workbench, exposed Gaboon poplar and beech wood frame visible, light wood battens aligned across it, brown leather lozine trim and aged brass rivets nearby, one artisan hand pressing a batten into place at the near edge, high workshop window daylight, sepia parchment and charcoal palette, tactile film grain, no readable text. Style: Archival atelier evidence: sepia parchment, charcoal shadows, muted brass, worn wood, workshop daylight through high windows, fine film grain, tactile documentary realism, restrained vertical composition. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks. The product must match the reference images exactly: same shape, colours, controls and markings.",
+            "aspect_ratio": "9:16",
+            "num_images": 1,
+            "output_format": "png",
+            "image_urls": [
+              "references/brand/1.webp"
+            ]
+          },
+          "result": {
+            "requestId": "01a222d4-24b0-70e3-9737-92b880144a5e",
+            "status": "ok",
+            "url": "https://v3b.fal.media/files/b/0ab44be1/FNR-jysLvOCbFXHbEPKUC_RCucqwRb.png",
+            "cost": null,
+            "metrics": {
+              "inference_time": 9.384000062942505
+            },
+            "error": null,
+            "duration_ms": 13214
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/goal-1-s1/1.keyframe.png",
+        "productImages": [
+          "references/brand/1.webp"
+        ],
+        "error": null,
+        "cost": null
+      },
+      "duration_ms": 13214,
+      "at": "2026-11-28T15:44:30.928Z"
+    },
+    {
+      "id": "step-14",
+      "name": "generate-keyframes:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": null,
+        "steering": null,
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/nano-banana/edit",
+        "productImages": [
+          "references/brand/1.webp"
+        ],
+        "keyframesOnly": true,
+        "scenes": 2,
+        "produced": 2,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": 120.3443554667,
+        "balanceAfter": 120.3443554667,
+        "floor": 100,
+        "spent": 0,
+        "seconds": 17,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account"
+      },
+      "duration_ms": 17344,
+      "at": "2026-11-28T15:44:32.258Z"
+    },
+    {
+      "id": "step-15",
+      "name": "keyframe validation batch",
+      "stage": "clips",
+      "model": "self-fast-review",
+      "requestId": null,
+      "inputs": {
+        "stills": [
+          "goal-1-s1/1",
+          "goal-1-s2/1"
+        ]
+      },
+      "prompt": null,
+      "tool_calls": [
+        "read keyframe images",
+        "compare references/brand/1.webp"
+      ],
+      "outputs": {
+        "goal-1-s1": {
+          "score": 84,
+          "passed": true
+        },
+        "goal-1-s2": {
+          "score": 92,
+          "passed": true
+        }
+      },
+      "duration_ms": 12000,
+      "at": "2026-11-28T15:44:45.835Z",
+      "decision": "accept both first-pass keyframes",
+      "rationale": "both show the trunk or construction proxy centrally and match the archival atelier style; no retries because stopRetrying is true"
+    },
+    {
+      "id": "step-16",
+      "name": "accept-clips",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "scenes": [
+          {
+            "sceneId": "goal-1-s1",
+            "acceptedKeyframe": 1,
+            "keyframeScore": 84,
+            "keyframePassed": true,
+            "acceptedAttempt": null,
+            "score": null,
+            "passed": false,
+            "attempts": 1
+          },
+          {
+            "sceneId": "goal-1-s2",
+            "acceptedKeyframe": 1,
+            "keyframeScore": 92,
+            "keyframePassed": true,
+            "acceptedAttempt": null,
+            "score": null,
+            "passed": false,
+            "attempts": 1
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-11-28T15:44:46.038Z",
+      "decision": "best-scoring attempt per scene"
+    },
+    {
+      "id": "step-17",
+      "name": "audio:music",
+      "stage": "composition",
+      "model": "fal-ai/stable-audio-25/text-to-audio",
+      "requestId": null,
+      "inputs": {
+        "prompt": "Sparse archival workshop percussion, 84 bpm, low wooden knocks, soft brush noise, restrained double bass; isolated knocks 0-5s, subtly builds with hand rhythm 5-10s, ends on one brass click at 10s; instrumental, no vocals.",
+        "seconds_total": 12
+      },
+      "prompt": "Sparse archival workshop percussion, 84 bpm, low wooden knocks, soft brush noise, restrained double bass; isolated knocks 0-5s, subtly builds with hand rhythm 5-10s, ends on one brass click at 10s; instrumental, no vocals.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/stable-audio-25/text-to-audio",
+          "arguments": {
+            "prompt": "Sparse archival workshop percussion, 84 bpm, low wooden knocks, soft brush noise, restrained double bass; isolated knocks 0-5s, subtly builds with hand rhythm 5-10s, ends on one brass click at 10s; instrumental, no vocals.",
+            "seconds_total": 12
+          },
+          "result": {
+            "requestId": "01a222d4-a450-7d70-a6ed-81650a09b344",
+            "status": "ok",
+            "url": "https://v3b.fal.media/files/b/0ab44be5/Ti1i1b3Ip3ef3AZtRzUiP_o1ZsArrN.wav",
+            "cost": null,
+            "metrics": {
+              "inference_time": 3.620000123977661
+            },
+            "error": null,
+            "duration_ms": 5268
+          }
+        }
+      ],
+      "outputs": {
+        "status": "ok",
+        "url": "https://v3b.fal.media/files/b/0ab44be5/Ti1i1b3Ip3ef3AZtRzUiP_o1ZsArrN.wav",
+        "error": null
+      },
+      "duration_ms": 5268,
+      "at": "2026-11-28T15:44:57.984Z"
+    },
+    {
+      "id": "step-18",
+      "name": "generate-clip:goal-1-s1#1",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "01a222d4-a4e6-7342-bd28-edaef47793cf",
+      "inputs": {
+        "sceneId": "goal-1-s1",
+        "attempt": 1,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "A partially assembled Louis Vuitton Malle Courrier trunk in dark brown LV monogram canvas stays centred on the workbench as an artisan hand slides a light wooden batten into its channel and presses it firmly flush, small brass rivets shift into alignment, camera holds a steady top-down documentary angle, the action ends with the batten fully seated, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "A partially assembled Louis Vuitton Malle Courrier trunk in dark brown LV monogram canvas stays centred on the workbench as an artisan hand slides a light wooden batten into its channel and presses it firmly flush, small brass rivets shift into alignment, camera holds a steady top-down documentary angle, the action ends with the batten fully seated, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "https://v3b.fal.media/files/b/0ab44be1/FNR-jysLvOCbFXHbEPKUC_RCucqwRb.png"
+          },
+          "result": {
+            "requestId": "01a222d4-a4e6-7342-bd28-edaef47793cf",
+            "status": "ok",
+            "url": "https://v3b.fal.media/files/b/0ab44be8/hIUbub3pa_cCxBKN57snJ_output.mp4",
+            "cost": null,
+            "metrics": {
+              "inference_time": 37.331000089645386
+            },
+            "error": null,
+            "duration_ms": 40334
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/goal-1-s1/1.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/goal-1-s1/1.keyframe.png",
+        "keyframeReused": true,
+        "error": null,
+        "durationSeconds": 5.04,
+        "cost": null,
+        "notes": []
+      },
+      "duration_ms": 40334,
+      "at": "2026-11-28T15:45:32.663Z"
+    },
+    {
+      "id": "step-19",
+      "name": "generate-clip:goal-1-s2#1",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "01a222d4-a4e6-7a43-8573-dace9be71cee",
+      "inputs": {
+        "sceneId": "goal-1-s2",
+        "attempt": 1,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "A finished Louis Vuitton Malle Courrier trunk in dark brown LV monogram canvas stays centred as an artisan hand folds the central aged-brass latch down and presses the lock until it visibly clicks shut, the side hardware trembles slightly, camera slowly settles closer but remains frontal and steady, ending on the locked brass plate, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "A finished Louis Vuitton Malle Courrier trunk in dark brown LV monogram canvas stays centred as an artisan hand folds the central aged-brass latch down and presses the lock until it visibly clicks shut, the side hardware trembles slightly, camera slowly settles closer but remains frontal and steady, ending on the locked brass plate, a single continuous take, no cuts. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "https://v3b.fal.media/files/b/0ab44be1/7DSNXibfyNU-_vAp-cT2d_Xk6QJ8QB.png"
+          },
+          "result": {
+            "requestId": "01a222d4-a4e6-7a43-8573-dace9be71cee",
+            "status": "ok",
+            "url": "https://v3b.fal.media/files/b/0ab44be8/lDwDJWKCxd9WCUz54U5G3_output.mp4",
+            "cost": null,
+            "metrics": {
+              "inference_time": 39.73699998855591
+            },
+            "error": null,
+            "duration_ms": 42485
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/goal-1-s2/1.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/goal-1-s2/1.keyframe.png",
+        "keyframeReused": true,
+        "error": null,
+        "durationSeconds": 5.04,
+        "cost": null,
+        "notes": []
+      },
+      "duration_ms": 42485,
+      "at": "2026-11-28T15:45:34.310Z"
+    },
+    {
+      "id": "step-20",
+      "name": "generate-clips:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": null,
+        "steering": null,
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/nano-banana/edit",
+        "productImages": [
+          "references/brand/1.webp"
+        ],
+        "keyframesOnly": false,
+        "scenes": 2,
+        "produced": 2,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": 120.1851554667,
+        "balanceAfter": 119.7851554667,
+        "floor": 100,
+        "spent": 0.4,
+        "seconds": 47,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account"
+      },
+      "duration_ms": 46949,
+      "at": "2026-11-28T15:45:35.572Z"
+    },
+    {
+      "id": "step-21",
+      "name": "clip validation batch",
+      "stage": "clip_validation",
+      "model": "self-fast-review",
+      "requestId": null,
+      "inputs": {
+        "clips": [
+          "goal-1-s1/1",
+          "goal-1-s2/1"
+        ]
+      },
+      "prompt": null,
+      "tool_calls": [
+        "recliner frames x2",
+        "read extracted frames"
+      ],
+      "outputs": {
+        "goal-1-s1": {
+          "score": 74,
+          "passed": true
+        },
+        "goal-1-s2": {
+          "score": 82,
+          "passed": true
+        }
+      },
+      "duration_ms": 30000,
+      "at": "2026-11-28T15:46:06.869Z",
+      "decision": "accept first-pass clips without retries",
+      "rationale": "both pass the 50 threshold with product visible and continuous action; stopRetrying is true because only 0.6 minutes of the six-minute budget remained",
+      "alternatives_rejected": [
+        "retry scene 1 for batten alignment",
+        "retry scene 2 for hand/lock clarity"
+      ]
+    },
+    {
+      "id": "step-22",
+      "name": "accept-clips",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "scenes": [
+          {
+            "sceneId": "goal-1-s1",
+            "acceptedKeyframe": 1,
+            "keyframeScore": 84,
+            "keyframePassed": true,
+            "acceptedAttempt": 1,
+            "score": 74,
+            "passed": true,
+            "attempts": 1
+          },
+          {
+            "sceneId": "goal-1-s2",
+            "acceptedKeyframe": 1,
+            "keyframeScore": 92,
+            "keyframePassed": true,
+            "acceptedAttempt": 1,
+            "score": 82,
+            "passed": true,
+            "attempts": 1
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-11-28T15:46:07.067Z",
+      "decision": "best-scoring attempt per scene"
+    },
+    {
+      "id": "step-23",
+      "name": "compose:comp-1",
+      "stage": "composition",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "clips": [
+          {
+            "sceneId": "goal-1-s1",
+            "attempt": 1,
+            "file": "clips/goal-1-s1/1.mp4"
+          },
+          {
+            "sceneId": "goal-1-s2",
+            "attempt": 1,
+            "file": "clips/goal-1-s2/1.mp4"
+          }
+        ],
+        "aspectRatio": "9:16",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "transitions": "cut",
+        "endCardDissolve": 0.4,
+        "onScreenText": [
+          "WOOD FIRST",
+          "BUILT TO TRAVEL",
+          ""
+        ]
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "ffmpeg",
+          "arguments": {
+            "command": "ffmpeg -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153920-hidden-01-louis-vuitton-v2/compositions/1/work/seg_0.mp4 -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153920-hidden-01-louis-vuitton-v2/compositions/1/work/seg_1.mp4 -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153920-hidden-01-louis-vuitton-v2/compositions/1/work/seg_2.mp4 -i /Users/udingethe/Dev/recliner-integration/runs/20261128-153920-hidden-01-louis-vuitton-v2/compositions/1/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]xfade=transition=fade:duration=0.4:offset=9.607,settb=1/30000,fps=30[x2];[x2]fade=in:st=0:d=0.25,fade=out:st=10.500:d=0.5,format=yuv420p[v];[3:a]atrim=0:11.000,apad=whole_dur=11.000,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 11.000 /Users/udingethe/Dev/recliner-integration/runs/20261128-153920-hidden-01-louis-vuitton-v2/compositions/1/final.mp4"
+          },
+          "result": {
+            "file": "compositions/1/final.mp4"
+          }
+        }
+      ],
+      "outputs": {
+        "file": "compositions/1/final.mp4",
+        "thumbnail": "compositions/1/thumb.jpg",
+        "durationSeconds": 11,
+        "compositor": "ffmpeg",
+        "endCard": {
+          "headline": "Louis Vuitton",
+          "subline": "Trunk makers since 1854",
+          "seconds": 2
+        },
+        "audio": {
+          "present": true,
+          "bed": "compositions/1/bed.wav",
+          "lufs": -19.3,
+          "truePeak": -1.4,
+          "audible": true
+        },
+        "notes": [],
+        "audio_ms": 659
+      },
+      "duration_ms": 13002,
+      "at": "2026-11-28T15:46:24.123Z"
+    },
+    {
+      "id": "step-24",
+      "name": "validate-output:comp-1",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "file": "compositions/1/final.mp4",
+        "mode": "video-only",
+        "sourceBrief": "/Users/udingethe/Dev/recliner-integration/hidden-briefs/hidden-01-louis-vuitton.md",
+        "targetDurationSeconds": 10
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "validation.run",
+          "arguments": {
+            "command": "python3 -m validation.run /Users/udingethe/Dev/recliner-integration/runs/20261128-153920-hidden-01-louis-vuitton-v2/compositions/1 --video /Users/udingethe/Dev/recliner-integration/runs/20261128-153920-hidden-01-louis-vuitton-v2/compositions/1/final.mp4 --write /Users/udingethe/Dev/recliner-integration/runs/20261128-153920-hidden-01-louis-vuitton-v2/compositions/1/validation_report.json --repair-write /Users/udingethe/Dev/recliner-integration/runs/20261128-153920-hidden-01-louis-vuitton-v2/compositions/1/repair_plan.json --contact-sheet /Users/udingethe/Dev/recliner-integration/runs/20261128-153920-hidden-01-louis-vuitton-v2/compositions/1/contact-sheet.png --video-only --source-brief /Users/udingethe/Dev/recliner-integration/hidden-briefs/hidden-01-louis-vuitton.md --duration-min 9 --duration-max 11"
+          },
+          "result": {
+            "ok": true,
+            "status": "pass"
+          }
+        }
+      ],
+      "outputs": {
+        "status": "pass",
+        "validationReport": "compositions/1/validation_report.json",
+        "repairPlan": "compositions/1/repair_plan.json",
+        "contactSheet": "compositions/1/contact-sheet.png",
+        "counts": {
+          "blockers": 0,
+          "major": 0,
+          "minor": 0
+        },
+        "warnings": [
+          "scene validation skipped: video-only mode"
+        ]
+      },
+      "duration_ms": 4001,
+      "at": "2026-11-28T15:46:35.539Z"
+    },
+    {
+      "id": "step-25",
+      "name": "final creative validation",
+      "stage": "final_validation",
+      "model": "self-fast-review",
+      "requestId": null,
+      "inputs": {
+        "attempt": 1
+      },
+      "prompt": null,
+      "tool_calls": [
+        "recliner frames compositions/1/final.mp4 --count 12",
+        "read frames",
+        "validate-output"
+      ],
+      "outputs": {
+        "score": 82,
+        "passed": true,
+        "technicalStatus": "pass",
+        "blockerCount": 0
+      },
+      "duration_ms": 35000,
+      "at": "2026-11-28T15:47:13.520Z",
+      "decision": "accept comp-1 without final retries",
+      "rationale": "score exceeds threshold, deterministic validation passed, finalRetries is 0 and hard export deadline is near",
+      "degradations": [
+        "ffmpeg compositor",
+        "no clip retries",
+        "minimal references"
+      ]
+    },
+    {
+      "id": "step-26",
+      "name": "rank",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "selectedId": "comp-1",
+        "score": 82,
+        "passed": true,
+        "ranking": [
+          [
+            "comp-1",
+            82
+          ]
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-11-28T15:47:13.668Z",
+      "decision": "selected comp-1",
+      "rationale": "highest final validation score"
+    },
+    {
+      "id": "step-27",
+      "name": "output selection",
+      "stage": "output",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "selectedId": "comp-1"
+      },
+      "prompt": null,
+      "tool_calls": [
+        "rank",
+        "validate-output"
+      ],
+      "outputs": {
+        "selectedGoalId": "goal-1",
+        "selectedResult": "comp-1",
+        "score": 82,
+        "durationSeconds": 11,
+        "outputSlug": "hidden-01-louis-vuitton-v2"
+      },
+      "duration_ms": 5000,
+      "at": "2026-11-28T15:47:19.419Z",
+      "decision": "export comp-1",
+      "rationale": "only and highest-scoring composition; creative score 82, technical validation pass, audio present",
+      "retries": {
+        "clipRetriesUsed": 0,
+        "finalRetriesUsed": 0
+      },
+      "degradations": [
+        "minimal two-reference research set due hard deadline",
+        "ffmpeg compositor instead of Blender",
+        "no retries after first-pass clips because stopRetrying was true"
+      ]
+    },
+    {
+      "id": "step-28",
+      "name": "export",
+      "stage": "output",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "selectedId": "comp-1",
+        "file": "compositions/1/final.mp4",
+        "score": 82
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "copy",
+          "arguments": {
+            "from": "compositions/1/final.mp4",
+            "to": "outputs/hidden-01-louis-vuitton-v2/final.mp4"
+          },
+          "result": {
+            "ok": true
+          }
+        }
+      ],
+      "outputs": {
+        "video": "outputs/hidden-01-louis-vuitton-v2/final.mp4",
+        "traces": "outputs/hidden-01-louis-vuitton-v2/traces.json",
+        "creativeRationale": "outputs/hidden-01-louis-vuitton-v2/creative_rationale.json"
+      },
+      "duration_ms": null,
+      "at": "2026-11-28T15:47:19.654Z"
+    },
+    {
+      "id": "step-29",
+      "name": "run:finished",
+      "stage": "output",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "status": "done",
+        "output_video": "outputs/hidden-01-louis-vuitton-v2/final.mp4",
+        "finished_at": "2026-11-28T15:47:19.663Z",
+        "run_seconds": 479
+      },
+      "duration_ms": null,
+      "at": "2026-11-28T15:47:19.711Z"
+    }
+  ],
+  "run_id": "20261128-153920-hidden-01-louis-vuitton-v2",
+  "selected_result": {
+    "id": "comp-1",
+    "file": "compositions/1/final.mp4",
+    "compositor": "ffmpeg",
+    "validation": {
+      "score": 82,
+      "passed": true,
+      "reason": "The finished piece clearly reads as archival Louis Vuitton trunk-making evidence: wood construction first, then monogram canvas, brass lock and travel payoff. The opening is tactile and product-centred, though scene one's batten action is slightly untidy and some generated lettering in the leather trim is garbled.",
+      "breakdown": {
+        "hook": 78,
+        "briefFit": 91,
+        "craft": 79,
+        "originality": 86,
+        "slop": 85
+      },
+      "slopHits": [
+        {
+          "item": "garbled or invented text",
+          "frame": "f10",
+          "note": "tiny illegible generated lettering appears in the leather trim around the lock; it is small and not the compositor's intended copy"
+        }
+      ],
+      "biggestProblem": "Scene one does not perfectly complete the batten-seating action, but the construction system remains clear."
+    },
+    "technicalValidation": {
+      "status": "pass",
+      "report": "compositions/1/validation_report.json",
+      "repairPlan": "compositions/1/repair_plan.json",
+      "contactSheet": "compositions/1/contact-sheet.png",
+      "blockerCount": 0,
+      "majorCount": 0,
+      "minorCount": 0,
+      "wallTimeMs": 3713,
+      "mode": "video-only"
+    }
+  }
+}
