@@ -5,6 +5,7 @@ import { updateJson, appendTraceLocked } from '../../lib/lock.mjs';
 import * as ffmpeg from '../../lib/compositors/ffmpeg.mjs';
 import * as blender from '../../lib/compositors/blender.mjs';
 import { generateAssets, mixBed } from '../../lib/audio.mjs';
+import { assertRunning } from '../../lib/stop.mjs';
 
 export const describe = 'compose <runId> [--compositor blender|ffmpeg]: accepted clips + text + audio -> compositions/<n>/final.mp4; adds a result.json entry';
 
@@ -58,6 +59,7 @@ async function endCardBackground(runId, plan, segments, card, workDir) {
 
 export default async function ([runId], flags) {
   if (!runId) throw new Error('usage: compose <runId>');
+  assertRunning(runId); // kill switch: never start new work on a cancelled run
   const started = Date.now();
   const plan = readJson(runId, 'plan.json');
   if (!plan) throw new Error(`No plan.json in run ${runId}`);

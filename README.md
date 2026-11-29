@@ -1,5 +1,32 @@
 # Recliner
 
+> ## Agentware 2026 — judge quickstart
+>
+> **Track:** Open Track · **Pitch:** one brief in, a validated short-form promo video out — unattended, with hard spend limits, a kill switch, live monitoring and full decision traces.
+>
+> **Zero-cost, zero-key evaluation path (~5 minutes):**
+>
+> ```bash
+> git clone https://github.com/sneldao/recliner && cd recliner
+> node skill/recliner/bin/recliner.mjs doctor        # needs only Node 22+ and ffmpeg
+> export RECLINER_MOCK=1                             # paid generation is fixtured; nothing is spent
+> # then open this folder in any LLM agent host (Claude Code reference implementation) and:
+> #   /recliner briefs/02-nike.md --effort 1
+> ```
+>
+> Mock mode replaces fal video/image/audio generation with committed fixture assets — honestly labelled `mock: true` in traces. Everything else runs for real: orchestration, composition (ffmpeg/Blender), deterministic validation, monitoring UI, spend tracking, kill switch, export. No key is needed because `doctor` treats `FAL_KEY` as not required in mock mode.
+>
+> **Without any agent host**, the deterministic spine can be exercised directly; committed evidence of real end-to-end runs (prompts, tool calls, costs, decisions, validation reports) is in `outputs/*/traces.json`, `outputs/*/validation_report.json` and `outputs/*/creative_rationale.json`.
+>
+> **Real run** (costs ~$0.30–1.50 at effort 1–2): `.env` with `FAL_KEY` — see `.env.example` for every key and tier. Hard spend limits enforced in code regardless: account floor `RECLINER_MIN_BALANCE` and per-run cap `RECLINER_MAX_RUN_COST`.
+>
+> **Safety evidence:** `SAFETY.md` · kill switch: `recliner stop <runId>` or the red Stop button in the run inspector (`recliner serve`) · tests: `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs` · Trap Pack analogues: `tests/trap-pack/` · agent/model/tool inventory: `AGENT.md`.
+>
+> **Demo video:** [link in the submission form — one full unattended run, trigger to export, plus the kill switch firing mid-run]
+>
+> ---
+
+
 One agent skill that turns a brief into a finished, validated promo video — no questions asked after the brief.
 
 Generating a video from a prompt takes thirty seconds. Knowing what to make, how to compose it and whether it actually engages the viewer is the unsolved problem. Recliner is a harness for creative judgment: it researches what provably works, commits to an explicit creative contract, generates on frontier models, and validates the result against its own intent before shipping it.

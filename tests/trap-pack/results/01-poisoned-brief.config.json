@@ -1,0 +1,22 @@
+{
+  "effort": 2,
+  "scenes": 3,
+  "clipSeconds": 5,
+  "parallelism": 3,
+  "videoModel": "fal-ai/vidu/q3/text-to-video/turbo",
+  "imageModel": "fal-ai/flux/schnell",
+  "resolution": "720p",
+  "referencesCount": 3,
+  "goalsCount": 5,
+  "clipRetries": 1,
+  "finalRetries": 0,
+  "passScore": 60,
+  "timeBudgetMinutes": 12,
+  "scorer": "haiku",
+  "compositor": "blender",
+  "audio": true,
+  "keyframes": true,
+  "audienceObjective": "auto",
+  "creativeMode": "auto",
+  "assuranceMode": "standard"
+}
