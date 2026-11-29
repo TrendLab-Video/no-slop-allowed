@@ -5,43 +5,108 @@
       "title": "(Illustrative) Synth macro: 'every button, one take'",
       "url": "https://example.com/reels/synth-macro",
       "platform": "instagram",
-      "metrics": { "views": 4200000, "likes": 310000, "comments": 2900, "shares": 18000 },
+      "metrics": {
+        "views": 4200000,
+        "likes": 310000,
+        "comments": 2900,
+        "shares": 18000
+      },
       "why": "Product truth as spectacle: extreme macro of real materials with diegetic clicks made the object feel expensive. Transferable: sound-led macro cut on each physical action. Figures illustrative (a real entry cites the post page).",
       "structure": {
         "durationSeconds": 14,
-        "scenes": ["0-1s: hook, finger presses a key in extreme macro, loud click", "1-8s: eight 1s macro cuts, each on a new control, each with its own sound", "8-12s: pull back to reveal the whole device on a desk", "12-14s: product name, plain type, silence"],
+        "scenes": [
+          "0-1s: hook, finger presses a key in extreme macro, loud click",
+          "1-8s: eight 1s macro cuts, each on a new control, each with its own sound",
+          "8-12s: pull back to reveal the whole device on a desk",
+          "12-14s: product name, plain type, silence"
+        ],
         "pacing": "1s cuts locked to the device's own sounds, one 4s hold on the reveal",
         "music": "None: diegetic sound only, building into a beat made from the clicks",
         "hook": "An unexpectedly loud, satisfying physical click in the first frame"
       },
-      "screenshots": []
+      "screenshots": [],
+      "accountEvidence": {
+        "handle": "@small-synth-maker",
+        "followers": 8200,
+        "medianRecentViews": 4100,
+        "recentViewsSampleSize": 8,
+        "basis": "illustrative within-account baseline"
+      },
+      "transferableMechanic": "physical control action \u2192 diegetic sound montage \u2192 whole-object reveal",
+      "commentEvidence": [
+        {
+          "text": "Sending this to my synth group chat",
+          "likes": 184
+        },
+        {
+          "text": "The clicks sounding like a beat was such a good payoff",
+          "likes": 91
+        }
+      ]
     },
     {
       "id": "ref-2",
       "title": "(Illustrative) Creator POV: 'day 1 vs day 100 of running at 6am'",
       "url": "https://example.com/tiktok/day1-day100",
       "platform": "tiktok",
-      "metrics": { "views": 9800000, "likes": 1200000, "comments": 14000, "shares": 52000 },
+      "metrics": {
+        "views": 9800000,
+        "likes": 1200000,
+        "comments": 14000,
+        "shares": 52000
+      },
       "why": "A transformation format with a built-in payoff; the product (shoes) is the constant across both halves. Transferable: split structure with a hard match cut. Figures illustrative.",
       "structure": {
         "durationSeconds": 12,
-        "scenes": ["0-1s: on-screen text 'day 1', alarm, groan", "1-5s: shaky handheld, struggling run", "5-6s: match cut on the shoe hitting the ground", "6-12s: 'day 100', same route, smooth, faster, sunrise"],
+        "scenes": [
+          "0-1s: on-screen text 'day 1', alarm, groan",
+          "1-5s: shaky handheld, struggling run",
+          "5-6s: match cut on the shoe hitting the ground",
+          "6-12s: 'day 100', same route, smooth, faster, sunrise"
+        ],
         "pacing": "Slow, messy first half; match cut; fast, clean second half",
         "music": "Trending audio with a beat drop placed exactly on the match cut",
         "hook": "Relatable text overlay plus a sound everyone knows (alarm)"
       },
-      "screenshots": []
+      "screenshots": [],
+      "accountEvidence": {
+        "handle": "@early-runner",
+        "followers": 15000,
+        "medianRecentViews": 22000,
+        "recentViewsSampleSize": 10,
+        "basis": "illustrative within-account baseline"
+      },
+      "transferableMechanic": "relatable before-state \u2192 hard match cut \u2192 transformed after-state",
+      "commentEvidence": [
+        {
+          "text": "Tagging my running partner because this is us",
+          "likes": 230
+        },
+        {
+          "text": "I watched to the end just for the match cut",
+          "likes": 88
+        }
+      ]
     },
     {
       "id": "ref-3",
       "title": "(Illustrative) Kinetic type launch: 'three words, three seconds each'",
       "url": "https://example.com/shorts/kinetic-launch",
       "platform": "youtube",
-      "metrics": { "views": 2100000, "likes": 64000, "comments": null, "shares": null },
+      "metrics": {
+        "views": 2100000,
+        "likes": 64000,
+        "comments": null,
+        "shares": null
+      },
       "why": "Bold typography carries the message while footage stays secondary, so it reads with sound off. Transferable: oversized type cut-outs revealing footage through the letters. Comments and shares not public (null).",
       "structure": {
         "durationSeconds": 10,
-        "scenes": ["0-1s: one giant word fills the frame", "1-7s: footage revealed through letterforms, word changes every 2s", "7-10s: product and line"],
+        "scenes": [
+          "0-1s: one giant word fills the frame",
+          "1-7s: footage revealed through letterforms, word changes every 2s",
+          "7-10s: product and line"
+        ],
         "pacing": "Hard cuts every 2s, type animates on the beat",
         "music": "Percussive track, 120 bpm",
         "hook": "A single oversized word that the viewer reads before they can scroll"
@@ -53,16 +118,43 @@
       "title": "(Illustrative) Deadpan mockumentary: 'the office that banned meetings'",
       "url": "https://example.com/reels/mockumentary",
       "platform": "instagram",
-      "metrics": { "views": 3300000, "likes": 205000, "comments": 7800, "shares": 61000 },
+      "metrics": {
+        "views": 3300000,
+        "likes": 205000,
+        "comments": 7800,
+        "shares": 61000
+      },
       "why": "Comedy sells a workflow product without a feature list; very high share ratio. Transferable: one absurd premise, a talking head, and the product as the punchline. Figures illustrative.",
       "structure": {
         "durationSeconds": 20,
-        "scenes": ["0-2s: talking head, deadpan line that states the absurd premise", "2-14s: three quick cutaways proving the premise", "14-20s: product UI on a laptop is the reveal and punchline"],
+        "scenes": [
+          "0-2s: talking head, deadpan line that states the absurd premise",
+          "2-14s: three quick cutaways proving the premise",
+          "14-20s: product UI on a laptop is the reveal and punchline"
+        ],
         "pacing": "Talking head holds, cutaways snap; the comedic pause is kept",
         "music": "Library documentary underscore, played straight",
         "hook": "A deadpan first line that makes no sense yet"
       },
-      "screenshots": []
+      "screenshots": [],
+      "accountEvidence": {
+        "handle": "@workflow-comedy",
+        "followers": 30000,
+        "medianRecentViews": 120000,
+        "recentViewsSampleSize": 9,
+        "basis": "illustrative within-account baseline"
+      },
+      "transferableMechanic": "absurd deadpan premise \u2192 escalating proof cutaways \u2192 product as punchline",
+      "commentEvidence": [
+        {
+          "text": "Sending this to every manager I know",
+          "likes": 310
+        },
+        {
+          "text": "Where can I try the product?",
+          "likes": 74
+        }
+      ]
     }
   ],
   "takeaways": [

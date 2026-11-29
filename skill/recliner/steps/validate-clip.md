@@ -8,6 +8,8 @@ Never ask the user anything. Time cap: 30 s plus 20 s per clip.
 
 - `runId` and the list of `(sceneId, attempt)` to check (given by the orchestrator)
 - `$RUN/plan.json`: the scene (`prompt`, `description`, `onScreenText`), the goal's `creativeGuidance`, `style`, `referenceIds`
+- `$RUN/mode_context.json`: selected audience objective, creative mode, assurance mode, structural rules and mode gates. These are hard constraints, not descriptive labels.
+- `skill/recliner/taste/failure-modes.json` for the reusable failure taxonomy; prefer its failure ids in `slop`, `fix` or `repairs` when they fit
 - `$RUN/clips.json`: the attempt (`file`, `prompt`, `steering`)
 - `$RUN/references.json`: the referenced entries' `structure` and `why` (quality markers), their `screenshots`. Look at these images too.
 - `$RUN/plan.json` `productImages`: **ground truth for the product's look**. Judge product accuracy against these, not against other brand images, which may show the back or a crop.
@@ -35,7 +37,11 @@ If the fal skills **fal-shot-craft** and **cinematography** are available in you
 
 Scene 1 also carries the hook: if nothing in the first frame would stop a scroll, cap the score at 65.
 
-`passed` = `score >= config.passScore`.
+**World-anchor fidelity (when the scene or plan has `worldAnchor`):** the attempt's `keyframe.worldAnchor` (or the plan's) names a genre-world frame in `worlds/.../frames/` — read that image. Judge whether the clip reads as inside that world's grammar: location type, lighting, palette, era and texture. A generic version of the genre caps the score at the `world_collision.world_fidelity` gate's cap (50 when unstated). The composition must NOT copy the anchor frame itself — copying is correct transfer only of world grammar, never of the frame's exact layout or characters. When steering, name the anchor's concrete props, light and texture rather than the genre in general; when the world itself fights the product, say so explicitly in `reason` so the orchestrator can re-pick a different frame.
+
+**Mode and objective gates:** after the base checks, apply every relevant gate in `mode_context.directives.modeGates`, and use `directives.structuralRules` for hook timing, change rhythm, product/brand cue timing and payoff placement. If a gate fails, cap the score at that gate's `failureCap` (or 55 when none is given), record it in `gateResults`, and make `steering` fix the gate first. For `brandcraft`, visible product truth and fidelity outrank atmosphere. For `world_collision`, the product must cause or resolve the action and the world must read quickly; decorative product use caps at 45, and exact copyrighted characters/scenes or celebrity likenesses cap at 20.
+
+`passed` = `score >= mode_context.assuranceMode.effectivePassScore` (fall back to `config.passScore` for old runs).
 
 ## Output: `$RUN/clips/<sceneId>/<attempt>.validation.json`
 
@@ -46,6 +52,7 @@ Scene 1 also carries the hook: if nothing in the first frame would stop a scroll
   "score": 72,
   "passed": true,
   "reason": "One or two sentences: what works, what fails, citing frames (f1-f6).",
+  "gateResults": [{ "id": "mode.gate", "passed": true, "note": "short evidence" }],
   "steering": "At most 30 words, imperative, describing what the shot must show instead. e.g. 'Keep the shoe in frame the whole time, lower the camera to ankle height, remove the second runner, wet asphalt not a track.'"
 }
 ```

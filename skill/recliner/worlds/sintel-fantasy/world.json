@@ -1,0 +1,18 @@
+{
+  "id": "sintel-fantasy",
+  "label": "Epic fantasy quest world",
+  "genreGrammar": [
+    "the lone quester: one determined traveller against vast landscapes",
+    "hearthside councils, desert bazaars, rooftop scrambles, whiteout snowfields, crystal caverns",
+    "a creature companion or adversary that gives the quest its stakes",
+    "artifacts with meaning: medallions, offerings, objects examined in firelight",
+    "firelit interiors against cold exteriors; scale contrast of small figures in enormous terrain"
+  ],
+  "era": "timeless mythic fantasy",
+  "license": {
+    "license": "CC-BY 3.0",
+    "attribution": "Blender Foundation, durian open movie project (sintel.org)",
+    "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+  },
+  "usageNotes": "Best for cinematic or premium collisions: the product is the artifact, the offering, the object in the bowl or the thing carried into the lair. Play the quest grammar completely straight \u2014 hardship, reverence, scale \u2014 and let the product inherit the meaning of the object slot it takes. Characters are generic fantasy archetypes; do not reproduce Sintel herself or the dragon design in output."
+}

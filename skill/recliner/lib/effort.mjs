@@ -11,7 +11,9 @@ export const PRESETS = {
   5: { effort: 5, label: 'Max', scenes: 6, clipSeconds: 8, parallelism: 6, videoModel: VIDEO_MODELS[5], imageModel: 'fal-ai/flux-pro/v1.1-ultra', resolution: '1080p', referencesCount: 8, goalsCount: 5, clipRetries: 3, finalRetries: 2, passScore: 80, timeBudgetMinutes: 30, scorer: 'jev', compositor: 'blender', audio: true, keyframes: true },
 };
 
-export const CONFIG_FIELDS = ['effort', 'scenes', 'clipSeconds', 'parallelism', 'videoModel', 'imageModel', 'resolution', 'referencesCount', 'goalsCount', 'clipRetries', 'finalRetries', 'passScore', 'timeBudgetMinutes', 'scorer', 'compositor', 'audio', 'keyframes'];
+for (const preset of Object.values(PRESETS)) Object.assign(preset, { audienceObjective: 'auto', creativeMode: 'auto', assuranceMode: 'standard' });
+
+export const CONFIG_FIELDS = ['effort', 'scenes', 'clipSeconds', 'parallelism', 'videoModel', 'imageModel', 'resolution', 'referencesCount', 'goalsCount', 'clipRetries', 'finalRetries', 'passScore', 'timeBudgetMinutes', 'scorer', 'compositor', 'audio', 'keyframes', 'audienceObjective', 'creativeMode', 'assuranceMode'];
 
 const NUMERIC = new Set(['effort', 'scenes', 'clipSeconds', 'parallelism', 'referencesCount', 'goalsCount', 'clipRetries', 'finalRetries', 'passScore', 'timeBudgetMinutes']);
 
@@ -39,6 +41,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readJson, writeJson, setStage, appendTrace, runPath } from './store.mjs';
 import { envFiles } from './env.mjs';
+import { writeModeContext, compactModeContext } from './modes.mjs';
 
 const BRIEF_FIELDS = ['promote', 'objective', 'url', 'platform', 'videoType', 'domain', 'aspectRatio', 'notes', 'raw'];
 
@@ -68,8 +71,9 @@ export function submitBrief(runId, { brief = {}, config = {} } = {}, source = 'p
   traces.brief = clean.raw || [clean.promote, clean.objective].filter(Boolean).join('\n\n');
   writeJson(runId, 'traces.json', traces);
   appendTrace(runId, { name: 'brief', stage: 'brief', inputs: { source }, outputs: { brief: clean, config: cfg } });
+  const modeContext = writeModeContext(runId, clean, cfg);
   setStage(runId, 'brief', 'done', `${source === 'file' ? 'Brief file' : 'Brief page'} · effort ${cfg.effort}`);
-  return { brief: clean, config: cfg };
+  return { brief: clean, config: cfg, modeContext: compactModeContext(modeContext) };
 }
 
 // Writes keys to the shared .env (main checkout's when it exists). Never returns them.

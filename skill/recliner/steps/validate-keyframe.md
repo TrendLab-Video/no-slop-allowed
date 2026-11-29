@@ -8,6 +8,8 @@ Never ask the user anything. Time cap: 30 s plus 10 s per still.
 
 - `runId` and the list of `(sceneId, attempt)` to check (given by the orchestrator)
 - `$RUN/plan.json`: the scene (`keyframePrompt`, `description`), the goal's `style` and `creativeGuidance`, `intent.product`
+- `$RUN/mode_context.json`: selected audience objective, creative mode, assurance mode, structural rules and mode gates. These are hard constraints, not descriptive labels.
+- `skill/recliner/taste/failure-modes.json` for the reusable failure taxonomy; prefer its failure ids in `slop`, `fix` or `repairs` when they fit
 - The still: `$RUN/clips/<sceneId>/<attempt>.keyframe.png` (path in `clips.json` → attempt → `keyframe.file`). Look at it.
 - **`plan.productImages`: ground truth for what the product looks like** (front/hero photos). Judge product accuracy against these only. Other brand images may show the back or a crop: never mark a still down for differing from those.
 - The quality bar: the images in `$RUN/references.json` `screenshots`. Look at them first. Ask: **would this still sit next to these references without looking like the weak one?** If not, cap the score at 60 and say what is weaker (light, finish, product accuracy). Reference video frames (`references/<id>/frame-N.jpg`) show real layout, framing and where text sits; use them to judge composition and the room left for `onScreenText`.
@@ -25,14 +27,18 @@ If the fal skills **fal-shot-craft** and **cinematography** are available in you
 
 **The still is the first frame of its motion.** Read the scene's `prompt` (the planned motion) and ask: can this frame carry that motion with the product readable to the last frame? If the product would be hidden, covered, turned away or shrunk by the planned motion, or there is no room for it, the score is at most 50 and `steering` reframes the still (for example "product already front-on and centred, hand resting beside it, space above for the push-in").
 
+**World-anchor fidelity (when the scene or plan has `worldAnchor`):** the attempt's `keyframe.worldAnchor` (or the plan's) names a genre-world frame in `worlds/.../frames/` — read that image. Judge whether the still reads as inside that world's grammar: location type, lighting, palette, era and texture. A generic version of the genre caps the score at the `world_collision.world_fidelity` gate's cap (50 when unstated). The composition must NOT copy the anchor frame itself — copying is correct transfer only of world grammar, never of the frame's exact layout or characters. When steering, name the anchor's concrete props, light and texture rather than the genre in general; when the world itself fights the product, say so explicitly in `reason` so the orchestrator can re-pick a different frame.
+
+**Mode and objective gates:** after the base checks, apply every relevant gate in `mode_context.directives.modeGates` that can be judged from a still, plus any structural rule that applies to the first frame or product/brand timing. If a gate fails, cap the score at that gate's `failureCap` (or 55 when none is given), record the gate id in `gateResults`, and make `steering` fix the gate first. For `brandcraft`, a generic luxury still caps at 60. For `world_collision`, a still where the product is merely decorative caps at 45; exact copyrighted characters/scenes or celebrity likenesses cap at 20.
+
 **Automatic fail:** if the product is not visible, or the subject is missing, the score is at most 30, whatever else is good.
 
-`passed` = `score >= config.passScore`.
+`passed` = `score >= mode_context.assuranceMode.effectivePassScore` (fall back to `config.passScore` for old runs).
 
 ## Output: `$RUN/clips/<sceneId>/<attempt>.keyframe.validation.json`
 
 ```json
-{ "sceneId": "goal-1-s1", "attempt": 1, "score": 74, "passed": true, "reason": "One sentence: what is in the still and what fails.", "steering": "At most 30 words, positive, worded as a still: subject first, framing, where the product sits, light." }
+{ "sceneId": "goal-1-s1", "attempt": 1, "score": 74, "passed": true, "reason": "One sentence: what is in the still and what fails.", "gateResults": [{ "id": "mode.gate", "passed": true, "note": "short evidence" }], "steering": "At most 30 words, positive, worded as a still: subject first, framing, where the product sits, light." }
 ```
 
 `steering` is empty when the score is 90 or more. If the image is missing, write `score: 0, passed: false` with the error as `reason` and the core of the `keyframePrompt` as `steering`.

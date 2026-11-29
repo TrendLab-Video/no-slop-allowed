@@ -1,0 +1,54 @@
+{
+  "artifact_type": "creative_pattern_library",
+  "version": "0.1.0",
+  "patterns": [
+    {
+      "id": "object_transformation_payoff",
+      "label": "Object transformation payoff",
+      "bestFor": ["watch_to_end", "remember_brand", "premium_desire"],
+      "structure": "ordinary object state → controlled action or reveal → transformed state that proves the product truth",
+      "useWhen": "The product has material, mechanical, packaging or construction detail worth watching.",
+      "avoidWhen": "The transformation is only a slow zoom or lighting change."
+    },
+    {
+      "id": "controlled_world_collision",
+      "label": "Controlled world collision",
+      "bestFor": ["share", "like", "watch_to_end"],
+      "structure": "recognisable genre/world grammar → product enters as the causal object → incongruity escalates → product-connected payoff",
+      "useWhen": "The brief benefits from surprise, humour or cultural recognition.",
+      "avoidWhen": "The collision is random decoration and the product could be removed without changing the joke."
+    },
+    {
+      "id": "craft_inventory",
+      "label": "Craft inventory",
+      "bestFor": ["premium_desire", "remember_brand"],
+      "structure": "material close-up → making operation or construction detail → assembled object → restrained brand-memory payoff",
+      "useWhen": "The brand has credible materials, manufacturing, ingredients, engineering or provenance.",
+      "avoidWhen": "Craft words are present but no verifiable material truth is shown."
+    },
+    {
+      "id": "problem_resolution_proof",
+      "label": "Problem resolution proof",
+      "bestFor": ["click_or_buy", "watch_to_end"],
+      "structure": "specific customer friction → product performs one clear job → visible proof → single next step",
+      "useWhen": "The product has a practical use that can be demonstrated visually.",
+      "avoidWhen": "The problem is generic or the resolution is claimed only in copy."
+    },
+    {
+      "id": "sonic_reveal",
+      "label": "Sonic reveal",
+      "bestFor": ["watch_to_end", "remember_brand", "share"],
+      "structure": "rhythmic build → brief pre-reveal silence or tension → strongest visual payoff on the sonic turn → brand hit on the final beat",
+      "useWhen": "The edit has a reveal, transformation, drop, launch or peak image.",
+      "avoidWhen": "Music is merely a background track with no structural role."
+    },
+    {
+      "id": "stranger_test_hook",
+      "label": "Stranger-test hook",
+      "bestFor": ["watch_to_end", "click_or_buy", "share"],
+      "structure": "immediately legible visual question or contradiction → answer develops quickly → stranger can identify what is being sold",
+      "useWhen": "The audience is cold and the platform is fast-scrolling social video.",
+      "avoidWhen": "The hook is abstract mood rather than a visible question, action or contradiction."
+    }
+  ]
+}

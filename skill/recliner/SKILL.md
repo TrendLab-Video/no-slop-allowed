@@ -1,6 +1,6 @@
 ---
 name: recliner
-description: Turn a brief into a finished, validated promo video with no further input. Use when the user types /recliner followed by free text ("new content for <product>") or by one or more brief files or a folder of briefs (headless; several briefs run in parallel, for hidden briefs). Finds proven reference videos, writes and scores distinct creative goals, generates clips on fal, validates and retries them, composes, validates and exports final.mp4 plus traces.json.
+description: Turn a brief into a finished, validated promo video with no further input. Use when the user types /recliner followed by free text ("new content for <product>") or by one or more brief files or a folder of briefs (headless; several briefs run in parallel, for hidden briefs). Finds proven reference videos, writes and scores distinct creative goals under an explicit audience-objective × creative-mode contract, generates clips on fal, validates and retries them, composes, validates and exports final.mp4 plus traces.json.
 ---
 
 # /recliner
@@ -51,7 +51,7 @@ Two invocations:
   4. Open `url` in the user's browser (`open` on macOS, `xdg-open` on Linux, `start` on Windows, or tell the user the URL if no opener exists).
   5. `recliner wait-brief <runId>` blocks until the user presses Start, then prints `brief.json` and `config.json`. This is the last user input.
 - **`/recliner <path/to/brief.md>`** (headless, required for hidden briefs)
-  1. `recliner new-run --slug <file-name> --brief <path> [--effort n]` writes `brief.json` and `config.json` at once and prints `{ runId }`. `--effort` is 1–5 (default 1; use 2 for hidden briefs unless told otherwise). Do not start the server or open a browser unless asked.
+  1. `recliner new-run --slug <file-name> --brief <path> [--effort n] [--audience-objective id] [--creative-mode id] [--assurance-mode id]` writes `brief.json`, `config.json` and `mode_context.json` at once and prints `{ runId }`. `--effort` is 1–5 (default 1; use 2 for hidden briefs unless told otherwise). Available ids: `recliner mode-context --list`. Omitting the mode fields means `auto` inference from the brief. Do not start the server or open a browser unless asked.
 
 Read `$RUN/brief.json` and `$RUN/config.json` now and keep them in mind. Note the start time: the time budget is measured from `brief.submittedAt`.
 
@@ -76,6 +76,18 @@ Read `$RUN/brief.json` and `$RUN/config.json` now and keep them in mind. Note th
 
 Runs share fal: with several briefs, keep effort at 2 unless told otherwise.
 
+## Mode comparison runs: one brief, visibly different cuts
+
+When the user asks for modes, comparison, a studio view, or proof that creative intent changes the film, run the **same brief** as parallel runs with contrasting explicit contracts, for example:
+
+```bash
+recliner new-run --slug product-brandcraft --brief brief.md --effort 2 --audience-objective remember_brand --creative-mode brandcraft
+recliner new-run --slug product-collision --brief brief.md --effort 2 --audience-objective share --creative-mode world_collision
+```
+
+Then orchestrate both to export in parallel and send the user to `/compare.html` when the server is running. Do not treat the mode as a label: the goals, generation prompts, validation gates, repairs and resulting films must differ. If they do not, say so plainly in the final summary.
+
+
 ## Stage protocol (every stage, no exceptions)
 
 1. `recliner stage <runId> <stageId> running` at start (`retrying` while a retry loop is active).
@@ -94,15 +106,17 @@ Hand each sub-agent: the step file path, the `runId`, the run folder path, and t
 ## 1. References (stage `references`)
 
 Sub-agent: `steps/references.md`. Writes `$RUN/references.json` and `$RUN/references/`.
-Parallel: launch both sub-agents at the same time (one message), splitting `config.referencesCount` across 2 sub-agents by angle, passing each its angle name and share: `platform` (the platform's top performers in this domain) and `transfer` (an adjacent category or unexpected format from another brand). Each writes `$RUN/references.<angle>.json`. Then merge into `$RUN/references.json` yourself: concatenate `references` (drop near-duplicates of format and hook), concatenate `takeaways` (keep the best 5), join the `diversityNote`s into one sentence or two. Keep any `kind: "brand"` entry when merging. Time cap: 20% of `config.timeBudgetMinutes`, **minimum 90 s** whatever the budget (real web research is required); pass the cap in seconds to each sub-agent and merge whatever angle files exist by then. Fallback: if web search is unavailable or slow, use what you know plus `examples/references/` as a shape guide, set unknown metrics to `null`, and say so in `why` and the trace.
+Parallel: launch both sub-agents at the same time (one message), splitting `config.referencesCount` across 2 sub-agents by angle, passing each its angle name and share: `platform` (the platform's top performers in this domain) and `transfer` (an adjacent category or unexpected format from another brand). Each writes `$RUN/references.<angle>.json`. Then merge into `$RUN/references.json` yourself: concatenate `references` (drop near-duplicates of format and hook), concatenate `takeaways` (keep the best 5), join the `diversityNote`s into one sentence or two. Keep any `kind: "brand"` entry when merging. Preserve `accountEvidence`, `commentEvidence`, `transferableMechanic` and derived `socialEvidence` exactly when merging; they feed scoring and taste memory. Time cap: 20% of `config.timeBudgetMinutes`, **minimum 90 s** whatever the budget (real web research is required); pass the cap in seconds to each sub-agent and merge whatever angle files exist by then. Fallback: if web search is unavailable or slow, use what you know plus `examples/references/` as a shape guide, set unknown metrics to `null`, and say so in `why` and the trace.
 
 ## 2. Goals (stage `goals`)
 
-**Start the goals sub-agent the moment `references.json` is merged**, in the same message as the references stage-done calls; do not pause between stages. Sub-agent: `steps/goals.md`. Writes `$RUN/goals.json` with about `config.goalsCount` genuinely distinct goals, each with `config.scenes` scenes of about `config.clipSeconds` seconds. Time cap: 15% of the budget (minimum 30 s), passed to the sub-agent. Fallback: if it fails or overruns, write one goal yourself from the brief and the best reference.
+**World frames, for `world_collision` runs:** just before starting goals, run `recliner world-library <runId> --offer`. It ranks the provenance-tracked world keyframe library against the brief (BM25, or embeddings when `OPENAI_API_KEY` is set) and writes `$RUN/world-offer.json` — a seeded, per-world-capped offer of frames with product slots. The goals sub-agent anchors each goal on one frame. If the library is empty or the command errors, continue without it; it never blocks a run.
+
+**Start the goals sub-agent the moment `references.json` is merged**, in the same message as the references stage-done calls; do not pause between stages. Sub-agent: `steps/goals.md`. It reads `$RUN/mode_context.json` as a hard creative contract and writes `$RUN/goals.json` with about `config.goalsCount` genuinely distinct goals, each with `config.scenes` scenes of about `config.clipSeconds` seconds. Time cap: 15% of the budget (minimum 30 s), passed to the sub-agent. Fallback: if it fails or overruns, write one goal yourself from the brief and the best reference.
 
 ## 3. Scoring (stage `scoring`)
 
-Question for every goal: **"Does this goal match the intended brief?"** confidence 0..1.
+Question for every goal: **"Does this goal match the intended brief?"** confidence 0..1. Jev also receives the selected audience objective, creative mode, hard constraints and gates, so a beautiful but off-mode goal should score lower.
 
 - If `config.scorer` is `jev` and `JEV_API_KEY` is set: `recliner score <runId>`. It scores every goal, writes `scores.json` and `plan.json`.
 - Otherwise, or if that fails: one Haiku sub-agent with `steps/scoring.md` writes `$RUN/scores.json`, then run `recliner score <runId> --scorer haiku` to validate it, select the top goal and write `plan.json`.
@@ -129,6 +143,7 @@ at once, in parallel:
         recliner generate-clips <runId> --keyframes-only --scene <sceneId> --steering "<keyframe steering>"
         validate the new still(s) (one sub-agent call for all of them), accept-clips
         recliner generate-clips <runId> --scenes <sceneId>                  # its video, as soon as its still is accepted
+    (if a still keeps failing on world fidelity or fit, repair-route works for keyframe validations too: a re-pick route regenerates the still on a different world frame with --world-frame before any video is paid for)
 ```
 
 **Speed:** sub-agent start-up is the main cost. Batch every validation round into one sub-agent call, and never wait for the slowest scene before paying for the others. If `--scenes` is not available yet, run `generate-clips <runId>` (all scenes) once every still is accepted.
@@ -139,14 +154,22 @@ Video: `generate-clips` animates each scene's accepted still with `scene.prompt`
 
 **One sub-agent call validates every new clip** with `steps/validate-clip.md`, given the list of (sceneId, attempt). It writes one `$RUN/clips/<sceneId>/<attempt>.validation.json` per clip and returns `[{ sceneId, attempt, score, passed, steering }]`. Start it as soon as the clips exist.
 
-Retry loop (scenes in parallel; each round's new clips are validated together in one call):
+Retry loop (scenes in parallel; each round's new clips are validated together in one call). **The retry strategy is routed, not always steered:** run `recliner repair-route <runId> <sceneId> <attempt>` for each failing scene and follow its route. The router reads the validation's failure ids and the scene's attempt history and decides deterministically:
+
+- `regen-seed` — random generation noise (anatomy warps, melting, unrequested cuts): regenerate the same prompt with no steering; a fresh sample usually lands it. If the same failure survives the resample, the router escalates to steering automatically.
+- `regen-prompt` — systematic mismatch (product missing, wrong product, generic atmosphere, no payoff): regenerate with the validator's steering, as before.
+- `re-pick` — world-fit failure (ip-safety tied to the anchor, or the same failure persisting through steered retries): the route output names the next unused frame from `world-offer.json`. Regenerate the still with `--world-frame <worlds/.../frames/00N.jpg>` (plus any steering), validate it, then animate.
 
 ```text
 retries = 0
 maxRetries = config.clipRetries, or 1 if the last score is below 30 (even at effort 1)
 while score < config.passScore and retries < maxRetries and budget allows:
     recliner stage <runId> clip_validation retrying "<sceneId> attempt <n>"
-    recliner generate-clips <runId> --scene <sceneId> --steering "<steering from the last validation>"
+    route=$(recliner repair-route <runId> <sceneId> <attempt>)
+    regen-seed:   recliner generate-clips <runId> --scene <sceneId>
+    regen-prompt: recliner generate-clips <runId> --scene <sceneId> --steering "<steering from the last validation>"
+    re-pick:      recliner generate-clips <runId> --keyframes-only --scene <sceneId> --world-frame "<route.worldFrame.file>" [--steering "..."]
+                  validate the new still, then animate with --scene
     validate the new attempts (one sub-agent call for all of them, steps/validate-clip.md)
     retries += 1
 recliner accept-clips <runId>
@@ -185,6 +208,7 @@ while score < config.passScore and retries < config.finalRetries and budget allo
     recliner compose <runId>
     validate the new result (steps/validate-final.md)
     recliner validate-output <runId> --attempt <new composition attempt>
+    record the causal repair with `recliner decision <runId> -`: evidence = validator finding/gate, decision = repair chosen, consequence = scene regenerated/recomposed, before/after scores when known
     retries += 1
 recliner rank <runId>
 ```
@@ -193,7 +217,7 @@ recliner rank <runId>
 
 ## 8. Output (stage `output`)
 
-First write the output trace step (`recliner trace <runId> -`: the selected result, its score, retries and degradations used), **then** `recliner export <runId>`, which copies the selected video, `traces.json`, `creative_rationale.json` and available validation evidence to `outputs/<brief-slug>/`; a step written after export is missing from the exported trace. Then mark `output` done and tell the user, in two or three lines: the output path, the selected goal and its score, and the Result page `/result.html?run=<runId>` if the server is running.
+First write the output trace step (`recliner trace <runId> -`: the selected result, its score, retries and degradations used), **then** `recliner export <runId>`, which copies the selected video, `traces.json`, `creative_rationale.json`, `mode_context.json` and available validation evidence to `outputs/<brief-slug>/`; a step written after export is missing from the exported trace. Then mark `output` done and tell the user, in two or three lines: the output path, the selected goal and its score, and the Result page `/result.html?run=<runId>` if the server is running.
 
 ## Time budget
 

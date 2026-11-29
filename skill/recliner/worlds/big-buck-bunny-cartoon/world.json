@@ -1,0 +1,18 @@
+{
+  "id": "big-buck-bunny-cartoon",
+  "label": "Cartoon pastoral slapstick world",
+  "genreGrammar": [
+    "rounded storybook nature: soft meadows, mossy burrows, toadstools, great oaks",
+    "big gentle protagonist versus small scheming antagonists",
+    "Home-Alone-style trap escalation: bait, rigging, springing, comic suffering",
+    "deadpan reaction shots and slapstick physicality",
+    "bright high-key daylight, saturated greens, soft pink-and-blue skies"
+  ],
+  "era": "timeless cartoon pastoral",
+  "license": {
+    "license": "CC-BY 3.0",
+    "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)",
+    "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+  },
+  "usageNotes": "Best for playful or absurd collisions: the product is the apple, the nut, the bait or the prize. Play the woodland grammar straight and let the product sit in the exact object slot the animals care about. Creature characters are generic cartoon animals; do not imitate the exact Big Buck Bunny character designs in output."
+}

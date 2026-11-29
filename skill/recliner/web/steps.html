@@ -15,12 +15,13 @@
   <div id="view"></div>
 </main>
 <script type="module">
-import { esc, $, getJson, getRun, poll, changed, flow, header, fileUrl, video, fmtNum, fmtMs, scoreBar, needRun, withKeyframeValidations, kfBadge, metrics, refImages, isBrand, refBadge, productImagesOf, musicBlock, verdictHead, belowPassBanner, intendedVsSaw } from '/app.js';
+import { runId, esc, $, getJson, getRun, poll, changed, flow, header, fileUrl, video, fmtNum, fmtMs, scoreBar, needRun, withKeyframeValidations, kfBadge, metrics, socialMetrics, refImages, isBrand, refBadge, productImagesOf, musicBlock, verdictHead, belowPassBanner, intendedVsSaw } from '/app.js';
+
 
 header('steps');
 if (!needRun()) {
   const diagram = flow($('#flow'));
-  const FILES = ['brief.json', 'config.json', 'references.json', 'goals.json', 'scores.json', 'plan.json', 'clips.json', 'result.json', 'traces.json'];
+  const FILES = ['brief.json', 'config.json', 'mode_context.json', 'references.json', 'goals.json', 'scores.json', 'plan.json', 'clips.json', 'result.json', 'traces.json'];
   let tick = 0;
   poll(async () => {
     const state = await getJson('state.json');
@@ -41,7 +42,7 @@ const empty = (t) => `<div class="empty">${t}</div>`;
 const section = (id, title, right, body, open = false) => `<details class="section inspect-section" id="${id}" ${open ? 'open' : ''}><summary class="sh"><h2>${title}</h2><span class="eyebrow">${right}</span><span class="expand-cue"></span></summary><div class="inspect-body">${body}</div></details>`;
 
 function render(d) {
-  const b = d['brief.json'], c = d['config.json'], refs = d['references.json'], goals = d['goals.json'], scores = d['scores.json'], clips = d['clips.json'], result = d['result.json'], traces = d['traces.json'];
+  const b = d['brief.json'], c = d['config.json'], mode = d['mode_context.json'], refs = d['references.json'], goals = d['goals.json'], scores = d['scores.json'], clips = d['clips.json'], result = d['result.json'], traces = d['traces.json'];
   const plan = d['plan.json'];
   const ar = plan?.aspectRatio || b?.aspectRatio || '9:16';
   const scoreOf = (id) => scores?.scores?.find((s) => s.goalId === id);
@@ -51,7 +52,7 @@ function render(d) {
     <div class="card"><h3 style="margin-bottom:10px">${esc(b.promote)}</h3><p class="small" style="margin:0 0 12px">${esc(b.objective)}</p>
       <dl class="kv">${['url', 'platform', 'videoType', 'domain', 'aspectRatio', 'notes'].filter((k) => b[k]).map((k) => `<dt>${k}</dt><dd>${esc(b[k])}</dd>`).join('')}</dl>
       ${b.raw ? `<details style="margin-top:10px"><summary class="eyebrow" style="cursor:pointer">Raw brief</summary><pre class="small mono" style="white-space:pre-wrap">${esc(b.raw)}</pre></details>` : ''}</div>
-    <div class="card"><h3 style="margin-bottom:10px">Config · effort ${esc(c?.effort ?? '–')}</h3><div class="chips">${c ? Object.entries(c).map(([k, v]) => `<span class="chip"><b>${esc(k)}</b>${esc(v)}</span>`).join('') : ''}</div></div>
+    <div class="card"><h3 style="margin-bottom:10px">Config · effort ${esc(c?.effort ?? '–')}</h3>${mode ? `<div class="chips" style="margin-bottom:10px"><span class="chip"><b>objective</b>${esc(mode.audienceObjective?.id || '')}</span><span class="chip"><b>mode</b>${esc(mode.creativeMode?.id || '')}</span><span class="chip"><b>assurance</b>${esc(mode.assuranceMode?.id || '')}</span></div><p class="small muted">${esc(mode.selection?.audienceObjective?.reason || '')} ${esc(mode.selection?.creativeMode?.reason || '')}</p>` : ''}<div class="chips">${c ? Object.entries(c).map(([k, v]) => `<span class="chip"><b>${esc(k)}</b>${esc(v)}</span>`).join('') : ''}</div></div>
   </div>` : empty('Waiting for the brief.')));
 
   html.push(section('references', 'References', refs ? `${refs.references.length} references` : 'pending', refs ? `
@@ -61,7 +62,9 @@ function render(d) {
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap">${refBadge(r)}${r.platform ? `<span class="tag">${esc(r.platform)}</span>` : ''}<span class="tag">${esc(r.id)}</span>${imgs.length > 1 ? `<span class="tag">${imgs.length} frames</span>` : ''}</div>
       <h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
       <div class="metrics">${metrics(r.metrics) || (isBrand(r) ? '' : '<span>metrics unavailable</span>')}</div>
+      ${socialMetrics(r) ? `<div class="metrics socialproof">${socialMetrics(r)}</div>` : ''}
       <p>${esc(r.why)}</p>
+      ${r.transferableMechanic ? `<p class="small muted"><b>Transferable mechanic:</b> ${esc(r.transferableMechanic)}</p>` : ''}
       ${r.structure ? `<dl class="kv small" style="margin-top:8px">${[['Length', r.structure.durationSeconds ? `${r.structure.durationSeconds}s` : ''], ['Hook', r.structure.hook], ['Pacing', r.structure.pacing], ['Music', r.structure.music], ['Scenes', (r.structure.scenes || []).join(' → ')]].filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
       </div>
     </div>${imgs.length > 1 ? `<div class="fstrip big">${imgs.slice(1, 9).map((s) => `<a href="${fileUrl(s)}" target="_blank"><img src="${fileUrl(s)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}</div>`; }).join('')}</div>

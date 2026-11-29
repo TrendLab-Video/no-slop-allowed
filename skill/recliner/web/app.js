@@ -69,6 +69,21 @@ export const fmtNum = (n) => (n == null || n === '' ? '–' : Number(n) >= 1e6 ?
 export function metrics(m = {}, keys = ['views', 'likes', 'comments', 'shares'], bold = true) {
   return keys.filter((k) => m?.[k] != null && m[k] !== '').map((k) => `<span>${bold ? `<b>${fmtNum(m[k])}</b>` : fmtNum(m[k])} ${k}</span>`).join('');
 }
+
+export function socialMetrics(r) {
+  const s = r?.socialEvidence;
+  if (!s) return '';
+  const out = [];
+  const multiple = s.account?.outperformanceMultiple;
+  const fmtMult = (v) => (v >= 100 ? fmtNum(Math.round(v)) : v);
+  if (multiple != null && s.account?.method === 'within_account_median') out.push(`<span><b>${fmtMult(multiple)}×</b> account median</span>`);
+  else if (multiple != null && s.account?.method === 'followers_fallback') out.push(`<span><b>${fmtMult(multiple)}×</b> followers</span>`);
+  if (s.evidenceStrength && s.evidenceStrength !== 'insufficient') out.push(`<span>${esc(s.evidenceStrength)} proof</span>`);
+  const intent = (s.comments?.dominantIntents || []).find((d) => !['generic_praise', 'spam_or_low_information', 'unclassified'].includes(d.intent));
+  if (intent) out.push(`<span>${esc(intent.intent.replaceAll('_', ' '))}</span>`);
+  if (['mixed', 'suspicious'].includes(s.authenticity?.status)) out.push(`<span>${esc(s.authenticity.status)} authenticity</span>`);
+  return out.join('');
+}
 export const arClass =(ar) => `ar-${String(ar || '9:16').replace(':', '-')}`;
 
 export function scoreBar(score, max = 100, pass) {
@@ -104,7 +119,8 @@ export function header(active) {
       <a href="/" class="${active === 'runs' ? 'on' : ''}">Gallery</a>
       <a href="/${q}" class="${active === 'brief' ? 'on' : ''} ${off}">Studio</a>
       <a href="/result.html${q}" class="${active === 'result' ? 'on' : ''} ${off}">Result</a>
-      <a href="/steps.html${q}" class="${active === 'steps' ? 'on' : ''} ${off}">Inspect</a>
+      <a href="/steps.html${q}" class="${active === 'steps' ? 'on' : ''} ${off}">Inspect</a>      <a href="/compare.html" class="${active === 'compare' ? 'on' : ''}">Compare</a>
+
     </nav>
     <div class="top-right"><span class="bal" id="bal" title="fal account balance and the minimum a run should start with"></span><span class="rid">${runId ? esc(runId) : 'local'}</span></div>
   </div>`;

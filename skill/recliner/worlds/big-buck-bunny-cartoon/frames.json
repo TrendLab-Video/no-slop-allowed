@@ -1,0 +1,200 @@
+{
+  "frames": {
+    "001": {
+      "file": "001.jpg",
+      "description": "Medium-wide: a large fluffy upright white rabbit stands in a sunlit rolling meadow looking down with delight at a small red apple lying on the grass before him. Rounded cartoon trees, blue mountains and pink-tinged clouds behind; butterflies and wildflowers in the foreground grass.",
+      "shotType": "medium wide",
+      "mood": "gentle delight, pastoral morning",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "swap the apple on the grass at his feet: the small object he gazes at with delight, centred low in frame",
+      "characters": [
+        "large upright white rabbit, serene and pleased"
+      ],
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 90,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      }
+    },
+    "002": {
+      "file": "002.jpg",
+      "description": "Wide establishing, no characters: a mossy grass-covered burrow mound at the base of a great tree, its round black entrance facing camera, flanked by smooth stones. Sun-dappled forest light with soft god rays, dense green canopy beyond.",
+      "shotType": "wide establishing",
+      "mood": "quiet mystery, morning stillness",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "emerging from the dark burrow mouth or sitting on the mound crest: the one object in an empty world, so the eye goes straight to it",
+      "characters": [],
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 30,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      }
+    },
+    "003": {
+      "file": "003.jpg",
+      "description": "Close: the sleepy white rabbit half-emerged from his dark round burrow hole, heavy-lidded eyes and flat unimpressed expression, framed by grass and a grey ivy-covered rock. Soft morning light on his face, shadow inside the hole.",
+      "shotType": "close",
+      "mood": "groggy emergence, deadpan grumpiness",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "the object he pushes out of the hole ahead of himself, or the thing waiting on the grass that he glares at: first thing seen on waking",
+      "characters": [
+        "sleepy white rabbit half out of his burrow"
+      ],
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 50,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      }
+    },
+    "004": {
+      "file": "004.jpg",
+      "description": "Medium: a wiry brown squirrel clings upside down to a tree trunk, huge manic eyes and a toothy unhinged grin, tail curled. Leafy frame edges, sunlit green meadow and blue hills behind. Pure cartoon menace.",
+      "shotType": "medium",
+      "mood": "manic scheming, villainous glee",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "the object he is staring down at covetously beneath the tree: the prize the antagonist schemes to steal",
+      "characters": [
+        "wiry brown squirrel, upside down, eyes wide and grinning"
+      ],
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 150,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      }
+    },
+    "005": {
+      "file": "005.jpg",
+      "description": "Medium two-shot: a lanky brown squirrel snickers sinisterly while a round grey chinchilla clutches a small nut to its chest, both half-hidden behind a tree root at the meadow edge, dappled leaf shadows across them. Henchmen plotting over a prize.",
+      "shotType": "medium two-shot",
+      "mood": "conspiratorial snickering, cartoon villainy",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "swap the nut the chinchilla hugs to its chest: the coveted object the villains scheme around",
+      "characters": [
+        "lanky brown squirrel snickering",
+        "grey chinchilla clutching a nut"
+      ],
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 190,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      }
+    },
+    "006": {
+      "file": "006.jpg",
+      "description": "Wide low angle from forest-floor level: the three rodents march in file down a dirt path through tall grass, led by the squirrel with arms swinging. Toadstools, stones and gnarled roots in the foreground, blue sky and a lone rounded tree behind.",
+      "shotType": "wide low angle",
+      "mood": "trouble on the move, comic menace",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "lying on the path directly ahead of the marchers: the object they are stomping toward, which the viewer sees before they reach it",
+      "characters": [
+        "three rodents marching in file"
+      ],
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 310,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      }
+    },
+    "007": {
+      "file": "007.jpg",
+      "description": "Wide: a mossy forest-floor clearing with exposed roots, an ivy-covered rock, red toadstools and ferns. A single small acorn sits alone in the open patch of bare earth in the foreground, conspicuously placed, a vine dangling nearby. Baited-trap grammar.",
+      "shotType": "wide",
+      "mood": "quiet before the trap, suspense disguised as calm",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "swap the lone acorn on the bare earth: the bait object placed deliberately in the open, too tempting to walk past",
+      "characters": [
+        "grey chinchilla at the frame edge"
+      ],
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 350,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      }
+    },
+    "008": {
+      "file": "008.jpg",
+      "description": "Low-angle close: the white rabbit towers over camera glaring down, ears backlit against a hard blue sky, oak canopy framing the edges. A gentle character turned implacable; the moment the story flips.",
+      "shotType": "low-angle close",
+      "mood": "menacing determination, the turn",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "the object in his lowered fist or the thing he looms over: what he has decided to use or defend",
+      "characters": [
+        "white rabbit glaring down, backlit"
+      ],
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 410,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      }
+    },
+    "009": {
+      "file": "009.jpg",
+      "description": "Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.",
+      "shotType": "foreground-detail wide",
+      "mood": "comic fortification, home-defence absurdity",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "the object the stakes are guarding, visible just behind the line: the treasure worth fortifying",
+      "characters": [],
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 450,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      }
+    },
+    "010": {
+      "file": "010.jpg",
+      "description": "Medium close in golden-hour light: the white rabbit stands in a warm meadow holding up a small orange-capped mushroom between finger and thumb, inspecting it with a flat unimpressed expression, a purple butterfly drifting at the frame edge, soft mountains behind.",
+      "shotType": "medium close",
+      "mood": "deadpan whimsy, golden-hour calm",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "swap the mushroom pinched in his fingers: the small object under deadpan inspection, held up to camera",
+      "characters": [
+        "white rabbit holding a small mushroom, unimpressed"
+      ],
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 110,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      }
+    }
+  },
+  "license": {
+    "license": "CC-BY 3.0",
+    "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)",
+    "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+  },
+  "source": {
+    "title": "Big Buck Bunny (2008)",
+    "url": null
+  }
+}
