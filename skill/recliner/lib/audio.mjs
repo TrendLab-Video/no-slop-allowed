@@ -6,6 +6,8 @@ import crypto from 'node:crypto';
 import { runPath } from './store.mjs';
 import { appendTraceLocked } from './lock.mjs';
 import { run as falRun, download, toolCall, MUSIC_MODEL, MUSIC_FALLBACK_MODEL, TTS_MODEL } from './fal.mjs';
+import { isStopped } from './stop.mjs';
+import { recordSpend, capHit, capMessage } from './spend.mjs';
 import { ff, probeDuration } from './compositors/ffmpeg.mjs';
 
 const hash = (s) => crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 10);
@@ -31,8 +33,11 @@ async function cached(runId, rel, make) {
   return { file: null, rec };
 }
 
-async function falToFile(endpoint, args, tmp) {
-  const rec = await falRun(endpoint, args, { timeoutMs: 4 * 60000 });
+async function falToFile(endpoint, args, tmp, runId = null) {
+  if (runId && isStopped(runId)) return { endpoint, arguments: args, status: 'cancelled', error: 'run cancelled by kill switch', cancelled: true, duration_ms: 0 };
+  if (runId && capHit(runId)) return { endpoint, arguments: args, status: 'failed', error: capMessage(runId), costCap: true, duration_ms: 0 };
+  const rec = await falRun(endpoint, args, { timeoutMs: 4 * 60000, shouldStop: runId ? () => isStopped(runId) : undefined });
+  if (runId) recordSpend(runId, rec);
   if (rec.status === 'ok') {
     if (!rec.url) { rec.status = 'failed'; rec.error = 'no audio url in result'; }
     else try { await download(rec.url, tmp); } catch (e) { rec.status = 'failed'; rec.error = e.message; }
@@ -60,12 +65,12 @@ export async function generateAssets(runId, plan, config = {}) {
     ? { prompt: musicPrompt, music_length_ms: seconds * 1000, force_instrumental: true }
     : { prompt: musicPrompt, seconds_total: Math.min(seconds, 190) });
   const musicJob = cached(runId, `audio/music-${hash(musicPrompt + seconds)}.mp3`, async (tmp) => {
-    let rec = await falToFile(primary, musicArgs(primary), tmp);
+    let rec = await falToFile(primary, musicArgs(primary), tmp, runId);
     trace(runId, 'music', rec, musicPrompt);
     // Auth errors and the spend floor stop audio at once: no fallback model.
-    if (rec.status !== 'ok' && !rec.stop) {
+    if (rec.status !== 'ok' && !rec.stop && !rec.cancelled) {
       notes.push(`music: ${primary} failed (${rec.error}); trying ${secondary}`);
-      rec = await falToFile(secondary, musicArgs(secondary), tmp);
+      rec = await falToFile(secondary, musicArgs(secondary), tmp, runId);
       trace(runId, 'music-fallback', rec, musicPrompt);
     }
     if (rec.status === 'ok' && rec.endpoint && rec.endpoint !== primary) {
@@ -76,7 +81,7 @@ export async function generateAssets(runId, plan, config = {}) {
   const voJob = voText
     ? cached(runId, `audio/voiceover-${hash(voText)}.mp3`, async (tmp) => {
         const voice = typeof plan.audio.voiceover === 'object' && plan.audio.voiceover.voice ? plan.audio.voiceover.voice : 'Rachel';
-        const rec = await falToFile(TTS_MODEL, { text: voText, voice }, tmp);
+        const rec = await falToFile(TTS_MODEL, { text: voText, voice }, tmp, runId);
         trace(runId, 'voiceover', rec, voText);
         return rec;
       })

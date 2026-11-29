@@ -1,0 +1,11 @@
+# Agentware 2026 submission metadata
+track = "open"
+pitch = "An autonomous creative-production agent: one brief in, a validated short-form promo video out, with hard spend limits, a kill switch, live monitoring and full decision traces."
+repo = "https://github.com/sneldao/recliner"
+team = "recliner"
+
+[safety]
+guardrails = "fal spend floor + per-run cost cap enforced in code (skill/recliner/lib/fal.mjs, lib/spend.mjs)"
+monitoring = "live web UI on 127.0.0.1: stages, tool calls, decisions, cost so far"
+kill_switch = "recliner stop <runId> or the Stop button in the run inspector; cancels queued fal jobs and skips pending work"
+audit_trail = "traces.json per run: prompts, tool calls, costs, decisions, rejected alternatives"

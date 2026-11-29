@@ -6,6 +6,8 @@ import { runsDir, runDir, readJson, createRun, newRunId } from '../../lib/store.
 import { PRESETS, VIDEO_MODEL_OPTIONS, submitBrief, writeKeys } from '../../lib/effort.mjs';
 import { loadEnv } from '../../lib/env.mjs';
 import { loadModeCatalog, loadObjectiveCatalog, ASSURANCE_MODES } from '../../lib/modes.mjs';
+import { isStopped, markStopped } from '../../lib/stop.mjs';
+import { spendState, maxRunCost } from '../../lib/spend.mjs';
 
 export const describe = 'serve [--port 4600]: serve the Brief, Steps and Result pages and the API on 127.0.0.1';
 
@@ -97,7 +99,7 @@ function listRuns() {
   return ids.sort().reverse().map((id) => {
     const full = readJson(id, 'result.json');
     const results = full?.results?.map((r) => ({ id: r.id, file: r.file, thumbnail: r.thumbnail, durationSeconds: r.durationSeconds, validation: r.validation ? { score: r.validation.score, passed: r.validation.passed } : null })) || [];
-    return { runId: id, state: readJson(id, 'state.json'), brief: readJson(id, 'brief.json'), result: full ? { selectedId: full.selectedId, results } : null };
+    return { runId: id, state: readJson(id, 'state.json'), brief: readJson(id, 'brief.json'), result: full ? { selectedId: full.selectedId, results } : null, stopped: isStopped(id), spend: { ...spendState(id), capUsd: maxRunCost() } };
   });
 }
 
@@ -121,7 +123,11 @@ async function preflight(fresh) {
         const balance = Number.isFinite(r?.balance) ? r.balance : null;
         if (Number.isFinite(r?.floor)) floor = r.floor;
         const low = balance != null && !!floor && balance <= floor;
-        value = { key: 'present', status: ok ? 'accepted' : low ? 'low' : 'rejected', reason: ok ? 'fal accepted the key' : String(r?.reason || r?.error || 'fal rejected the key'), balance, floor, headroom: Number.isFinite(r?.headroom) ? r.headroom : null, low };
+        if (r?.mock) {
+          value = { key: present ? 'present' : 'missing', status: 'mock', reason: r.reason || 'mock mode', balance: null, floor: 0, headroom: null, low: false, mock: true };
+        } else {
+          value = { key: 'present', status: ok ? 'accepted' : low ? 'low' : 'rejected', reason: ok ? 'fal accepted the key' : String(r?.reason || r?.error || 'fal rejected the key'), balance, floor, headroom: Number.isFinite(r?.headroom) ? r.headroom : null, low };
+        }
       }
     } catch (err) {
       value = { ...value, status: 'rejected', reason: String(err.message || err) };
@@ -165,6 +171,17 @@ async function handle(req, res) {
       const saved = writeKeys(body.keys);
       if (saved.length) preflightCache = null;
       return send(res, 200, { ...out, keysSaved: saved });
+    }
+    m = p.match(/^\/api\/runs\/([^/]+)\/stop$/);
+    if (m && req.method === 'POST') {
+      if (!RUN_ID.test(m[1])) return send(res, 400, { error: 'Bad run id' });
+      if (!fs.existsSync(runDir(m[1]))) return send(res, 404, { error: 'No such run' });
+      return send(res, 200, markStopped(m[1], { source: 'web' }));
+    }
+    m = p.match(/^\/api\/runs\/([^/]+)$/);
+    if (m && req.method === 'GET') {
+      if (!RUN_ID.test(m[1])) return send(res, 400, { error: 'Bad run id' });
+      return send(res, 200, { runId: m[1], stopped: isStopped(m[1]), spend: { ...spendState(m[1]), capUsd: maxRunCost() } });
     }
     m = p.match(/^\/runs\/([^/]+)\/(.+)$/);
     if (m && (req.method === 'GET' || req.method === 'HEAD')) {

@@ -8,6 +8,8 @@ import {
 import { probeDuration, kenBurns, dimensions } from '../../lib/compositors/ffmpeg.mjs';
 import { generateAssets } from '../../lib/audio.mjs';
 import { skillRoot } from '../../lib/modes.mjs';
+import { isStopped } from '../../lib/stop.mjs';
+import { recordSpend, capHit, capMessage, spendState, maxRunCost } from '../../lib/spend.mjs';
 import path from 'node:path';
 
 export const describe = 'generate-clips <runId> [--keyframes-only] [--scene id | --scenes a,b] [--steering "..."] [--no-keyframes] [--world-frame path]: keyframe stills (product photos plus an optional world-library anchor frame as references), then image-to-video per scene in parallel; updates clips.json';
@@ -267,6 +269,7 @@ export default async function ([runId], flags) {
       } catch (err) { rec.error = `download: ${err.message}`; }
     }
     update(sid, job.attempt, {}, still ? { ...still, status: 'generated', error: null } : { status: 'failed', error: rec.error || 'no image url' });
+    for (const c of calls) recordSpend(runId, c);
     appendTraceLocked(runId, {
       ...traceBase, name: `keyframe:${sid}#${job.attempt}`, model: rec.endpoint, prompt: rec.prompt, requestId: rec.requestId || null,
       tool_calls: calls.map(toolCall), outputs: { file: still?.file || null, productImages: still?.productImages || null, error: still ? null : rec.error, cost: rec.cost, costEstimated: rec.costEstimated },
@@ -279,6 +282,16 @@ export default async function ([runId], flags) {
     const sid = job.scene.id;
     const traceBase = { stage: 'clips', inputs: { sceneId: sid, attempt: job.attempt, steering, aspectRatio, seconds: job.seconds, resolution: job.resolution, keyframesOnly } };
     const notes = [];
+    // Kill switch and the run cost cap are checked before a job submits anything paid.
+    if (isStopped(runId)) {
+      appendTraceLocked(runId, { ...traceBase, name: `generate-clip:${sid}#${job.attempt}`, model, outputs: { status: 'cancelled', error: 'run cancelled by kill switch', skipped: true } });
+      return fail(job, 'run cancelled by kill switch');
+    }
+    if (capHit(runId)) {
+      const msg = capMessage(runId);
+      appendTraceLocked(runId, { ...traceBase, name: `generate-clip:${sid}#${job.attempt}`, model, outputs: { status: 'failed', error: msg, skipped: true, costCap: true } });
+      return fail(job, msg);
+    }
     if (stopError) {
       appendTraceLocked(runId, { ...traceBase, name: `generate-clip:${sid}#${job.attempt}`, model, outputs: { status: 'failed', error: stopError, skipped: true } });
       return fail(job, stopError);
@@ -306,8 +319,10 @@ export default async function ([runId], flags) {
       const args = imageMode ? imageToVideoArgs(m, opts, imageUrl) : videoArgs(m, opts);
       const rec = await falRun(m, args, {
         timeoutMs: clipTimeoutSeconds * 1000,
+        shouldStop: () => isStopped(runId),
         onSubmit: (r) => update(sid, job.attempt, { requestId: r.requestId, model: m, prompt, mode: imageMode ? 'image-to-video' : 'text-to-video' }),
       });
+      recordSpend(runId, rec);
       if (imageUrl?.startsWith('data:')) {
         const key = 'start_image_url' in args ? 'start_image_url' : 'image_url';
         rec.arguments = { ...rec.arguments, [key]: `(data uri of ${job.keyframe.file})` };
@@ -322,7 +337,7 @@ export default async function ([runId], flags) {
     // Fallbacks, never after a stop error or a timeout (another fal call would blow the time budget):
     // unknown endpoint (404) -> effort default; image-to-video failure -> text-to-video.
     const fallback = VIDEO_MODELS[config.effort || 3];
-    if (rec.status === 'failed' && !rec.stop && !rec.timeout && / -> 404:/.test(rec.error || '') && fallback && fallback !== model) {
+    if (rec.status === 'failed' && !rec.stop && !rec.timeout && !rec.cancelled && / -> 404:/.test(rec.error || '') && fallback && fallback !== model) {
       notes.push(`${rec.endpoint} not found; used ${fallback}`);
       const fi2v = job.keyframe ? imageToVideoModel(fallback) : null;
       rec = await videoCall(fi2v || fallback, !!fi2v);
@@ -337,7 +352,7 @@ export default async function ([runId], flags) {
     } else if (rec.status === 'ok') { rec.status = 'failed'; rec.error = 'fal result had no video url'; }
     let mode = rec.imageMode ? 'image-to-video' : 'text-to-video';
     // Last resort so a run always completes on time: a Ken Burns move over the still, rendered locally.
-    if (rec.status !== 'ok' && !rec.stop && job.keyframe && hasFile(runId, job.keyframe.file)) {
+    if (rec.status !== 'ok' && !rec.stop && !rec.cancelled && job.keyframe && hasFile(runId, job.keyframe.file)) {
       try {
         const { width, height } = dimensions(aspectRatio, 1280);
         await kenBurns(runPath(runId, job.keyframe.file), runPath(runId, job.file), { seconds: job.seconds + 0.5, width, height, variant: order(sid) });
@@ -348,7 +363,7 @@ export default async function ([runId], flags) {
       } catch (err) { notes.push(`Ken Burns fallback failed: ${err.message}`); }
     }
     const ok = rec.status === 'ok';
-    update(sid, job.attempt, { status: ok ? 'generated' : 'failed', error: rec.error, requestId: rec.requestId, model: rec.endpoint, prompt: rec.prompt, mode, durationSeconds, notes });
+    update(sid, job.attempt, { status: ok ? 'generated' : rec.cancelled ? 'cancelled' : 'failed', error: rec.error, requestId: rec.requestId, model: rec.endpoint, prompt: rec.prompt, mode, durationSeconds, notes });
     appendTraceLocked(runId, {
       ...traceBase, name: `generate-clip:${sid}#${job.attempt}`, model: rec.endpoint, prompt: rec.prompt, requestId: rec.requestId || null,
       tool_calls: calls.map(toolCall), // the keyframe call has its own trace step
@@ -369,7 +384,8 @@ export default async function ([runId], flags) {
     model, imageModel: useKeyframes ? (products.length ? productModel : imageModel) : null, productImages: products, keyframesOnly,
     scenes: results.length, produced, failed: failed.length, stopped: stopError, clipTimeoutSeconds,
     balanceBefore, balanceAfter, floor: minBalance(), spent, seconds: Math.round((Date.now() - started) / 1000),
-    note: 'spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account',
+    estimatedSpendUsd: spendState(runId).estimatedUsd, runCostCapUsd: maxRunCost(),
+    note: 'spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap',
   };
   appendTraceLocked(runId, { name: keyframesOnly ? 'generate-keyframes:summary' : 'generate-clips:summary', stage: 'clips', model, inputs: { scene: flags.scene || null, steering, parallelism, keyframes: useKeyframes }, outputs: summary, duration_ms: Date.now() - started });
   if (stopError) throw new Error(`fal generation stopped: ${stopError}`);

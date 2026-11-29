@@ -143,7 +143,7 @@ Compute it in one sandbox pass, never by eye — one mechanism, so the numbers i
 the delivered table are the numbers you checked:
 
 ```python
-rate, cuts = 2.8, [2.0, 4.0, 10.0]          # cut seconds, one per shot
+rate, cuts = 2.8, [2.0, 4.0, 10.0]  # cut seconds, one per shot
 print([int(s * rate * 0.9) for s in cuts], sum(cuts), int(sum(cuts) * rate * 0.9))
 ```
 

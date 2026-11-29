@@ -100,7 +100,7 @@ export function video(src, { ar = '9:16', poster = '', controls = true, autoplay
   </div>`;
 }
 
-const STATUS_TAG = { pending: '', running: 'run', retrying: 'retry', done: 'ok', failed: 'bad', skipped: '', awaiting_brief: 'info' };
+const STATUS_TAG = { pending: '', running: 'run', retrying: 'retry', done: 'ok', failed: 'bad', skipped: '', awaiting_brief: 'info', cancelled: 'bad' };
 export const statusTag = (s) => `<span class="tag ${STATUS_TAG[s] ?? ''}">${esc(String(s || 'unknown').replace('_', ' '))}</span>`;
 
 // Header: "36 Labs x fal", product name, page nav (run-scoped).
@@ -143,7 +143,7 @@ export async function balance() {
       el.innerHTML = `<i></i>fal ${usd(r.balance)} ${floor}`;
     } else {
       el.className = `bal ${['missing', 'rejected', 'low'].includes(r.status) ? 'low' : ''}`;
-      el.innerHTML = `<i></i>fal ${esc({ missing: 'no key', rejected: 'rejected', present: 'key set', accepted: 'ok', low: 'low' }[r.status] || r.status)} ${floor}`;
+      el.innerHTML = r.status === 'mock' ? '<i></i>mock mode · no spend' : `<i></i>fal ${esc({ missing: 'no key', rejected: 'rejected', present: 'key set', accepted: 'ok', low: 'low' }[r.status] || r.status)} ${floor}`;
     }
     el.title = r.reason || '';
   } catch { el.textContent = ''; }
@@ -172,7 +172,7 @@ export function flow(container) {
           <div class="pc-title">Preparing…</div>
           <div class="pc-note">Waiting for the run state.</div>
         </div>
-        <div class="pc-meta"><span class="status"></span><span class="total"></span></div>
+        <div class="pc-meta"><span class="status"></span><span class="total"></span><span class="cost" title="Estimated paid-generation spend so far, per-call conservative estimates, and the run cost cap enforced in code"></span><button type="button" class="killswitch" hidden>Stop run</button></div>
       </div>
       <div class="pc-bar"><i></i></div>
       <div class="phases"></div>
@@ -207,13 +207,16 @@ export function flow(container) {
     // stages must not make the user-facing status contradict itself.
     const complete = outputDone || (state.status === 'done' && !active);
     const awaiting = state.status === 'awaiting_brief';
-    const title = complete ? 'Your video is ready' : failed ? 'The run needs attention' : awaiting ? 'Ready when you are' : active ? 'Creating your video' : 'Finishing the last stages';
+    const cancelled = state.status === 'cancelled';
+    const title = cancelled ? 'Run stopped' : complete ? 'Your video is ready' : failed ? 'The run needs attention' : awaiting ? 'Ready when you are' : active ? 'Creating your video' : 'Finishing the last stages';
     const doneCount = stages.filter(terminalStage).length;
     const progress = complete ? 100 : stages.length ? Math.min(96, Math.round(((doneCount + (active ? 0.45 : 0)) / stages.length) * 100)) : 0;
     const end = state.status === 'running' || awaiting ? null : state.updatedAt;
 
     $f('.pc-title').textContent = title;
-    $f('.pc-note').textContent = failed
+    $f('.pc-note').textContent = cancelled
+      ? 'The kill switch was engaged: queued generation jobs were cancelled and pending work was skipped. The trace records the stop.'
+      : failed
       ? `${HUMAN_STAGE[cur?.id] || cur?.label || 'A stage'} hit a problem. Open pipeline detail for the exact failure.`
       : complete
         ? 'The finished video is ready to watch and download.'
@@ -222,7 +225,7 @@ export function flow(container) {
           : cur
             ? `${HUMAN_STAGE[cur.id] || cur.label}${cur.note ? ` — ${cur.note}` : ''}`
             : 'Coordinating the next stage.';
-    $f('.status').innerHTML = statusTag(complete ? 'done' : failed ? 'failed' : active ? 'running' : state.status);
+    $f('.status').innerHTML = cancelled ? statusTag('cancelled') : statusTag(complete ? 'done' : failed ? 'failed' : active ? 'running' : state.status);
     $f('.total').textContent = `${progress}% · ${fmtMs(elapsed(state.createdAt, end)) || '0s'}`;
     $f('.pc-bar i').style.width = `${progress}%`;
     $f('.phases').innerHTML = FLOW_PHASES.map((p) => `<span class="phase ${phaseFor(state, p)}"><i></i>${esc(p.label)}</span>`).join('');
@@ -247,6 +250,41 @@ export function flow(container) {
     if (failed) $f('.pipeline-detail').open = true;
   };
   setInterval(() => { if (last && last.status === 'running') draw(); }, 1000); // tick elapsed timers
+
+  // Cost so far and the kill switch. The server aggregates spend.json per run; the Stop button is
+  // one action — it POSTs once, and the pipeline cancels queued fal jobs and skips pending work.
+  const costEl = $f('.cost');
+  const stopBtn = $f('.killswitch');
+  const usd = (n) => `$${Number(n).toFixed(2)}`;
+  async function refreshOps() {
+    if (!runId) return;
+    try {
+      const r = await api(`/api/runs/${encodeURIComponent(runId)}`);
+      const est = r.spend?.estimatedUsd || 0;
+      const cap = r.spend?.capUsd || 0;
+      costEl.textContent = est > 0 || cap ? `cost ${usd(est)}${cap ? ` / cap ${usd(cap)}` : ''}` : '';
+      const terminal = ['done', 'failed', 'cancelled'].includes(last?.status) || r.stopped;
+      stopBtn.hidden = !runId || terminal;
+      if (r.stopped && last && last.status !== 'cancelled') { last.status = 'cancelled'; draw(); }
+    } catch { costEl.textContent = ''; }
+  }
+  if (runId) {
+    refreshOps();
+    setInterval(refreshOps, 3000);
+    stopBtn.addEventListener('click', async () => {
+      stopBtn.disabled = true;
+      stopBtn.textContent = 'Stopping…';
+      try {
+        await api(`/api/runs/${encodeURIComponent(runId)}/stop`, {});
+        stopBtn.textContent = 'Stopped';
+        if (last) { last.status = 'cancelled'; draw(); }
+      } catch (err) {
+        stopBtn.disabled = false;
+        stopBtn.textContent = 'Stop run';
+        costEl.textContent = `stop failed: ${err.message}`;
+      }
+    });
+  }
   return { render(state) { last = state; draw(); } };
 }
 

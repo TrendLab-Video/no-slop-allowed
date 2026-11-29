@@ -602,6 +602,10 @@ main > * { min-width: 0; }
 .pc-title { font-size: 24px; line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; margin-top: 5px; }
 .pc-note { color: var(--copy); font-size: 13.5px; margin-top: 6px; max-width: 780px; }
 .pc-meta { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; font: 12px var(--mono); color: var(--muted); }
+.pc-meta .cost { color: var(--copy); white-space: nowrap; }
+.killswitch { appearance: none; border: 1px solid #7a2020; border-radius: 999px; background: #2a0f0f; color: #ff6b5e; font: 600 12px var(--mono); padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+.killswitch:hover:not(:disabled) { background: #3d1414; border-color: #a83232; }
+.killswitch:disabled { opacity: 0.65; cursor: default; }
 .pc-bar { height: 7px; border-radius: 999px; overflow: hidden; background: #242424; margin: 14px 0 10px; }
 .pc-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #3b5bff, #e12bd0, #ff2d55); transition: width 0.7s cubic-bezier(.2, .7, .2, 1); }
 .phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }

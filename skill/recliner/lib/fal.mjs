@@ -36,6 +36,77 @@ export function falKey() {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const isTransient = (status) => status === 408 || status === 429 || status >= 500;
 
+// ---- Mock mode -------------------------------------------------------------------------------
+// RECLINER_MOCK=1: no paid call ever leaves the machine. run() resolves a fixture asset from
+// examples/mock-assets with cost 0 and a mock:// url that download() copies locally. Mock records
+// carry mock: true so a fixture artifact can never masquerade as real generated output in traces.
+// Composition, validation, scoring plumbing and export still run for real against those fixtures.
+export function isMock() {
+  loadEnv();
+  const v = process.env.RECLINER_MOCK;
+  return v != null && v !== '' && v !== '0' && v.toLowerCase?.() !== 'false';
+}
+
+const MOCK_ASSETS = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'examples', 'mock-assets');
+
+// Pick a fixture deterministically from the prompt so parallel scenes get varied but reproducible assets.
+function mockFixture(endpoint, args) {
+  const s = JSON.stringify(args || {}) + endpoint;
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  const pick = (base, n, ext) => `${base}-${(h % n) + 1}.${ext}`;
+  if (/tts|music|audio/i.test(endpoint)) return endpoint.includes('tts') ? 'voiceover.mp3' : 'music.mp3';
+  if (/flux|seedream|nano-banana|image/i.test(endpoint) && !/video/i.test(endpoint)) return pick('keyframe', 3, 'png');
+  return pick('clip', 3, 'mp4');
+}
+
+function mockRun(endpoint, args, opts = {}) {
+  const started = Date.now();
+  const fixture = mockFixture(endpoint, args);
+  const id = `mock-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
+  const rec = {
+    endpoint, arguments: args, requestId: id, status: 'ok', result: { mock: true, fixture },
+    url: `mock://${fixture}`, cost: 0, costEstimated: 0, metrics: null, duration_ms: null, error: null, stop: false, mock: true,
+  };
+  opts.onSubmit?.(rec);
+  // A short delay keeps the pipeline's parallelism and timing shape honest without wasting judge time.
+  return sleep(150 + Math.floor(Math.random() * 400)).then(() => {
+    rec.duration_ms = Date.now() - started;
+    return rec;
+  });
+}
+
+// ---- Cost estimation ---------------------------------------------------------------------------
+// fal's queue API does not report cost per call; the balance delta lags and is account-wide. These are
+// conservative per-call estimates from measured/list prices (see the measured note above) so a run can
+// track its own spend in real time. estimateCost() always rounds up rather than down.
+const COST_PER_CLIP_5S = {
+  vidu: 0.05,       // measured ~$0.035 at 540p for 5s
+  'seedance/v1': 0.11, // measured 720p; 480p is cheaper, we bill the worse case
+  seedance: 0.8,    // seedance 2.0 fast measured ~$0.77 at 480p
+  'ltx-2.3': 0.36,  // measured 6s 1080p
+  ltx: 0.4,
+  'kling-video/v3': 0.9, // pro tier, conservative
+  'kling-video': 0.7,
+  kling: 0.9,
+  veo3: 1.5,
+};
+export function estimateCost(endpoint, args = {}) {
+  if (!endpoint) return null;
+  if (/tts/i.test(endpoint)) return 0.02;
+  if (/elevenlabs\/music/i.test(endpoint)) return Math.ceil(0.6 * ((args.music_length_ms || 30000) / 60000) * 100) / 100; // list price ~$0.60 per minute
+  if (/stable-audio|music|audio/i.test(endpoint)) return 0.2;
+  if (/nano-banana/i.test(endpoint)) return 0.04;
+  if (/flux\/schnell/i.test(endpoint)) return 0.01;
+  if (/flux|seedream|image/i.test(endpoint) && !/video/i.test(endpoint)) return 0.04;
+  const seconds = Number(args.duration || args.seconds_total || 5) || 5;
+  for (const [key, per5s] of Object.entries(COST_PER_CLIP_5S)) {
+    if (endpoint.includes(key)) return Math.ceil(((per5s * seconds) / 5) * 100) / 100;
+  }
+  if (/video/i.test(endpoint)) return Math.ceil(0.5 * (seconds / 5) * 100) / 100; // unknown video model: assume expensive
+  return null;
+}
+
 async function request(url, { method = 'GET', body, timeoutMs = 30000 } = {}) {
   const res = await fetch(url, {
     method,
@@ -82,6 +153,7 @@ export function minBalance() {
 
 // Returns { balance: number|null, status, error }. Never throws.
 export async function getBalance({ maxAgeMs = 20000, force = false } = {}) {
+  if (isMock()) return { balance: null, status: 'mock', error: null };
   const now = Date.now();
   if (!force && balanceCache && (balanceCache.promise || now - balanceCache.at < maxAgeMs)) return balanceCache.promise || balanceCache.value;
   const promise = (async () => {
@@ -103,6 +175,7 @@ export const floorMessage = (balance, floor) => `fal balance ${usd(balance)} is 
 
 // Throws (err.floor = true) at or below the floor. If the balance cannot be read the call is allowed.
 export async function spendGuard() {
+  if (isMock()) return { floor: 0, balance: null, mock: true };
   const floor = minBalance();
   if (!floor) return { floor: 0, balance: null };
   const b = await getBalance();
@@ -124,6 +197,7 @@ export const isAuthError = (err) => err?.status === 401 || err?.status === 403 |
 export async function checkAccount({ probe = false } = {}) {
   const started = Date.now();
   const floor = minBalance();
+  if (isMock()) return { ok: true, reason: 'mock mode: paid generation is fixtured, no fal account needed', balance: null, floor: 0, headroom: null, method: 'mock', status: 'mock', duration_ms: 0, mock: true };
   const out = { ok: false, reason: null, balance: null, floor, headroom: null, method: 'billing/user_balance', status: null, duration_ms: null };
   const done = (extra) => ({ ...out, ...extra, duration_ms: Date.now() - started });
   try { falKey(); } catch (e) { return done({ reason: e.message, method: null }); }
@@ -154,10 +228,20 @@ export async function submit(endpoint, args) {
 }
 
 // Polls until COMPLETED. onStatus(status, info) is called on every change.
-export async function poll(submitted, { timeoutMs = 10 * 60 * 1000, intervalMs = 2000, onStatus } = {}) {
+export async function poll(submitted, { timeoutMs = 10 * 60 * 1000, intervalMs = 2000, onStatus, shouldStop } = {}) {
   const deadline = Date.now() + timeoutMs;
   let last = null;
+  const cancel = async () => {
+    if (submitted.cancel_url) await fetch(submitted.cancel_url, { method: 'PUT', headers: { Authorization: `Key ${falKey()}` }, signal: AbortSignal.timeout(5000) }).catch(() => {});
+  };
   while (Date.now() < deadline) {
+    if (shouldStop?.()) {
+      // Kill switch: cancel the queued job so it never runs or bills, then report cancellation.
+      await cancel();
+      const err = new Error(`fal request ${submitted.request_id} cancelled by kill switch`);
+      err.cancelled = true;
+      throw err;
+    }
     const s = await withRetry(() => request(submitted.status_url));
     if (s.status !== last) { last = s.status; onStatus?.(s.status, s); }
     if (s.status === 'COMPLETED') {
@@ -167,7 +251,7 @@ export async function poll(submitted, { timeoutMs = 10 * 60 * 1000, intervalMs =
     await sleep(intervalMs);
   }
   // Cancel so an abandoned request stops costing money (fal only cancels jobs still in the queue).
-  if (submitted.cancel_url) await fetch(submitted.cancel_url, { method: 'PUT', headers: { Authorization: `Key ${falKey()}` }, signal: AbortSignal.timeout(5000) }).catch(() => {});
+  await cancel();
   const err = new Error(`fal request ${submitted.request_id} timed out after ${Math.round(timeoutMs / 1000)}s`);
   err.timeout = true;
   throw err;
@@ -187,6 +271,12 @@ export function mediaUrl(res) {
 
 export async function download(url, file, { timeoutMs = 120000 } = {}) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
+  if (url.startsWith('mock://')) {
+    const src = path.join(MOCK_ASSETS, path.basename(url.slice('mock://'.length)));
+    if (!fs.existsSync(src)) throw new Error(`mock fixture missing: ${src}`);
+    fs.copyFileSync(src, file);
+    return file;
+  }
   const get = async () => {
     const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) { const e = new Error(`download ${res.status} ${url}`); e.transient = isTransient(res.status); throw e; }
@@ -199,6 +289,7 @@ export async function download(url, file, { timeoutMs = 120000 } = {}) {
 // Submit, poll, fetch result. Never throws: returns the trace record with status ok|failed.
 // `stop` is true for errors after which no other fal call can succeed (401/403, balance floor).
 export async function run(endpoint, args, opts = {}) {
+  if (isMock()) return mockRun(endpoint, args, opts);
   const started = Date.now();
   const rec = { endpoint, arguments: args, requestId: null, status: 'submitted', result: null, url: null, cost: null, metrics: null, duration_ms: null, error: null, stop: false };
   try {
@@ -211,12 +302,14 @@ export async function run(endpoint, args, opts = {}) {
     rec.url = mediaUrl(rec.result);
     // The queue API does not report cost today; keep it if a response ever carries it.
     rec.cost = rec.result?.cost ?? rec.result?.billing?.cost ?? st?.cost ?? st?.metrics?.cost ?? null;
+    if (rec.cost == null) rec.costEstimated = estimateCost(endpoint, args);
     rec.status = 'ok';
   } catch (err) {
-    rec.status = 'failed';
+    rec.status = err.cancelled ? 'cancelled' : 'failed';
     rec.error = err.message;
     rec.stop = isStopError(err);
     rec.timeout = !!err.timeout;
+    rec.cancelled = !!err.cancelled;
   }
   rec.duration_ms = Date.now() - started;
   return rec;

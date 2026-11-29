@@ -18,6 +18,7 @@ def new_effect(strips, name, kind, channel, start, length, **inputs):
     except TypeError:
         return strips.new_effect(name, kind, channel, start, frame_end=start + length, **inputs)
 
+
 W, H, FPS = job["width"], job["height"], job["fps"]
 
 scene = bpy.context.scene
