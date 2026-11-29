@@ -46,3 +46,11 @@ If the fal skills **fal-shot-craft** and **cinematography** are available in you
 ## Return
 
 One line per still: `[{ "sceneId": "goal-1-s1", "attempt": 1, "score": 74, "passed": true, "steering": "..." }]`, and nothing else. It must match the files you wrote.
+
+## Anchored scoring and hard fails
+
+Score from the middle, not the top: start each criterion at the midpoint of its range and move only when you can point at a specific beat, frame or shot as evidence. Unearned high scores make the validator useless — a score above the midpoint without named evidence is a defect in your own report. Write the evidence beside each score.
+
+**Hard fails** reject the attempt regardless of the numeric score, even when everything else is strong: the product is never readable in any frame; the opening is unwatchable or broken (black frame, frozen first second, garbled text as the first impression); or a gate in `mode_context` already caps it. List every hard fail explicitly in `hardFails`; one hard fail means `passed: false`.
+
+`top_fix`: name the single change with the most impact, specific enough to act on directly. `steering` then carries that fix into the next attempt.

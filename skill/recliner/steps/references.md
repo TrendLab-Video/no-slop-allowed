@@ -111,3 +111,7 @@ Ids are `ref-1`, `ref-2`, and so on (with an angle: `ref-<angle>-1`). `fetch-ref
 ## Return
 
 Two lines: how many references (ids and titles), and the biggest takeaway. **Re-read your file before you answer:** the summary must match what the file actually contains (count, ids, titles, images). The orchestrator trusts the file, not the summary.
+
+## Brand design tokens
+
+The brand entry must carry `brandTokens`: the product's design identity as machine-readable tokens — `colours` (2-4 dominant brand colours with rough hex values read from the product photos and site), `typography` (the brand's type character: serif/geometric/grotesque/mono and weight, from the site or wordmark), `voice` (how the brand writes: restrained, playful, technical, declarative), and `distinctiveAssets` (shapes, patterns, sounds or motions the brand owns). End-card composition and keyframe prompts use these so brand fidelity extends beyond the product's shape.

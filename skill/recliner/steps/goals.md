@@ -23,6 +23,14 @@ Never ask the user anything. Time cap: the seconds the orchestrator gave you (de
 - If the orchestrator gave you a **modality hint**, make your strongest goal in that modality (goal-1).
 - Say in your return summary what you avoided.
 
+## 0.4. Take your creative skeletons from the sampler
+
+Before writing goals, run `recliner sample-constraints <runId>` and read `constraint-samples.json`. The sampler picks `{modality, hookType, emotion, narrativeShape, palette, pacing, cameraLanguage, musicGenre}` per goal in code, excluding combinations recent runs already used — models settle on the same few looks when left to choose, so the skeleton is not yours to pick.
+
+- Goal-i is built on sample-i: its `styleTags` copy the sample's modality/hookType/palette/pacing/cameraLanguage/musicGenre verbatim, and the creative writing commits to the sample's emotion and narrativeShape.
+- You may reject a sample only when it genuinely clashes with the brand's assets or the mode contract; say why in your return summary and note which spare dimension you swapped. Never reject a sample merely because a different one appeals more.
+- The rules in section 0 still apply on top: openingAction and same-brief repeats remain yours to vary.
+
 ## 0.5. Honour the mode contract
 
 `mode_context.json` is not a suggestion. Every goal must satisfy the selected **audience objective** and **creative mode** while still being distinct from the other goals.
@@ -77,6 +85,7 @@ Each goal:
 - exactly `config.scenes` scenes, each `durationSeconds` = `config.clipSeconds`.
 - `aspectRatio` = `brief.aspectRatio` (default `9:16`).
 - `referenceIds`: the references it borrows from (ids from `references.json`).
+- `soundPlan`: sound designed with the picture, not after it — music character (melodic, not generic "upbeat"), key foley moments (the two or three sounds that make the piece feel real), and deliberate silence moments. One sentence each.
 - `creativeThesis`: one sentence that compresses the whole idea and could be said aloud to a judge ("A live globe of aurora, meteors and the ISS", not "a cinematic journey"). If it cannot be compressed into one specific sentence, the goal is not ready.
 - `realWorldGrounding`: 2–4 concrete anchors that make the piece true rather than generic: exact product photos or product construction details, real UI states or workflows, real data/sources, physical materials, locations, or documented brand facts. Every goal needs at least one anchor beyond "the product exists". Do not use abstract vibes as grounding.
 - `creativeGuidance`: what a validator should check: hook in the first second, product visible and centred in every scene from frame 1, the colour and light world, the camera language, what to avoid.

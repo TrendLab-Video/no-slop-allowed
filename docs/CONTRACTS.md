@@ -127,3 +127,7 @@ The host needs SSH access, ffmpeg-era codecs available to Blender, and the Blend
 | `GET /api/compare` | Groups runs by brief slug and returns selected videos, scores, theses and mode/objective metadata for the Compare page |
 
 Pages: `/?run=<runId>` (Brief, then the live run view after Start), `/steps.html?run=<runId>`, `/result.html?run=<runId>`, `/compare.html` (same-brief cuts grouped by audience objective and creative mode). Pages poll run files every second; no page writes anything after the brief is submitted.
+
+**`constraint-samples.json`**: written by `sample-constraints` before the goals step. `{ seed, memoryExclusions, samples: [{ index, modality, hookType, emotion, narrativeShape, palette, pacing, cameraLanguage, musicGenre }] }` — deterministic creative skeletons sampled in code, excluding modality+hookType pairs and palettes of the last 3 style-memory entries. Goal-i copies sample-i into its `styleTags` and commits to its emotion/narrativeShape; rejection is allowed only for brand/mode clash and must be explained.
+
+Goals also carry `soundPlan` (music character, key foley, deliberate silence — sound designed with the picture) and brand references carry `brandTokens` (`colours`, `typography`, `voice`, `distinctiveAssets`). Validation outputs add `hardFails` ([string] — any one rejects regardless of score), per-criterion `evidence`, and `top_fix` (the single highest-impact change).
